@@ -1,3 +1,4 @@
+import { createGiftLink, readGiftFromLocation } from "./src/share.ts";
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const STORAGE_KEY = "dearly-drafts-v1";
@@ -26,28 +27,36 @@ const formatNames = {
   museum: "Memory museum",
   soundtrack: "Soundtrack postcard",
   reasons: "Little reasons",
-  surprise: "A little surprise"
+  surprise: "A little surprise",
+  openwhen: "Open when…",
+  timeline: "Our little timeline"
 };
 const formatDescriptions = {
   letter: "A warm, cinematic letter with a gentle reveal and room for favorite memories.",
   museum: "A photo and three treasured moments, arranged like a small private exhibition.",
   soundtrack: "A personal note paired with a song link that means something to both of you.",
   reasons: "Three favorite reasons, each tucked away until they choose to open it.",
-  surprise: "A question only the two of you know, followed by a hidden note."
+  surprise: "A question only the two of you know, followed by a hidden note.",
+  openwhen: "Three small letters to be opened on the days they need you most.",
+  timeline: "A tender little journey through the moments that became your story."
 };
 const formatHeadings = {
   letter: { eyebrow: "LITTLE THINGS, ALWAYS", title: "The moments I keep." },
   museum: { eyebrow: "A SMALL MUSEUM OF US", title: "The moments we made." },
   soundtrack: { eyebrow: "A SONG WITH A STORY", title: "This one sounds like us." },
   reasons: { eyebrow: "THREE LITTLE REASONS", title: "Open these when you need." },
-  surprise: { eyebrow: "THE THINGS ONLY WE KNOW", title: "A little question for you." }
+  surprise: { eyebrow: "THE THINGS ONLY WE KNOW", title: "A little question for you." },
+  openwhen: { eyebrow: "FOR THE DAYS IN BETWEEN", title: "Open when you need me." },
+  timeline: { eyebrow: "OUR STORY, IN LITTLE MOMENTS", title: "Look how far we came." }
 };
 const formatTaglines = {
   letter: "A little corner of the world, made to remind you how loved you are.",
   museum: "A small collection of the moments I want to keep with you.",
   soundtrack: "One little note, with a song that always brings me back to us.",
   reasons: "A few small truths, waiting whenever you need to hear them.",
-  surprise: "There is one little thing tucked away here, just for you."
+  surprise: "There is one little thing tucked away here, just for you.",
+  openwhen: "A few words for whatever kind of day finds you.",
+  timeline: "Three little moments, and all the lovely days still to come."
 };
 
 const $prompt = $("#prompt");
@@ -106,9 +115,30 @@ function setFormat(format) {
 }
 
 function syncFormatFields(format) {
-  $("#editor-format").value = formatNames[format] ? format : "letter";
-  $("#track-fields").hidden = format !== "soundtrack";
-  $("#surprise-fields").hidden = format !== "surprise";
+  const selected = formatNames[format] ? format : "letter";
+  $("#editor-format").value = selected;
+  $("#track-fields").hidden = selected !== "soundtrack";
+  $("#surprise-fields").hidden = selected !== "surprise";
+
+  const defaults = {
+    labels: ["A moment you share", "Something you admire", "A wish for them"],
+    placeholders: ["That rainy drive home", "How you make people feel seen", "More slow mornings together"],
+    intro: "Fine-tune the page and keep the little moments that matter."
+  };
+  const details = selected === "openwhen" ? {
+    labels: ["Open when you miss me", "Open when today feels heavy", "Open when you need to smile"],
+    placeholders: ["Remember our favorite little ritual…", "You have carried hard days before…", "Think about the time we…"],
+    intro: "Write a small note behind each moment. They can open just the one they need."
+  } : selected === "timeline" ? {
+    labels: ["The day we met", "The moment it felt like us", "What comes next"],
+    placeholders: ["Where it began…", "The moment I knew…", "All the things still ahead…"],
+    intro: "Tell your story in order, from the beginning to the future you are making."
+  } : defaults;
+  $("#details-intro").textContent = details.intro;
+  ["one", "two", "three"].forEach((position, index) => {
+    $("#detail-" + position + "-label").textContent = details.labels[index];
+    $("#detail-" + position).placeholder = details.placeholders[index];
+  });
 }
 
 function showToast(message) {
@@ -248,13 +278,20 @@ function renderExport(draft) {
   const occasion = safeText(draft.occasion);
   const signature = safeText(draft.signature || "With all my love");
   const note = safeText(draft.note).replace(/\r?\n/g, "<br>");
-  const details = (draft.details || []).filter((item) => String(item || "").trim());
+  const detailItems = (draft.details || []).slice(0, 3).map((item, index) => ({ text: String(item || "").trim(), index })).filter((item) => item.text);
+  const details = detailItems.map((item) => item.text);
   const format = formatNames[draft.format] ? draft.format : "letter";
   const heading = formatHeadings[format];
+  const openWhenTitles = ["When you miss me", "When today feels heavy", "When you need a reason to smile"];
+  const timelineTitles = ["Where it began", "A moment that felt like us", "Still to come"];
   const cards = details.length
-    ? '<div class="moment-grid">' + details.map((item, index) => format === "reasons"
-      ? '<details class="moment reason"><summary><span>0' + (index + 1) + '</span><strong>Open this little reason&nbsp; ✧</strong></summary><p>' + safeText(item) + '</p></details>'
-      : '<article class="moment"><span>0' + (index + 1) + '</span><p>' + safeText(item) + '</p></article>').join("") + '</div>'
+    ? format === "openwhen"
+      ? '<div class="moment-grid openwhen-list">' + detailItems.map(({ text, index }) => '<details class="moment reason openwhen-card"><summary><span>✧</span><strong>' + openWhenTitles[index] + '</strong></summary><p>' + safeText(text) + '</p></details>').join("") + '</div>'
+      : format === "timeline"
+        ? '<ol class="moment-grid timeline-list">' + detailItems.map(({ text, index }) => '<li class="timeline-item"><span class="timeline-marker" aria-hidden="true">' + String(index + 1).padStart(2, "0") + '</span><div><p class="timeline-kicker">' + timelineTitles[index] + '</p><p>' + safeText(text) + '</p></div></li>').join("") + '</ol>'
+        : '<div class="moment-grid">' + detailItems.map(({ text, index }) => format === "reasons"
+          ? '<details class="moment reason"><summary><span>0' + (index + 1) + '</span><strong>Open this little reason&nbsp; ✧</strong></summary><p>' + safeText(text) + '</p></details>'
+          : '<article class="moment"><span>0' + (index + 1) + '</span><p>' + safeText(text) + '</p></article>').join("") + '</div>'
     : '<p class="closing-copy">Come back to this little corner whenever you need a reminder of how loved you are.</p>';
   const photoStyle = draft.photo ? ' style="--keepsake-photo:url(&quot;' + safeText(draft.photo) + '&quot;)"' : "";
   const theme = safeText(String(draft.theme || "celestial").toLowerCase());
@@ -276,7 +313,7 @@ function renderExport(draft) {
     : "";
   const finalNote = safeText(draft.surpriseNote || "I hope you never forget: you make the world softer just by being in it.").replace(/\r?\n/g, "<br>");
   const exportCss = String.raw`
-    .page.experience-museum .moment-grid{display:flex;flex-direction:column;gap:0;max-width:720px;margin:0 auto;text-align:left;border-left:1px solid color-mix(in srgb,var(--a) 50%,transparent);padding-left:24px}.page.experience-museum .moment{min-height:0;border:0;border-bottom:1px solid rgba(255,255,255,.11);background:transparent;padding:20px 22px}.page.experience-museum .moment:before{content:"";position:absolute;left:-30px;top:25px;width:10px;height:10px;border:1px solid var(--a);border-radius:50%;background:#161725;box-shadow:0 0 12px var(--glow)}.page.experience-reasons .moment-grid{max-width:850px;margin:0 auto}.moment.reason{padding:0;min-height:110px}.moment.reason summary{min-height:110px;display:flex;align-items:center;gap:17px;padding:20px;cursor:pointer;list-style:none}.moment.reason summary::-webkit-details-marker{display:none}.moment.reason summary strong{font:italic 17px Georgia,serif;color:#eadde2}.moment.reason[open] summary{min-height:50px;border-bottom:1px solid rgba(255,255,255,.1)}.moment.reason[open] p{padding:0 20px 19px;margin:12px 0 0}.voice-card,.track-card,.surprise-card{margin:18px auto 74px;padding:clamp(23px,5vw,52px);max-width:780px;border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--glow) 23%,transparent),transparent 55%),rgba(255,255,255,.025);text-align:center}.voice-card h2,.track-card h2,.surprise-card h2{font-size:clamp(25px,4vw,40px)}.voice-card audio{width:min(420px,100%);margin-top:16px;accent-color:var(--a)}.track-card{display:flex;align-items:center;justify-content:center;gap:27px;text-align:left}.record-art{flex:0 0 112px;width:112px;height:112px;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(circle,#171722 0 5px,#282434 6px 7px);color:var(--a);font-size:37px;box-shadow:0 0 35px color-mix(in srgb,var(--glow) 32%,transparent);animation:float 9s ease-in-out infinite}.track-card .section-kicker{margin:0}.track-artist,.track-hint{font:11px/1.6 Arial,sans-serif;color:#aba2af}.track-link,.surprise-reveal{display:inline-block;margin-top:10px;border:1px solid color-mix(in srgb,var(--a) 65%,transparent);padding:11px 15px;color:#f4e1df;background:rgba(255,255,255,.035);font:9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}.track-link:hover,.surprise-reveal:hover{background:var(--a);color:#201822}.surprise-answer{margin:18px auto 0;max-width:560px;color:#ead8dd;font:italic 19px/1.7 Georgia,serif}.surprise-answer[hidden]{display:none}.reveal-note{pointer-events:auto}.page.reduce-motion .art,.page.reduce-motion .record-art{animation:none}.page.reduce-motion .reveal-note{transition:none}.end{flex-wrap:wrap;gap:10px}.end .made-by{width:100%;text-align:center;opacity:.65}@media(max-width:650px){.track-card{flex-direction:column;text-align:center;gap:17px}.record-art{flex-basis:82px;width:82px;height:82px}.voice-card,.track-card,.surprise-card{margin-bottom:54px}.page.experience-museum .moment-grid{margin-left:8px}.moment.reason summary{min-height:90px}}
+    .page.experience-museum .moment-grid{display:flex;flex-direction:column;gap:0;max-width:720px;margin:0 auto;text-align:left;border-left:1px solid color-mix(in srgb,var(--a) 50%,transparent);padding-left:24px}.page.experience-museum .moment{min-height:0;border:0;border-bottom:1px solid rgba(255,255,255,.11);background:transparent;padding:20px 22px}.page.experience-museum .moment:before{content:"";position:absolute;left:-30px;top:25px;width:10px;height:10px;border:1px solid var(--a);border-radius:50%;background:#161725;box-shadow:0 0 12px var(--glow)}.page.experience-reasons .moment-grid,.page.experience-openwhen .moment-grid{max-width:850px;margin:0 auto}.page.experience-openwhen .openwhen-card{margin-bottom:13px;min-height:0}.page.experience-openwhen .openwhen-card summary{min-height:92px}.page.experience-openwhen .openwhen-card[open] p{line-height:1.85}.page.experience-timeline .timeline-list{display:grid;gap:0;max-width:780px;margin:15px auto 75px;padding:0;list-style:none;text-align:left}.page.experience-timeline .timeline-item{position:relative;display:grid;grid-template-columns:48px 1fr;gap:20px;padding:0 0 34px}.page.experience-timeline .timeline-item:not(:last-child):before{content:"";position:absolute;left:23px;top:46px;bottom:0;width:1px;background:color-mix(in srgb,var(--a) 55%,transparent)}.page.experience-timeline .timeline-marker{z-index:1;display:grid;place-items:center;width:47px;height:47px;border:1px solid var(--a);border-radius:50%;background:#171722;color:var(--a);font:11px Arial,sans-serif}.page.experience-timeline .timeline-item>div{padding-top:5px}.page.experience-timeline .timeline-item p{margin:0}.page.experience-timeline .timeline-kicker{margin:0 0 8px!important;color:var(--a);font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}.moment.reason{padding:0;min-height:110px}.moment.reason summary{min-height:110px;display:flex;align-items:center;gap:17px;padding:20px;cursor:pointer;list-style:none}.moment.reason summary::-webkit-details-marker{display:none}.moment.reason summary strong{font:italic 17px Georgia,serif;color:#eadde2}.moment.reason[open] summary{min-height:50px;border-bottom:1px solid rgba(255,255,255,.1)}.moment.reason[open] p{padding:0 20px 19px;margin:12px 0 0}.voice-card,.track-card,.surprise-card{margin:18px auto 74px;padding:clamp(23px,5vw,52px);max-width:780px;border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--glow) 23%,transparent),transparent 55%),rgba(255,255,255,.025);text-align:center}.voice-card h2,.track-card h2,.surprise-card h2{font-size:clamp(25px,4vw,40px)}.voice-card audio{width:min(420px,100%);margin-top:16px;accent-color:var(--a)}.track-card{display:flex;align-items:center;justify-content:center;gap:27px;text-align:left}.record-art{flex:0 0 112px;width:112px;height:112px;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(circle,#171722 0 5px,#282434 6px 7px);color:var(--a);font-size:37px;box-shadow:0 0 35px color-mix(in srgb,var(--glow) 32%,transparent);animation:float 9s ease-in-out infinite}.track-card .section-kicker{margin:0}.track-artist,.track-hint{font:11px/1.6 Arial,sans-serif;color:#aba2af}.track-link,.surprise-reveal{display:inline-block;margin-top:10px;border:1px solid color-mix(in srgb,var(--a) 65%,transparent);padding:11px 15px;color:#f4e1df;background:rgba(255,255,255,.035);font:9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}.track-link:hover,.surprise-reveal:hover{background:var(--a);color:#201822}.surprise-answer{margin:18px auto 0;max-width:560px;color:#ead8dd;font:italic 19px/1.7 Georgia,serif}.surprise-answer[hidden]{display:none}.reveal-note{pointer-events:auto}.page.reduce-motion .art,.page.reduce-motion .record-art{animation:none}.page.reduce-motion .reveal-note{transition:none}.end{flex-wrap:wrap;gap:10px}.end .made-by{width:100%;text-align:center;opacity:.65}@media(max-width:650px){.track-card{flex-direction:column;text-align:center;gap:17px}.record-art{flex-basis:82px;width:82px;height:82px}.voice-card,.track-card,.surprise-card{margin-bottom:54px}.page.experience-museum .moment-grid{margin-left:8px}.moment.reason summary{min-height:90px}}
     @media print{body{background:#fff;color:#211b20}.backdrop{opacity:.2}.page{background:#fff;color:#211b20}.nav,.sound,.scroll-mark,.open-note{display:none}.hero{min-height:420px}.art{animation:none;opacity:.55}.section,.voice-card,.track-card,.surprise-card,.moment{break-inside:avoid;border-color:#d9ccd2;color:#211b20}.letter,.moment p,.closing-copy,.track-artist,.surprise-answer{color:#332b31}.moments{padding-bottom:25px}.reveal-wrap{display:none}a{color:#533847}}
   `;
   const formatTagline = formatTaglines[format];
@@ -650,7 +687,7 @@ async function loadLocalWriter() {
   $("#ai-progress-wrap").hidden = false;
   status.textContent = "The first download is about 900 MB. It stays in your browser cache.";
   try {
-    const module = await import("https://esm.sh/@mlc-ai/web-llm@0.2.89");
+    const module = await import(/* @vite-ignore */ "https://esm.sh/@mlc-ai/web-llm@0.2.89");
     localEngine = await module.CreateMLCEngine(MODEL_ID, {
       initProgressCallback: (progress) => {
         const ratio = Number(progress?.progress || 0);
@@ -920,6 +957,31 @@ $("#share-site").addEventListener("click", async () => {
     showToast("File sharing is unavailable here, so the keepsake was downloaded.");
   }
 });
+$("#share-link").addEventListener("click", async () => {
+  if (!currentDraft) return;
+  readEditorIntoDraft();
+  try {
+    const link = await createGiftLink(currentDraft);
+    const title = "A little world for " + currentDraft.name;
+    if (navigator.share) {
+      await navigator.share({ title, text: "A little gift made with Dearly", url: link });
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(link);
+      showToast(currentDraft.photo || currentDraft.voiceNote
+        ? "Private link copied. Photo and voice stay on this device."
+        : "Private link copied and ready to send.");
+    } else {
+      window.prompt("Copy this private Dearly link. Anyone with it can read the gift:", link);
+    }
+  } catch (error) {
+    if (error?.name === "AbortError") return;
+    if (String(error?.message || "").includes("long")) {
+      showToast("This gift is too long for a link. Download the full keepsake instead.");
+    } else {
+      showToast("The private link could not be shared here. Try Share file instead.");
+    }
+  }
+});
 $("#export-backup").addEventListener("click", exportDraftBackup);
 $("#saved-search").addEventListener("input", renderSavedList);
 $("#import-backup").addEventListener("change", (event) => {
@@ -1000,8 +1062,41 @@ $prompt.addEventListener("input", () => {
   $("#char-count").textContent = $prompt.value.length + " / 2000";
   if (!$error.hidden) $error.hidden = true;
 });
+let wizardStep = 1;
+function setWizardStep(step, focus = false) {
+  wizardStep = Math.max(1, Math.min(3, Number(step) || 1));
+  $(".wizard-pane").forEach((pane) => {
+    const active = Number(pane.dataset.wizardPane) === wizardStep;
+    pane.hidden = !active;
+    pane.classList.toggle("is-active", active);
+  });
+  $(".wizard-step").forEach((button) => {
+    const active = Number(button.dataset.wizardTarget) === wizardStep;
+    button.classList.toggle("current", active);
+    if (active) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
+  $("#wizard-step-label").textContent = "STEP 0" + wizardStep + " OF 03";
+  $(".wizard-progress").setAttribute("aria-valuenow", String(wizardStep));
+  $("#wizard-progress-fill").style.width = ((wizardStep / 3) * 100) + "%";
+  $("#wizard-back").hidden = wizardStep === 1;
+  $("#wizard-next").hidden = wizardStep === 3;
+  $("#wizard-next").innerHTML = wizardStep === 1
+    ? 'Continue to the details <span aria-hidden="true">→</span>'
+    : 'Choose the visual world <span aria-hidden="true">→</span>';
+  $("#create-row").hidden = wizardStep !== 3;
+  if (focus) {
+    const pane = $('.wizard-pane[data-wizard-pane="' + wizardStep + '"]');
+    pane.querySelector("input,select,textarea,button")?.focus({ preventScroll: true });
+  }
+}
+$("#wizard-next").addEventListener("click", () => setWizardStep(wizardStep + 1, true));
+$("#wizard-back").addEventListener("click", () => setWizardStep(wizardStep - 1, true));
+$(".wizard-step").forEach((button) => button.addEventListener("click", () => setWizardStep(Number(button.dataset.wizardTarget), true)));
+setWizardStep(1);
 $(".seed-chip, .prompt-seed").forEach((button) => {
   button.addEventListener("click", () => {
+    setWizardStep(1);
     if (button.dataset.format) setFormat(button.dataset.format);
     $prompt.value = button.dataset.prompt || "";
     $("#char-count").textContent = $prompt.value.length + " / 2000";
@@ -1105,6 +1200,16 @@ addHeroDepthMotion();
 setTheme(selectedTheme);
 setFormat(selectedFormat);
 updateDraftCount();
+readGiftFromLocation().then((sharedGift) => {
+  if (!sharedGift) return;
+  const frame = document.createElement("iframe");
+  frame.className = "shared-gift-frame";
+  frame.title = "A little world for " + sharedGift.name;
+  frame.setAttribute("sandbox", "allow-scripts allow-modals");
+  frame.srcdoc = renderExport(sharedGift);
+  document.body.classList.add("shared-gift-view");
+  document.body.replaceChildren(frame);
+}).catch(() => {});
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("Dearly offline shell unavailable", error));
