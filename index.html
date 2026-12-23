@@ -257,7 +257,7 @@
       <header class="editor-header"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR KEEPSAKE</p><h2 id="editor-title">A world for <em id="editor-recipient">someone special.</em></h2></div><button class="icon-button" type="button" id="close-editor" aria-label="Close editor">×</button></header>
       <div class="editor-toolbar">
         <div class="toolbar-left"><span class="live-dot"></span><span>LIVE PREVIEW</span><div class="device-switch" role="group" aria-label="Preview size"><button type="button" class="device-button active" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" class="device-button" data-device="mobile" aria-pressed="false">Phone</button></div></div>
-        <div class="toolbar-actions"><button type="button" class="soft-button" id="save-draft">Save</button><button type="button" class="soft-button" id="print-site">Print / PDF</button><button type="button" class="soft-button" id="share-site">Share file</button><button type="button" class="soft-button" id="share-link" title="Make a private link containing text only">Private link</button><button type="button" class="export-button" id="export-site"><span>↓</span> Download</button></div>
+        <div class="toolbar-actions"><button type="button" class="soft-button" id="save-draft">Save</button><button type="button" class="soft-button" id="print-site">Print / PDF</button><button type="button" class="soft-button" id="share-site">Share file</button><button type="button" class="soft-button" id="share-link" title="Make a private link containing text only">Private link</button><button type="button" class="soft-button" id="share-qr" title="Create a QR code and printable gift card">QR card</button><button type="button" class="export-button" id="export-site"><span>↓</span> Download</button></div>
       </div>
       <p class="share-link-note">A private link contains the gift text in its URL. Anyone with the link can view it. Photos and voice notes stay out of links.</p>
       <div class="editor-body">
@@ -337,6 +337,40 @@
       <input id="saved-search" class="saved-search" type="search" placeholder="Search names, occasions, or stories">
       <div class="saved-tools"><button class="soft-button" id="export-backup" type="button">Export backup</button><label class="soft-button import-backup" for="import-backup">Import backup<input id="import-backup" type="file" accept="application/json,.json" hidden></label></div>
       <div id="saved-list" class="saved-list"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop share-qr-backdrop" id="share-qr-modal" hidden>
+    <section class="share-qr-dialog" role="dialog" aria-modal="true" aria-labelledby="share-qr-title">
+      <header class="share-qr-header">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE WORLD, READY TO SHARE</p><h2 id="share-qr-title">Make it <em>easy to find.</em></h2></div>
+        <button class="icon-button" type="button" id="close-share-qr" aria-label="Close QR sharing">×</button>
+      </header>
+      <div class="share-qr-body">
+        <div class="share-card-stage">
+          <article class="qr-print-card" id="qr-print-card">
+            <p class="qr-card-kicker">A LITTLE GIFT, MADE JUST FOR YOU</p>
+            <h3 id="share-card-recipient">Someone special</h3>
+            <p class="qr-card-occasion" id="share-card-occasion">A little something for you</p>
+            <div class="qr-code-paper"><img id="share-qr-image" alt="" width="260" height="260"></div>
+            <p class="qr-card-instruction">Scan to open your little world</p>
+            <p class="qr-card-signature" id="share-card-signature">With love</p>
+            <span class="qr-card-brand">dearly<span>.</span></span>
+          </article>
+        </div>
+        <div class="share-qr-side">
+          <p class="share-qr-lede">A keepsake card for a screen, a text, or a little printout. The QR code opens the gift’s private link.</p>
+          <div class="share-privacy-note"><span aria-hidden="true">✧</span><p>Anyone with the QR or link can read the gift. Its words are encoded on your device; photos and voice notes stay out of the link.</p></div>
+          <p class="share-code-hint">You can share the full link or let your phone share it in a message. A short typed code would need online storage, so this card works directly from the link.</p>
+          <div class="share-qr-actions">
+            <button class="share-qr-primary" id="share-qr-native" type="button">Share link <span aria-hidden="true">↗</span></button>
+            <button class="share-qr-action" id="copy-share-qr-link" type="button">Copy private link</button>
+            <button class="share-qr-action" id="download-share-qr" type="button">Download QR image</button>
+            <button class="share-qr-action" id="print-share-card" type="button">Print gift card</button>
+          </div>
+          <p class="share-qr-footnote">QR generation stays in this browser. Print or download the card to share it later.</p>
+        </div>
+      </div>
     </section>
   </div>
 
