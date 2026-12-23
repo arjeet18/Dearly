@@ -115,7 +115,7 @@ export async function createGiftLink(value: Record<string, unknown>): Promise<st
   const gift = cleanGift(value);
   if (!gift) throw new Error("Invalid gift draft");
   const json = new TextEncoder().encode(JSON.stringify(gift));
-  const candidates = [{ prefix: "j1.", bytes: json }];
+  const candidates: Array<{ prefix: string; bytes: Uint8Array }> = [{ prefix: "j1.", bytes: json }];
   const compressed = await gzip(json);
   if (compressed) candidates.push({ prefix: "g1.", bytes: compressed });
   candidates.sort((a, b) => a.bytes.length - b.bytes.length);
