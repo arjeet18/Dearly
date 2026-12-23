@@ -110,7 +110,7 @@ function safeHttpUrl(value) {
 
 function setFormat(format) {
   selectedFormat = formatNames[format] ? format : "letter";
-  $(".experience-option").forEach((button) => {
+  $$(".experience-option").forEach((button) => {
     const active = button.dataset.format === selectedFormat;
     button.classList.toggle("selected", active);
     button.setAttribute("aria-checked", String(active));
@@ -1081,7 +1081,7 @@ $("#import-backup").addEventListener("change", (event) => {
   event.target.value = "";
 });
 function enableRadioKeyboard(selector, select) {
-  const buttons = $(selector);
+  const buttons = $$(selector);
   buttons.forEach((button, index) => button.addEventListener("keydown", (event) => {
     if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
@@ -1091,7 +1091,7 @@ function enableRadioKeyboard(selector, select) {
     next.focus();
   }));
 }
-$(".experience-option").forEach((button) => button.addEventListener("click", () => setFormat(button.dataset.format)));
+$$(".experience-option").forEach((button) => button.addEventListener("click", () => setFormat(button.dataset.format)));
 enableRadioKeyboard(".experience-option", setFormat);
 enableRadioKeyboard(".theme-option", (theme) => { themeWasChosen = true; setTheme(theme); });
 $("#local-ai-button").addEventListener("click", loadLocalWriter);
@@ -1157,12 +1157,12 @@ $prompt.addEventListener("input", () => {
 let wizardStep = 1;
 function setWizardStep(step, focus = false) {
   wizardStep = Math.max(1, Math.min(3, Number(step) || 1));
-  $(".wizard-pane").forEach((pane) => {
+  $$(".wizard-pane").forEach((pane) => {
     const active = Number(pane.dataset.wizardPane) === wizardStep;
     pane.hidden = !active;
     pane.classList.toggle("is-active", active);
   });
-  $(".wizard-step").forEach((button) => {
+  $$(".wizard-step").forEach((button) => {
     const active = Number(button.dataset.wizardTarget) === wizardStep;
     button.classList.toggle("current", active);
     if (active) button.setAttribute("aria-current", "step");
@@ -1184,9 +1184,9 @@ function setWizardStep(step, focus = false) {
 }
 $("#wizard-next").addEventListener("click", () => setWizardStep(wizardStep + 1, true));
 $("#wizard-back").addEventListener("click", () => setWizardStep(wizardStep - 1, true));
-$(".wizard-step").forEach((button) => button.addEventListener("click", () => setWizardStep(Number(button.dataset.wizardTarget), true)));
+$$(".wizard-step").forEach((button) => button.addEventListener("click", () => setWizardStep(Number(button.dataset.wizardTarget), true)));
 setWizardStep(1);
-$(".seed-chip, .prompt-seed").forEach((button) => {
+$$(".seed-chip, .prompt-seed").forEach((button) => {
   button.addEventListener("click", () => {
     setWizardStep(1);
     if (button.dataset.format) setFormat(button.dataset.format);
@@ -1196,7 +1196,7 @@ $(".seed-chip, .prompt-seed").forEach((button) => {
     $("#studio").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
-$(".theme-option").forEach((button) => button.addEventListener("click", () => { themeWasChosen = true; setTheme(button.dataset.theme); }));
+$$(".theme-option").forEach((button) => button.addEventListener("click", () => { themeWasChosen = true; setTheme(button.dataset.theme); }));
 $$(".control-tab").forEach((button) => {
   button.addEventListener("click", () => {
     $$(".control-tab").forEach((tab) => {
@@ -1223,7 +1223,7 @@ $("#mobile-menu").addEventListener("click", () => {
   $("#mobile-menu").setAttribute("aria-expanded", String(expanded));
   $("#mobile-menu").setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
 });
-$(".topnav a").forEach((link) => link.addEventListener("click", () => {
+$$(".topnav a").forEach((link) => link.addEventListener("click", () => {
   $(".topnav").classList.remove("open");
   $("#mobile-menu").setAttribute("aria-expanded", "false");
   $("#mobile-menu").setAttribute("aria-label", "Open navigation");
@@ -1240,7 +1240,7 @@ $shareQrModal.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   const activeModal = !$shareQrModal.hidden ? $shareQrModal : !$editorModal.hidden ? $editorModal : !$savedModal.hidden ? $savedModal : null;
   if (event.key === "Tab" && activeModal) {
-    const focusable = $('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),iframe,[tabindex]:not([tabindex="-1"])', activeModal)
+    const focusable = $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),iframe,[tabindex]:not([tabindex="-1"])', activeModal)
       .filter((element) => !element.hidden && element.getClientRects().length);
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -1263,7 +1263,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 function revealPageElements() {
-  const targets = $(".hero-copy, .hero-art-wrap, .section-heading, .formats-area, .studio-grid, .inspiration-heading, .inspiration-card, .how-intro, .how-step, .site-footer");
+  const targets = $$(".hero-copy, .hero-art-wrap, .section-heading, .formats-area, .studio-grid, .inspiration-heading, .inspiration-card, .how-intro, .how-step, .site-footer");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
     targets.forEach((target) => target.classList.add("is-visible"));
     return;
