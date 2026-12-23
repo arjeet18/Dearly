@@ -1,4 +1,5 @@
 import { createGiftLink, readGiftFromLocation } from "./src/share.ts";
+import QRCode from "qrcode";
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const STORAGE_KEY = "dearly-drafts-v1";
@@ -67,6 +68,7 @@ const $mood = $("#mood");
 const $create = $("#create-button");
 const $editorModal = $("#editor-modal");
 const $savedModal = $("#saved-modal");
+const $shareQrModal = $("#share-qr-modal");
 const $letterEdit = $("#letter-edit");
 const $preview = $("#generated-preview");
 const $error = $("#form-error");
@@ -74,6 +76,9 @@ const $install = $("#install-app");
 let deferredInstallPrompt = null;
 let editorReturnFocus = null;
 let savedReturnFocus = null;
+let shareQrReturnFocus = null;
+let shareQrLink = "";
+let shareQrSvg = "";
 
 function safeText(value) {
   return String(value || "").replace(/[&<>"']/g, (character) => ({
@@ -147,6 +152,74 @@ function showToast(message) {
   toast.classList.add("visible");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+}
+
+function closeShareQr() {
+  $shareQrModal.hidden = true;
+  if (!$editorModal.hidden || !$savedModal.hidden) document.body.style.overflow = "hidden";
+  else document.body.style.overflow = "";
+  const target = shareQrReturnFocus;
+  shareQrReturnFocus = null;
+  if (target?.isConnected && !target.closest("[hidden]")) target.focus();
+}
+
+async function openShareQr() {
+  if (!currentDraft) return;
+  readEditorIntoDraft();
+  try {
+    const link = await createGiftLink(currentDraft);
+    const svg = await QRCode.toString(link, {
+      type: "svg",
+      errorCorrectionLevel: "L",
+      margin: 4,
+      width: 640,
+      color: { dark: "#20342a", light: "#fffdf8" }
+    });
+    shareQrLink = link;
+    shareQrSvg = svg;
+    $("#share-qr-image").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    $("#share-qr-image").alt = "QR code for the private gift for " + (currentDraft.name || "someone special");
+    $("#share-card-recipient").textContent = currentDraft.name || "someone special";
+    $("#share-card-occasion").textContent = currentDraft.occasion || "A little something for you";
+    $("#share-card-signature").textContent = currentDraft.signature ? "With love, " + currentDraft.signature : "With love";
+    shareQrReturnFocus = document.activeElement;
+    $shareQrModal.hidden = false;
+    $("#close-share-qr").focus();
+  } catch (error) {
+    const message = String(error?.message || "");
+    showToast(message.toLowerCase().includes("too long") || message.toLowerCase().includes("too big")
+      ? "This gift link is too large for a QR. Shorten the letter or share the link directly."
+      : "The QR could not be made. You can still copy or share the private link.");
+  }
+}
+
+async function copyShareQrLink() {
+  if (!shareQrLink) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(shareQrLink);
+    showToast("Private gift link copied and ready to share.");
+  } catch {
+    window.prompt("Copy this private Dearly link. Anyone with it can read the gift:", shareQrLink);
+  }
+}
+
+function downloadShareQr() {
+  if (!shareQrSvg || !currentDraft) return;
+  const blob = new Blob([shareQrSvg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = shortSlug(currentDraft.name) + "-dearly-qr.svg";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Printable QR image downloaded.");
+}
+
+function printShareCard() {
+  if (!shareQrLink) return;
+  document.body.classList.add("printing-share-card");
+  window.print();
 }
 
 function readDrafts() {
@@ -957,6 +1030,25 @@ $("#share-site").addEventListener("click", async () => {
     showToast("File sharing is unavailable here, so the keepsake was downloaded.");
   }
 });
+$("#share-qr").addEventListener("click", openShareQr);
+$("#close-share-qr").addEventListener("click", closeShareQr);
+$("#copy-share-qr-link").addEventListener("click", copyShareQrLink);
+$("#share-qr-native").addEventListener("click", async () => {
+  if (!shareQrLink) return;
+  const title = "A little world for " + (currentDraft?.name || "someone special");
+  if (!navigator.share) {
+    await copyShareQrLink();
+    return;
+  }
+  try {
+    await navigator.share({ title, text: "A little gift made with Dearly", url: shareQrLink });
+  } catch (error) {
+    if (error?.name !== "AbortError") showToast("Sharing is unavailable here. Copy the private link instead.");
+  }
+});
+$("#download-share-qr").addEventListener("click", downloadShareQr);
+$("#print-share-card").addEventListener("click", printShareCard);
+window.addEventListener("afterprint", () => document.body.classList.remove("printing-share-card"));
 $("#share-link").addEventListener("click", async () => {
   if (!currentDraft) return;
   readEditorIntoDraft();
@@ -1142,8 +1234,11 @@ $editorModal.addEventListener("click", (event) => {
 $savedModal.addEventListener("click", (event) => {
   if (event.target === $savedModal) closeSaved();
 });
+$shareQrModal.addEventListener("click", (event) => {
+  if (event.target === $shareQrModal) closeShareQr();
+});
 document.addEventListener("keydown", (event) => {
-  const activeModal = !$editorModal.hidden ? $editorModal : !$savedModal.hidden ? $savedModal : null;
+  const activeModal = !$shareQrModal.hidden ? $shareQrModal : !$editorModal.hidden ? $editorModal : !$savedModal.hidden ? $savedModal : null;
   if (event.key === "Tab" && activeModal) {
     const focusable = $('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),iframe,[tabindex]:not([tabindex="-1"])', activeModal)
       .filter((element) => !element.hidden && element.getClientRects().length);
@@ -1162,7 +1257,8 @@ document.addEventListener("keydown", (event) => {
     setWritingMode(false);
     return;
   }
-  if (!$editorModal.hidden) closeEditor();
+  if (!$shareQrModal.hidden) closeShareQr();
+  else if (!$editorModal.hidden) closeEditor();
   else if (!$savedModal.hidden) closeSaved();
 });
 
