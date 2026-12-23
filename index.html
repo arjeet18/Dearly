@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f4f0e8">
   <meta name="description" content="Create a one-of-one gift website with words, motion and a little world of its own. Private, personal and made in your browser.">
   <title>dearly — make them a little world</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
+  <link rel="icon" href="%BASE_URL%icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="%BASE_URL%icon.svg">
   <link rel="stylesheet" href="./app.css">
 </head>
 <body>
@@ -66,7 +66,7 @@
       <section class="formats-area" id="formats" aria-labelledby="formats-title">
         <div class="formats-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> FIVE WAYS TO MAKE IT THEIRS</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> SEVEN WAYS TO MAKE IT THEIRS</p>
             <h3 id="formats-title">Choose the <em>feeling.</em></h3>
           </div>
           <p>Every format opens into its own little experience. You can change your mind in the editor.</p>
@@ -87,13 +87,26 @@
           <button class="experience-option" type="button" role="radio" aria-checked="false" data-format="surprise">
             <span class="experience-icon icon-surprise" aria-hidden="true">✦</span><strong>A little surprise</strong><span>A question and a hidden final note.</span>
           </button>
+          <button class="experience-option" type="button" role="radio" aria-checked="false" data-format="openwhen">
+            <span class="experience-icon icon-openwhen" aria-hidden="true">☾</span><strong>Open when…</strong><span>Little letters for the days they need you.</span>
+          </button>
+          <button class="experience-option" type="button" role="radio" aria-checked="false" data-format="timeline">
+            <span class="experience-icon icon-timeline" aria-hidden="true">↝</span><strong>Our little timeline</strong><span>Turn three shared moments into a story.</span>
+          </button>
         </div>
         <p class="format-description" id="format-description" aria-live="polite">A warm, cinematic letter with a gentle reveal and room for favorite memories.</p>
       </section>
 
       <div class="studio-grid">
         <section class="composer-panel" aria-labelledby="composer-title">
-          <div class="panel-topline"><span id="composer-title">YOUR CREATIVE BRIEF</span><span class="step-label">01 — 03</span></div>
+          <div class="panel-topline"><span id="composer-title">YOUR CREATIVE BRIEF</span><span class="step-label" id="wizard-step-label">STEP 01 OF 03</span></div>
+          <div class="wizard-steps" role="group" aria-label="Creation steps">
+            <button class="wizard-step current" type="button" data-wizard-target="1" aria-current="step"><span>01</span><strong>The story</strong></button>
+            <button class="wizard-step" type="button" data-wizard-target="2"><span>02</span><strong>The details</strong></button>
+            <button class="wizard-step" type="button" data-wizard-target="3"><span>03</span><strong>The look</strong></button>
+          </div>
+          <div class="wizard-progress" role="progressbar" aria-label="Creation progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span id="wizard-progress-fill"></span></div>
+          <div class="wizard-pane is-active" data-wizard-pane="1">
           <label class="field-label" for="prompt">Tell us about the person and the feeling</label>
           <div class="prompt-wrap">
             <textarea id="prompt" rows="5" maxlength="2000" placeholder="A little website for my sister Maya’s 25th birthday. She loves late-night drives, old songs, and laughing until we cry. Make it feel like a warm summer evening..."></textarea>
@@ -113,6 +126,8 @@
             <button class="seed-chip" type="button" data-prompt="A thank-you gift for my mum. She makes every room feel like home, loves the garden, and never lets anyone leave hungry. Make it warm, graceful, and full of gratitude.">A thank-you they can keep</button>
           </div>
 
+          </div>
+          <div class="wizard-pane" data-wizard-pane="2">
           <div class="details-row">
             <div class="form-field">
               <label class="field-label" for="recipient">Made for</label>
@@ -146,6 +161,8 @@
             </div>
           </div>
 
+          </div>
+          <div class="wizard-pane" data-wizard-pane="3">
           <div class="theme-area">
             <div class="field-label">Visual world <span class="field-hint">Auto-matched to your story · tap to override</span></div>
             <div class="theme-options" role="radiogroup" aria-label="Visual world">
@@ -170,7 +187,12 @@
             <button class="ai-load-button" id="local-ai-button" type="button">Enable <span aria-hidden="true">↗</span></button>
           </div>
 
-          <div class="create-row">
+          </div>
+          <div class="wizard-navigation-row">
+            <button class="wizard-back" id="wizard-back" type="button" hidden>← Back</button>
+            <button class="wizard-next" id="wizard-next" type="button">Continue to the details <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="create-row" id="create-row" hidden>
             <button class="create-button" id="create-button" type="button"><span class="button-spark">✦</span><span>Create their little world</span><span class="button-arrow">↗</span></button>
             <p>Instant mode is ready now. Your words stay on this device.</p>
           </div>
@@ -235,15 +257,16 @@
       <header class="editor-header"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR KEEPSAKE</p><h2 id="editor-title">A world for <em id="editor-recipient">someone special.</em></h2></div><button class="icon-button" type="button" id="close-editor" aria-label="Close editor">×</button></header>
       <div class="editor-toolbar">
         <div class="toolbar-left"><span class="live-dot"></span><span>LIVE PREVIEW</span><div class="device-switch" role="group" aria-label="Preview size"><button type="button" class="device-button active" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" class="device-button" data-device="mobile" aria-pressed="false">Phone</button></div></div>
-        <div class="toolbar-actions"><button type="button" class="soft-button" id="save-draft">Save</button><button type="button" class="soft-button" id="print-site">Print / PDF</button><button type="button" class="soft-button" id="share-site">Share</button><button type="button" class="export-button" id="export-site"><span>↓</span> Download</button></div>
+        <div class="toolbar-actions"><button type="button" class="soft-button" id="save-draft">Save</button><button type="button" class="soft-button" id="print-site">Print / PDF</button><button type="button" class="soft-button" id="share-site">Share file</button><button type="button" class="soft-button" id="share-link" title="Make a private link containing text only">Private link</button><button type="button" class="export-button" id="export-site"><span>↓</span> Download</button></div>
       </div>
+      <p class="share-link-note">A private link contains the gift text in its URL. Anyone with the link can view it. Photos and voice notes stay out of links.</p>
       <div class="editor-body">
         <div class="editor-controls">
           <div class="control-tabs" role="tablist"><button class="control-tab active" type="button" data-tab="words" role="tab" aria-selected="true">Words</button><button class="control-tab" type="button" data-tab="details" role="tab" aria-selected="false">Details</button></div>
           <div class="tab-content" id="tab-words">
             <label class="field-label" for="editor-format">Gift experience</label>
             <select id="editor-format" class="editor-format-select">
-              <option value="letter">Cinematic letter</option><option value="museum">Memory museum</option><option value="soundtrack">Soundtrack postcard</option><option value="reasons">Little reasons</option><option value="surprise">A little surprise</option>
+              <option value="letter">Cinematic letter</option><option value="museum">Memory museum</option><option value="soundtrack">Soundtrack postcard</option><option value="reasons">Little reasons</option><option value="surprise">A little surprise</option><option value="openwhen">Open when…</option><option value="timeline">Our little timeline</option>
             </select>
             <div class="writing-space">
               <div class="writing-space-top"><span class="writing-kicker">THE LETTER</span><span class="writing-count" id="letter-count" aria-live="polite">0 words · 0 characters</span></div>
@@ -276,10 +299,10 @@
             </div>
           </div>
           <div class="tab-content" id="tab-details" hidden>
-            <p class="details-intro">Fine-tune the page and keep the little moments that matter.</p>
-            <label class="field-label" for="detail-one">A moment you share</label><input id="detail-one" maxlength="100" placeholder="That rainy drive home">
-            <label class="field-label detail-label" for="detail-two">Something you admire</label><input id="detail-two" maxlength="100" placeholder="How you make people feel seen">
-            <label class="field-label detail-label" for="detail-three">A wish for them</label><input id="detail-three" maxlength="100" placeholder="More slow mornings together">
+            <p class="details-intro" id="details-intro">Fine-tune the page and keep the little moments that matter.</p>
+            <label class="field-label" id="detail-one-label" for="detail-one">A moment you share</label><textarea class="detail-editor" id="detail-one" rows="2" maxlength="600" placeholder="That rainy drive home"></textarea>
+            <label class="field-label detail-label" id="detail-two-label" for="detail-two">Something you admire</label><textarea class="detail-editor" id="detail-two" rows="2" maxlength="600" placeholder="How you make people feel seen"></textarea>
+            <label class="field-label detail-label" id="detail-three-label" for="detail-three">A wish for them</label><textarea class="detail-editor" id="detail-three" rows="2" maxlength="600" placeholder="More slow mornings together"></textarea>
             <div class="format-fields" id="track-fields" hidden>
               <p class="details-intro">Add a song link from your favorite music service. Dearly never copies or uploads the audio.</p>
               <label class="field-label detail-label" for="track-title">Song title</label><input id="track-title" maxlength="80" placeholder="The song that feels like us">
