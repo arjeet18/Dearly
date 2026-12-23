@@ -66,11 +66,40 @@ function fromBase64Url(value: string): Uint8Array {
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));
 }
 
+function binaryBlob(bytes: Uint8Array): Blob {
+  const copy = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(copy).set(bytes);
+  return new Blob([copy]);
+}
+
+async function readBounded(stream: ReadableStream<Uint8Array>): Promise<Uint8Array> {
+  const reader = stream.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    size += part.value.byteLength;
+    if (size > 128 * 1024) {
+      await reader.cancel();
+      throw new Error("Gift payload is too large");
+    }
+    chunks.push(part.value);
+  }
+  const output = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    output.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return output;
+}
+
 async function gzip(bytes: Uint8Array): Promise<Uint8Array | null> {
   if (typeof CompressionStream === "undefined") return null;
   try {
-    const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
-    return new Uint8Array(await new Response(stream).arrayBuffer());
+    const stream = binaryBlob(bytes).stream().pipeThrough(new CompressionStream("gzip"));
+    return await readBounded(stream);
   } catch {
     return null;
   }
@@ -78,8 +107,8 @@ async function gzip(bytes: Uint8Array): Promise<Uint8Array | null> {
 
 async function gunzip(bytes: Uint8Array): Promise<Uint8Array> {
   if (typeof DecompressionStream === "undefined") throw new Error("Unsupported compressed gift");
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  const stream = binaryBlob(bytes).stream().pipeThrough(new DecompressionStream("gzip"));
+  return readBounded(stream);
 }
 
 export async function createGiftLink(value: Record<string, unknown>): Promise<string> {
