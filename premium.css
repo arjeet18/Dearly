@@ -38,3 +38,17 @@
 .qr-card-photo-wrap[hidden]{display:none}
 .qr-card-photo-wrap img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 @media print{.qr-card-photo-wrap{break-inside:avoid}}
+
+.dearly-avatar-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px;text-align:left}
+.dearly-avatar-controls label{display:grid;gap:5px;color:#626e64;font-size:10px;font-weight:650}
+.dearly-avatar-controls select{width:100%;min-width:0;padding:7px 5px;border:1px solid #d8d0c2;border-radius:6px;background:#fffdf8;color:#334338;font-size:11px}
+.dearly-avatar-face{background:linear-gradient(135deg,var(--avatar-skin-light,#f6c9a8),var(--avatar-skin-dark,#d99a78))}
+.dearly-avatar-hair{background:linear-gradient(135deg,var(--avatar-hair-light,#48362f),var(--avatar-hair-dark,#211e1d))}
+.dearly-avatar-body{background:linear-gradient(135deg,var(--avatar-outfit-light,#8e9d83),var(--avatar-outfit-dark,#526a59))}
+.dearly-avatar[data-skin="light"]{--avatar-skin-light:#ffe0c5;--avatar-skin-dark:#eebc9b}
+.dearly-avatar[data-skin="deep"]{--avatar-skin-light:#a96849;--avatar-skin-dark:#75412f}
+.dearly-avatar[data-hair="brown"]{--avatar-hair-light:#80543b;--avatar-hair-dark:#4b3026}
+.dearly-avatar[data-hair="gold"]{--avatar-hair-light:#e6c16d;--avatar-hair-dark:#a77a32}
+.dearly-avatar[data-outfit="rose"]{--avatar-outfit-light:#d89a9f;--avatar-outfit-dark:#995c69}
+.dearly-avatar[data-outfit="blue"]{--avatar-outfit-light:#8caec1;--avatar-outfit-dark:#4b718a}
+@media(max-width:420px){.dearly-avatar-controls{grid-template-columns:1fr;gap:8px}}
