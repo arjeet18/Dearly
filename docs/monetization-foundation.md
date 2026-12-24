@@ -2,7 +2,7 @@
 
 ## Product decision
 
-Dearly will keep a useful free tier and may offer a one-time purchase for premium gift experiences. Candidate benefits are premium designs, animations, and printable downloads. The owner currently receives UPI payments using a **personal PhonePe QR**. No custom domain is required for the first version.
+Dearly will keep a useful free tier and offer a one-time purchase for premium gift experiences at **₹29 per gift/order**. Candidate benefits are premium designs, animations, and printable downloads; the exact bundle still needs confirmation. The owner currently receives UPI payments using a **personal PhonePe QR**. No custom domain is required for the first version.
 
 ## Current architecture
 
@@ -19,7 +19,7 @@ A personal QR can be displayed as a manual payment option only if its use for th
 For a cautious MVP:
 
 1. Keep the core gift creator free and fully usable.
-2. If the owner elects to accept a manual payment, show the QR and a clear amount/order reference to the customer.
+2. If the owner elects to accept a manual payment, show the QR and the fixed amount of **₹29** with a clear order reference to the customer.
 3. Let the customer submit a UTR/UPI transaction reference and mark the order **pending review**. Do not ask for a UPI PIN, OTP, password, or bank credentials.
 4. The owner independently checks the actual incoming credit in their PhonePe/bank transaction history. A screenshot, customer claim, redirect, URL parameter, or editable browser storage is not proof of payment.
 5. Only after independent verification should the owner issue/enable the paid deliverable through a controlled process. Do not automatically unlock premium features from a client-side "I paid" button.
@@ -37,7 +37,8 @@ If automated or remote premium unlocking is required, add a small server-side se
 ### Phase 1 — Manual pilot
 
 - Keep basic gift creation, preview, and sharing free.
-- Decide the exact premium feature bundle, amount, refund policy, and order process.
+- Set the one-time premium price to **₹29 per gift/order**.
+- Confirm the exact premium feature bundle and refund/order process.
 - If a personal QR is used, confirm with the bank/PhonePe that the account and QR may be used for the intended business receipts.
 - Keep manual payment verification and approval outside the static website until a secure backend exists.
 
@@ -59,7 +60,7 @@ If automated or remote premium unlocking is required, add a small server-side se
 ## Decisions still required
 
 1. Confirm whether the personal QR may be used for the intended commercial receipts, or obtain a merchant QR/account.
-2. Exact one-time price and premium feature bundle.
+2. Confirm the exact premium feature bundle included for ₹29.
 3. Whether manual review is acceptable for the pilot, or whether automated checkout is required.
 
 Until these are settled, do not add a fake checkout button or claim that premium payments are live.
