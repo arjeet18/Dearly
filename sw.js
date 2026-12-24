@@ -1,5 +1,14 @@
-const CACHE_NAME = "dearly-shell-v4";
-const SHELL = ["./", "./index.html", "./app.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "dearly-shell-v5";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./app.css",
+  "./app.js",
+  "./premium.css",
+  "./premium.js",
+  "./manifest.webmanifest",
+  "./icon.svg"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
