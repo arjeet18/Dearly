@@ -35,7 +35,12 @@
               <span class="dearly-avatar-spark">✦</span>
             </div>
             <strong>Your 3D character</strong>
-            <span class="dearly-premium-caption">A stylised character preview</span>
+            <span class="dearly-premium-caption">Customise the look of your character preview</span>
+            <div class="dearly-avatar-controls">
+              <label>Skin tone<select id="dearly-avatar-skin"><option value="warm">Warm</option><option value="light">Light</option><option value="deep">Deep</option></select></label>
+              <label>Hair<select id="dearly-avatar-hair"><option value="dark">Dark</option><option value="brown">Brown</option><option value="gold">Golden</option></select></label>
+              <label>Outfit<select id="dearly-avatar-outfit"><option value="sage">Sage</option><option value="rose">Rose</option><option value="blue">Blue</option></select></label>
+            </div>
           </section>
           <section class="dearly-premium-person">
             <label for="dearly-recipient-photo">Recipient's picture</label>
@@ -54,6 +59,16 @@
     document.body.append(modal);
 
     const close = () => { modal.hidden = true; openButton.focus(); };
+    const avatar = modal.querySelector(".dearly-avatar");
+    const applyAvatar = () => {
+      avatar.dataset.skin = modal.querySelector("#dearly-avatar-skin").value;
+      avatar.dataset.hair = modal.querySelector("#dearly-avatar-hair").value;
+      avatar.dataset.outfit = modal.querySelector("#dearly-avatar-outfit").value;
+    };
+    ["#dearly-avatar-skin", "#dearly-avatar-hair", "#dearly-avatar-outfit"].forEach((selector) => {
+      modal.querySelector(selector).addEventListener("change", applyAvatar);
+    });
+    applyAvatar();
     openButton.addEventListener("click", () => {
       modal.hidden = false;
       document.querySelector("#dearly-premium-close").focus();
