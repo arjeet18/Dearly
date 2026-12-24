@@ -2,13 +2,13 @@ name = "dearly-api"
 main = "src/index.js"
 compatibility_date = "2026-12-24"
 
-# Create the D1 database, then replace the placeholder ID below.
+# Dearly production D1 database.
 [[d1_databases]]
 binding = "DB"
 database_name = "dearly-db"
-database_id = "00000000000000000000000000000000"
+database_id = "a490d057-0568-431d-878c-58c7ae62477a"
 migrations_dir = "migrations"
 
 [vars]
-# Set this to the exact origin hosting the Dearly frontend, e.g. https://owner.github.io
-ALLOWED_ORIGIN = "https://YOUR-GITHUB-USERNAME.github.io"
+# GitHub Pages origin for the Dearly frontend.
+ALLOWED_ORIGIN = "https://arjeet18.github.io"
