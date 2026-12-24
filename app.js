@@ -4,6 +4,31 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const STORAGE_KEY = "dearly-drafts-v1";
 const MODEL_ID = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+const DEARLY_API = "https://calm-leaf-ba64dearly-api.ankitmaddheshiya550.workers.dev";
+let cachedPublishedGiftFingerprint = "";
+let cachedPublishedGiftLink = "";
+async function createPublishedGiftLink(draft) {
+  const gift = { name:draft.name, occasion:draft.occasion, signature:draft.signature, theme:draft.theme, format:draft.format, note:draft.note, details:draft.details||[], trackTitle:draft.trackTitle||"", trackArtist:draft.trackArtist||"", trackUrl:draft.trackUrl||"", surpriseQuestion:draft.surpriseQuestion||"", surpriseAnswer:draft.surpriseAnswer||"", surpriseNote:draft.surpriseNote||"" };
+  const fingerprint = JSON.stringify(gift);
+  if (fingerprint === cachedPublishedGiftFingerprint && cachedPublishedGiftLink) return cachedPublishedGiftLink;
+  const created = await fetch(DEARLY_API + "/v1/gifts", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({gift}) });
+  if (!created.ok) throw new Error("Could not save this gift online (" + created.status + ")");
+  const record = await created.json();
+  const published = await fetch(DEARLY_API + "/v1/gifts/" + record.id + "/publish", { method:"POST", headers:{authorization:"Bearer " + record.editToken} });
+  if (!published.ok) throw new Error("Gift saved but could not be published (" + published.status + ")");
+  const url = new URL(window.location.href); url.hash = ""; url.search = "?gift=" + encodeURIComponent(record.id);
+  cachedPublishedGiftFingerprint = fingerprint;
+  cachedPublishedGiftLink = url.href;
+  return cachedPublishedGiftLink;
+}
+async function readPublishedGiftFromUrl() {
+  const id = new URLSearchParams(window.location.search).get("gift");
+  if (!id || !/^[a-f0-9]{32}$/.test(id)) return null;
+  const result = await fetch(DEARLY_API + "/v1/gifts/" + id);
+  if (!result.ok) throw new Error("This shared gift could not be found.");
+  const body = await result.json(); return body.gift || null;
+}
+
 let selectedTheme = "celestial";
 let themeWasChosen = false;
 let currentDraft = null;
@@ -79,6 +104,7 @@ let savedReturnFocus = null;
 let shareQrReturnFocus = null;
 let shareQrLink = "";
 let shareQrSvg = "";
+let premiumRecipientPhotoUrl = "";
 
 function safeText(value) {
   return String(value || "").replace(/[&<>"']/g, (character) => ({
@@ -167,7 +193,7 @@ async function openShareQr() {
   if (!currentDraft) return;
   readEditorIntoDraft();
   try {
-    const link = await createGiftLink(currentDraft);
+    const link = await createPublishedGiftLink(currentDraft);
     const svg = await QRCode.toString(link, {
       type: "svg",
       errorCorrectionLevel: "L",
@@ -180,6 +206,11 @@ async function openShareQr() {
     $("#share-qr-image").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     $("#share-qr-image").alt = "QR code for the private gift for " + (currentDraft.name || "someone special");
     $("#share-card-recipient").textContent = currentDraft.name || "someone special";
+    const photoWrap = $("#share-card-photo-wrap");
+    const photoImage = $("#share-card-photo");
+    photoWrap.hidden = !premiumRecipientPhotoUrl;
+    if (premiumRecipientPhotoUrl) photoImage.src = premiumRecipientPhotoUrl;
+    else photoImage.removeAttribute("src");
     $("#share-card-occasion").textContent = currentDraft.occasion || "A little something for you";
     $("#share-card-signature").textContent = currentDraft.signature ? "With love, " + currentDraft.signature : "With love";
     shareQrReturnFocus = document.activeElement;
@@ -1053,7 +1084,7 @@ $("#share-link").addEventListener("click", async () => {
   if (!currentDraft) return;
   readEditorIntoDraft();
   try {
-    const link = await createGiftLink(currentDraft);
+    const link = await createPublishedGiftLink(currentDraft);
     const title = "A little world for " + currentDraft.name;
     if (navigator.share) {
       await navigator.share({ title, text: "A little gift made with Dearly", url: link });
@@ -1296,7 +1327,8 @@ addHeroDepthMotion();
 setTheme(selectedTheme);
 setFormat(selectedFormat);
 updateDraftCount();
-readGiftFromLocation().then((sharedGift) => {
+Promise.all([readGiftFromLocation(), readPublishedGiftFromUrl().catch((error) => { console.warn("Dearly shared gift could not be loaded", error); return null; })]).then(([localGift, remoteGift]) => {
+  const sharedGift = remoteGift || localGift;
   if (!sharedGift) return;
   const frame = document.createElement("iframe");
   frame.className = "shared-gift-frame";
@@ -1311,3 +1343,12 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("Dearly offline shell unavailable", error));
   });
 }
+window.addEventListener("dearly:recipient-photo", (event) => {
+  premiumRecipientPhotoUrl = typeof event.detail?.url === "string" ? event.detail.url : "";
+  const photoWrap = $("#share-card-photo-wrap");
+  const photoImage = $("#share-card-photo");
+  if (!photoWrap || !photoImage) return;
+  photoWrap.hidden = !premiumRecipientPhotoUrl;
+  if (premiumRecipientPhotoUrl) photoImage.src = premiumRecipientPhotoUrl;
+  else photoImage.removeAttribute("src");
+});

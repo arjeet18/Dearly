@@ -10,6 +10,7 @@
   <link rel="icon" href="%BASE_URL%icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="%BASE_URL%icon.svg">
   <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./premium.css">
 </head>
 <body>
   <div class="noise-layer" aria-hidden="true"></div>
@@ -351,6 +352,7 @@
           <article class="qr-print-card" id="qr-print-card">
             <p class="qr-card-kicker">A LITTLE GIFT, MADE JUST FOR YOU</p>
             <h3 id="share-card-recipient">Someone special</h3>
+            <div class="qr-card-photo-wrap" id="share-card-photo-wrap" hidden><img id="share-card-photo" alt="Recipient picture"></div>
             <p class="qr-card-occasion" id="share-card-occasion">A little something for you</p>
             <div class="qr-code-paper"><img id="share-qr-image" alt="" width="260" height="260"></div>
             <p class="qr-card-instruction">Scan to open your little world</p>
@@ -376,5 +378,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./premium.js"></script>
 </body>
 </html>

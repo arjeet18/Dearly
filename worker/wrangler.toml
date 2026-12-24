@@ -1,0 +1,14 @@
+name = "dearly-api"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+
+# Dearly production D1 database.
+[[d1_databases]]
+binding = "DB"
+database_name = "dearly-db"
+database_id = "a490d057-0568-431d-878c-58c7ae62477a"
+migrations_dir = "migrations"
+
+[vars]
+# GitHub Pages origin for the Dearly frontend.
+ALLOWED_ORIGIN = "https://arjeet18.github.io"

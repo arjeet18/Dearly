@@ -1,0 +1,54 @@
+
+/* Dearly premium studio prototype */
+.dearly-premium-open{border-color:#ad8c63!important;color:#72502f!important;background:#f7efe3!important}
+.dearly-premium-backdrop{position:fixed;z-index:10020;inset:0;display:grid;place-items:center;padding:22px;background:rgba(22,31,25,.68);backdrop-filter:blur(8px)}
+.dearly-premium-backdrop[hidden]{display:none}
+.dearly-premium-dialog{width:min(760px,100%);max-height:min(92dvh,900px);overflow:auto;padding:clamp(20px,4vw,36px);border:1px solid rgba(35,49,42,.15);border-radius:14px;background:#f8f6f0;color:#20342a;box-shadow:0 30px 90px rgba(0,0,0,.28)}
+.dearly-premium-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.dearly-premium-head h2{margin:0;font:500 clamp(32px,5vw,48px)/1.05 var(--serif);letter-spacing:-.045em}
+.dearly-premium-head h2 em{color:#ad5e49}
+.dearly-premium-intro{color:#657168;line-height:1.65;font-size:14px}
+.dearly-premium-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.dearly-premium-preview,.dearly-premium-person{min-width:0;padding:18px;border:1px solid rgba(35,49,42,.13);border-radius:10px;background:#fffdf8}
+.dearly-premium-preview{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px}
+.dearly-avatar-scene{position:relative;width:100%;height:190px;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:radial-gradient(circle at 50% 45%,#f4d9c4,#d9c9b9 60%,#c6c3b3)}
+.dearly-avatar-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:#fff8df;filter:blur(20px);opacity:.8}
+.dearly-avatar-orbit{position:absolute;width:125px;height:155px;border:1px solid rgba(255,255,255,.75);border-radius:50%;transform:rotate(28deg)}
+.dearly-avatar{position:relative;width:92px;height:145px;filter:drop-shadow(0 13px 8px rgba(60,45,35,.2));transform:perspective(300px) rotateY(-10deg)}
+.dearly-avatar-face{position:absolute;z-index:2;top:27px;left:19px;width:56px;height:62px;display:grid;place-items:center;border-radius:48% 48% 45% 45%;background:linear-gradient(135deg,#f6c9a8,#d99a78);color:#65483b;font-size:25px;box-shadow:inset -5px -4px 8px rgba(120,70,50,.13)}
+.dearly-avatar-hair{position:absolute;z-index:3;top:16px;left:15px;width:65px;height:43px;border-radius:55% 55% 25% 25%;background:linear-gradient(135deg,#48362f,#211e1d);transform:rotate(-5deg)}
+.dearly-avatar-body{position:absolute;top:83px;left:7px;width:78px;height:64px;border-radius:35px 35px 18px 18px;background:linear-gradient(135deg,#8e9d83,#526a59);box-shadow:inset -8px -5px 10px rgba(20,40,25,.2)}
+.dearly-avatar-spark{position:absolute;right:23%;top:25%;color:#fff9e7;font-size:23px}
+.dearly-premium-caption{display:block;color:#778078;font-size:11px;line-height:1.5}
+.dearly-premium-person label{display:block;margin-bottom:10px;font-size:13px;font-weight:700}
+.dearly-premium-person input{width:100%;font-size:12px}
+.dearly-photo-preview{height:190px;margin-top:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;border:1px dashed #c9c2b5;border-radius:8px;background:#f5f1e9;color:#a16b5a}
+.dearly-photo-preview>span{font-size:34px}.dearly-photo-preview small{color:#7b8279;font-size:11px}
+.dearly-photo-preview img{width:100%;height:100%;object-fit:cover}
+.dearly-premium-qr-note{display:flex;gap:13px;padding:15px;border-radius:8px;background:#f0ebe1;color:#526056}
+.dearly-premium-qr-note>span{font-size:24px;color:#a65a45}
+.dearly-premium-qr-note p{margin:0;font-size:12px;line-height:1.65}
+.dearly-premium-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:20px}
+.dearly-premium-footer>span{font-size:13px;color:#5d685f}.dearly-premium-footer>span strong{font-size:22px;color:#253b2d}
+.dearly-premium-footer .share-qr-primary{grid-column:auto;min-height:44px}
+.dearly-premium-disclaimer{margin:13px 0 0;color:#7a8179;font-size:10px;line-height:1.6}
+@media(max-width:600px){.dearly-premium-grid{grid-template-columns:1fr}.dearly-premium-footer{align-items:stretch;flex-direction:column}.dearly-premium-footer .share-qr-primary{width:100%}.dearly-premium-backdrop{padding:0}.dearly-premium-dialog{max-height:100dvh;border:0;border-radius:0}}
+
+.qr-card-photo-wrap{width:104px;height:104px;margin:10px auto 12px;padding:5px;border:1px solid #c9a77d;border-radius:50%;background:#fffdf8;box-shadow:0 4px 16px rgba(40,35,25,.12)}
+.qr-card-photo-wrap[hidden]{display:none}
+.qr-card-photo-wrap img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+@media print{.qr-card-photo-wrap{break-inside:avoid}}
+
+.dearly-avatar-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px;text-align:left}
+.dearly-avatar-controls label{display:grid;gap:5px;color:#626e64;font-size:10px;font-weight:650}
+.dearly-avatar-controls select{width:100%;min-width:0;padding:7px 5px;border:1px solid #d8d0c2;border-radius:6px;background:#fffdf8;color:#334338;font-size:11px}
+.dearly-avatar-face{background:linear-gradient(135deg,var(--avatar-skin-light,#f6c9a8),var(--avatar-skin-dark,#d99a78))}
+.dearly-avatar-hair{background:linear-gradient(135deg,var(--avatar-hair-light,#48362f),var(--avatar-hair-dark,#211e1d))}
+.dearly-avatar-body{background:linear-gradient(135deg,var(--avatar-outfit-light,#8e9d83),var(--avatar-outfit-dark,#526a59))}
+.dearly-avatar[data-skin="light"]{--avatar-skin-light:#ffe0c5;--avatar-skin-dark:#eebc9b}
+.dearly-avatar[data-skin="deep"]{--avatar-skin-light:#a96849;--avatar-skin-dark:#75412f}
+.dearly-avatar[data-hair="brown"]{--avatar-hair-light:#80543b;--avatar-hair-dark:#4b3026}
+.dearly-avatar[data-hair="gold"]{--avatar-hair-light:#e6c16d;--avatar-hair-dark:#a77a32}
+.dearly-avatar[data-outfit="rose"]{--avatar-outfit-light:#d89a9f;--avatar-outfit-dark:#995c69}
+.dearly-avatar[data-outfit="blue"]{--avatar-outfit-light:#8caec1;--avatar-outfit-dark:#4b718a}
+@media(max-width:420px){.dearly-avatar-controls{grid-template-columns:1fr;gap:8px}}
