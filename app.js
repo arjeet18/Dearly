@@ -79,6 +79,7 @@ let savedReturnFocus = null;
 let shareQrReturnFocus = null;
 let shareQrLink = "";
 let shareQrSvg = "";
+let premiumRecipientPhotoUrl = "";
 
 function safeText(value) {
   return String(value || "").replace(/[&<>"']/g, (character) => ({
@@ -180,6 +181,11 @@ async function openShareQr() {
     $("#share-qr-image").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     $("#share-qr-image").alt = "QR code for the private gift for " + (currentDraft.name || "someone special");
     $("#share-card-recipient").textContent = currentDraft.name || "someone special";
+    const photoWrap = $("#share-card-photo-wrap");
+    const photoImage = $("#share-card-photo");
+    photoWrap.hidden = !premiumRecipientPhotoUrl;
+    if (premiumRecipientPhotoUrl) photoImage.src = premiumRecipientPhotoUrl;
+    else photoImage.removeAttribute("src");
     $("#share-card-occasion").textContent = currentDraft.occasion || "A little something for you";
     $("#share-card-signature").textContent = currentDraft.signature ? "With love, " + currentDraft.signature : "With love";
     shareQrReturnFocus = document.activeElement;
@@ -1311,3 +1317,12 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("Dearly offline shell unavailable", error));
   });
 }
+window.addEventListener("dearly:recipient-photo", (event) => {
+  premiumRecipientPhotoUrl = typeof event.detail?.url === "string" ? event.detail.url : "";
+  const photoWrap = $("#share-card-photo-wrap");
+  const photoImage = $("#share-card-photo");
+  if (!photoWrap || !photoImage) return;
+  photoWrap.hidden = !premiumRecipientPhotoUrl;
+  if (premiumRecipientPhotoUrl) photoImage.src = premiumRecipientPhotoUrl;
+  else photoImage.removeAttribute("src");
+});
