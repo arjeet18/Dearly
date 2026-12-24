@@ -2,58 +2,64 @@
 
 ## Product decision
 
-Dearly will keep a useful free tier and offer a small, one-time purchase for premium gift experiences. The first paid benefits under consideration are premium designs, animations, and printable downloads. No custom domain purchase is required for this first version.
+Dearly will keep a useful free tier and may offer a one-time purchase for premium gift experiences. Candidate benefits are premium designs, animations, and printable downloads. The owner currently receives UPI payments using a **personal PhonePe QR**. No custom domain is required for the first version.
 
 ## Current architecture
 
 - Dearly is a static Vite app deployed to GitHub Pages by `.github/workflows/pages.yml`.
-- Gift share links are generated in the browser by `src/share.ts`; the gift payload is encoded in the URL fragment.
-- The fragment is not sent to the hosting server. Anyone who has the full link can read the gift text.
+- Gift share links are generated in the browser by `src/share.ts`; gift payloads are encoded in the URL fragment.
+- The fragment is not sent to the hosting server. Anyone with the full link can read the gift text.
 - Photos and voice recordings are not included in the current share payload.
 - The current app has no account system, application server, or payment integration.
 
-## Important payment boundary
+## Personal PhonePe QR: safe first-stage plan
 
-A static browser app must not decide that a payment succeeded based only on a query parameter, local storage value, or client-side flag. Those values can be edited by the visitor. A trustworthy paid entitlement needs server-side verification of the payment provider's signed webhook (or an equivalent server-to-server verification) before premium access is granted.
+A personal QR can be displayed as a manual payment option only if its use for the intended sales is permitted by the user's bank/app terms and applicable rules. It is not a PhonePe merchant checkout integration and does not provide Dearly with an automatic payment confirmation API or signed webhook.
 
-Do not put payment-provider secret keys in this repository or in browser JavaScript.
+For a cautious MVP:
 
-## Proposed rollout
+1. Keep the core gift creator free and fully usable.
+2. If the owner elects to accept a manual payment, show the QR and a clear amount/order reference to the customer.
+3. Let the customer submit a UTR/UPI transaction reference and mark the order **pending review**. Do not ask for a UPI PIN, OTP, password, or bank credentials.
+4. The owner independently checks the actual incoming credit in their PhonePe/bank transaction history. A screenshot, customer claim, redirect, URL parameter, or editable browser storage is not proof of payment.
+5. Only after independent verification should the owner issue/enable the paid deliverable through a controlled process. Do not automatically unlock premium features from a client-side "I paid" button.
 
-### Phase 1 — Define the offer
+Do not publish the owner's QR image, UPI ID, phone number, or other payment identifiers in the public repository unless the owner explicitly chooses to make them public. Do not commit private banking information or credentials.
 
-- Keep creating and sharing a basic gift free.
-- Offer premium designs, animations, and printable downloads as optional one-time upgrades.
-- Decide the exact premium feature list, price, refund policy, and payment provider before wiring checkout.
-- Clearly label which features are free and which require an upgrade.
+## Important technical boundary
 
-### Phase 2 — Add a minimal payment service
+GitHub Pages serves static files. It cannot securely store orders, approve payments, or protect premium entitlements by itself. A client-side flag, query parameter, local-storage value, or uploaded payment screenshot can be forged.
 
-- Keep the static Dearly frontend and GitHub Pages deployment.
-- Add a small serverless API for creating checkout sessions and receiving payment webhooks.
-- Create a stable gift/order identifier that does not expose the gift contents.
-- Verify webhook signatures on the server and record only the minimum order/entitlement data needed.
-- Grant an entitlement only after verified payment; make webhook processing idempotent.
-- Never trust a browser redirect as proof of payment.
+If automated or remote premium unlocking is required, add a small server-side service/database and use a merchant payment provider that supplies transaction-specific checkout plus server-to-server payment verification. Never put provider secret keys in browser JavaScript or GitHub source.
 
-### Phase 3 — Connect premium access
+## Rollout
 
-- The frontend asks the API to create a checkout session for a specific order.
-- After checkout, the frontend asks the API for the order's verified entitlement.
-- Premium export/design actions are enabled only when the API confirms the entitlement.
-- Keep a graceful free experience if the payment service is unavailable.
+### Phase 1 — Manual pilot
 
-### Phase 4 — Test before launch
+- Keep basic gift creation, preview, and sharing free.
+- Decide the exact premium feature bundle, amount, refund policy, and order process.
+- If a personal QR is used, confirm with the bank/PhonePe that the account and QR may be used for the intended business receipts.
+- Keep manual payment verification and approval outside the static website until a secure backend exists.
 
-- Test successful, cancelled, failed, and duplicate webhook deliveries.
-- Test that editing local storage or URL parameters cannot unlock premium features.
-- Test payment on desktop and mobile.
-- Publish clear pricing and refund information before accepting real payments.
+### Phase 2 — Secure automation (optional)
+
+- Consider PhonePe's merchant onboarding or another supported merchant checkout provider.
+- Confirm eligibility, KYC, fees, settlement, refund handling, and integration availability directly with the provider.
+- Add a serverless API for order creation and verified payment notifications.
+- Use stable order IDs that do not expose gift contents; verify provider signatures server-side and process notifications idempotently.
+- Unlock entitlements only after a verified server-side success.
+
+### Phase 3 — Test before launch
+
+- Test pending, paid, cancelled, failed, duplicate, and disputed payments.
+- Ensure editing local storage or URL parameters cannot unlock premium features.
+- Test on desktop and mobile.
+- Publish clear pricing, delivery, privacy, and refund information.
 
 ## Decisions still required
 
-1. Payment provider and the country/currency in which Dearly will collect payments.
+1. Confirm whether the personal QR may be used for the intended commercial receipts, or obtain a merchant QR/account.
 2. Exact one-time price and premium feature bundle.
-3. Where to host the small serverless payment API and its order database.
+3. Whether manual review is acceptable for the pilot, or whether automated checkout is required.
 
-Until these are decided, do not add a fake checkout button or claim that premium payments are live.
+Until these are settled, do not add a fake checkout button or claim that premium payments are live.
