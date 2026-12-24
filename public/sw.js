@@ -1,18 +1,16 @@
-const CACHE_NAME = "dearly-shell-v5";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "dearly-runtime-v6";
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("dearly-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(
+        keys.filter((key) => key.startsWith("dearly-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -24,24 +22,29 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).catch(async () => (await caches.match("./index.html")) || Response.error())
+      fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+        }
+        return response;
+      }).catch(async () => (await caches.match("./index.html")) || Response.error())
     );
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then(async (cached) => {
-      if (cached) return cached;
-      try {
+  if (["script", "style", "image", "font"].includes(request.destination) ||
+      url.pathname.endsWith(".webmanifest")) {
+    event.respondWith(
+      caches.match(request).then(async (cached) => {
+        if (cached) return cached;
         const response = await fetch(request);
         if (response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(request, response.clone());
+          const copy = response.clone();
+          await (await caches.open(CACHE_NAME)).put(request, copy);
         }
         return response;
-      } catch {
-        return Response.error();
-      }
-    })
-  );
+      })
+    );
+  }
 });
