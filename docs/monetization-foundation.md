@@ -7,9 +7,9 @@ Dearly's standard gift-making, previewing, sharing, and other regular features w
 The ₹29 premium experience is intended to include:
 - A personalised 3D character of the gift creator, included in the gift.
 - Personalisation using a picture of the person the gift is being shared with.
-- A personalised QR code for the gift.
+- A personalised QR code that opens the finished gift directly.
 
-All other Dearly features are free. The precise 3D-character creation method, image handling, and QR destination/behaviour still need product and technical design before implementation.
+All other Dearly features are free. The QR destination is now defined: scanning it opens the corresponding published Dearly gift. The QR should be visually personalised with a tasteful frame/design that can incorporate the recipient's picture, while keeping the actual QR modules high-contrast and unobstructed so phones can scan it reliably. The 3D character and recipient-picture personalisation are part of the premium gift experience; they should not be represented as already implemented.
 
 The owner currently receives UPI payments using a **personal PhonePe QR**. No custom domain is required for the first version.
 
@@ -48,7 +48,8 @@ If automated or remote premium unlocking is required, add a small server-side se
 
 - Keep every standard Dearly feature free.
 - Set the optional premium personalisation package at **₹29 one-time per gift/order**.
-- Design the 3D character, recipient-picture personalisation, and personalised QR experience.
+- Build the 3D character, recipient-picture personalisation, and personalised QR experience. The QR should resolve to that gift's share URL.
+- Design the QR frame so any recipient photo or decoration stays outside the scannable code area.
 - Define how uploaded pictures are handled, shared, retained, and deleted; obtain appropriate user consent.
 - If a personal QR is used, confirm with the bank/PhonePe that the account and QR may be used for the intended business receipts.
 - Keep manual payment verification and approval outside the static website until a secure backend exists.
@@ -65,6 +66,7 @@ If automated or remote premium unlocking is required, add a small server-side se
 
 - Test pending, paid, cancelled, failed, duplicate, and disputed payments.
 - Ensure editing local storage or URL parameters cannot unlock premium features.
+- Test QR scanning on multiple phone cameras and screens, including printed output.
 - Test the free experience and premium personalisation on desktop and mobile.
 - Publish clear pricing, delivery, privacy, and refund information.
 
@@ -72,7 +74,6 @@ If automated or remote premium unlocking is required, add a small server-side se
 
 1. Confirm whether the personal QR may be used for the intended commercial receipts, or obtain a merchant QR/account.
 2. Finalise how the 3D character is created and how the recipient's picture is incorporated.
-3. Define the personalised QR's destination and what it should open.
-4. Decide whether manual payment review is acceptable for the pilot, or whether automated checkout is required.
+3. Decide whether manual payment review is acceptable for the pilot, or whether automated checkout is required.
 
 Until these are settled, do not add a fake checkout button or claim that premium payments are live.
