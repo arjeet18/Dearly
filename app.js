@@ -5,14 +5,21 @@ const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selec
 const STORAGE_KEY = "dearly-drafts-v1";
 const MODEL_ID = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
 const DEARLY_API = "https://calm-leaf-ba64dearly-api.ankitmaddheshiya550.workers.dev";
+let cachedPublishedGiftFingerprint = "";
+let cachedPublishedGiftLink = "";
 async function createPublishedGiftLink(draft) {
   const gift = { name:draft.name, occasion:draft.occasion, signature:draft.signature, theme:draft.theme, format:draft.format, note:draft.note, details:draft.details||[], trackTitle:draft.trackTitle||"", trackArtist:draft.trackArtist||"", trackUrl:draft.trackUrl||"", surpriseQuestion:draft.surpriseQuestion||"", surpriseAnswer:draft.surpriseAnswer||"", surpriseNote:draft.surpriseNote||"" };
+  const fingerprint = JSON.stringify(gift);
+  if (fingerprint === cachedPublishedGiftFingerprint && cachedPublishedGiftLink) return cachedPublishedGiftLink;
   const created = await fetch(DEARLY_API + "/v1/gifts", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({gift}) });
   if (!created.ok) throw new Error("Could not save this gift online (" + created.status + ")");
   const record = await created.json();
   const published = await fetch(DEARLY_API + "/v1/gifts/" + record.id + "/publish", { method:"POST", headers:{authorization:"Bearer " + record.editToken} });
   if (!published.ok) throw new Error("Gift saved but could not be published (" + published.status + ")");
-  const url = new URL(window.location.href); url.hash = ""; url.search = "?gift=" + encodeURIComponent(record.id); return url.href;
+  const url = new URL(window.location.href); url.hash = ""; url.search = "?gift=" + encodeURIComponent(record.id);
+  cachedPublishedGiftFingerprint = fingerprint;
+  cachedPublishedGiftLink = url.href;
+  return cachedPublishedGiftLink;
 }
 async function readPublishedGiftFromUrl() {
   const id = new URLSearchParams(window.location.search).get("gift");
