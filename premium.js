@@ -87,6 +87,7 @@
       preview.replaceChildren(image);
     });
     document.querySelector("#dearly-premium-qr").addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("dearly:recipient-photo", { detail: { url: photoUrl } }));
       close();
       qrButton.click();
     });
