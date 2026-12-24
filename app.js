@@ -11,14 +11,23 @@ async function createPublishedGiftLink(draft) {
   const gift = { name:draft.name, occasion:draft.occasion, signature:draft.signature, theme:draft.theme, format:draft.format, note:draft.note, details:draft.details||[], trackTitle:draft.trackTitle||"", trackArtist:draft.trackArtist||"", trackUrl:draft.trackUrl||"", surpriseQuestion:draft.surpriseQuestion||"", surpriseAnswer:draft.surpriseAnswer||"", surpriseNote:draft.surpriseNote||"" };
   const fingerprint = JSON.stringify(gift);
   if (fingerprint === cachedPublishedGiftFingerprint && cachedPublishedGiftLink) return cachedPublishedGiftLink;
-  const created = await fetch(DEARLY_API + "/v1/gifts", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({gift}) });
-  if (!created.ok) throw new Error("Could not save this gift online (" + created.status + ")");
-  const record = await created.json();
-  const published = await fetch(DEARLY_API + "/v1/gifts/" + record.id + "/publish", { method:"POST", headers:{authorization:"Bearer " + record.editToken} });
-  if (!published.ok) throw new Error("Gift saved but could not be published (" + published.status + ")");
-  const url = new URL(window.location.href); url.hash = ""; url.search = "?gift=" + encodeURIComponent(record.id);
+
+  try {
+    const created = await fetch(DEARLY_API + "/v1/gifts", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({gift}) });
+    if (!created.ok) throw new Error("Gift API returned " + created.status);
+    const record = await created.json();
+    const published = await fetch(DEARLY_API + "/v1/gifts/" + record.id + "/publish", { method:"POST", headers:{authorization:"Bearer " + record.editToken} });
+    if (!published.ok) throw new Error("Gift publish returned " + published.status);
+    const url = new URL(window.location.href);
+    url.hash = "";
+    url.search = "?gift=" + encodeURIComponent(record.id);
+    cachedPublishedGiftLink = url.href;
+  } catch (error) {
+    cachedPublishedGiftLink = await createGiftLink(gift);
+    showToast("Online sharing is unavailable right now. A self-contained link was created instead.");
+  }
+
   cachedPublishedGiftFingerprint = fingerprint;
-  cachedPublishedGiftLink = url.href;
   return cachedPublishedGiftLink;
 }
 async function readPublishedGiftFromUrl() {
