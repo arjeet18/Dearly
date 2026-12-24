@@ -69,6 +69,27 @@ async function requireEditor(request, env, giftId) {
   return Boolean(row);
 }
 
+
+async function razorpayCall(env, path, options = {}) {
+  if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) throw new Error('payment_not_configured');
+  const auth = btoa(env.RAZORPAY_KEY_ID + ':' + env.RAZORPAY_KEY_SECRET);
+  const response = await fetch('https://api.razorpay.com/v1' + path, { ...options, headers: { authorization: 'Basic ' + auth, 'content-type': 'application/json' } });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error('razorpay_request_failed');
+  return data;
+}
+async function hmacHex(secret, value) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(sig), b => b.toString(16).padStart(2, '0')).join('');
+}
+function constantTimeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 async function handle(request, env) {
   const url = new URL(request.url);
   if (request.method === "OPTIONS") return new Response(null, { status: 204 });
@@ -92,7 +113,7 @@ async function handle(request, env) {
     const [, id, action] = giftRoute;
     if (request.method === "GET" && !action) {
       const row = await env.DB.prepare(
-        "SELECT payload_json FROM gifts WHERE id = ? AND status = 'published'"
+        "SELECT payload_json, premium_paid FROM gifts WHERE id = ? AND status = 'published'"
       ).bind(id).first();
       if (!row) return response({ error: "not_found" }, 404);
       return response({ gift: JSON.parse(row.payload_json) }, 200, { "cache-control": "public, max-age=60" });
