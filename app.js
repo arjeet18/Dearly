@@ -4,6 +4,24 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const STORAGE_KEY = "dearly-drafts-v1";
 const MODEL_ID = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+const DEARLY_API = "https://calm-leaf-ba64dearly-api.ankitmaddheshiya550.workers.dev";
+async function createPublishedGiftLink(draft) {
+  const gift = { name:draft.name, occasion:draft.occasion, signature:draft.signature, theme:draft.theme, format:draft.format, note:draft.note, details:draft.details||[], trackTitle:draft.trackTitle||"", trackArtist:draft.trackArtist||"", trackUrl:draft.trackUrl||"", surpriseQuestion:draft.surpriseQuestion||"", surpriseAnswer:draft.surpriseAnswer||"", surpriseNote:draft.surpriseNote||"" };
+  const created = await fetch(DEARLY_API + "/v1/gifts", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({gift}) });
+  if (!created.ok) throw new Error("Could not save this gift online (" + created.status + ")");
+  const record = await created.json();
+  const published = await fetch(DEARLY_API + "/v1/gifts/" + record.id + "/publish", { method:"POST", headers:{authorization:"Bearer " + record.editToken} });
+  if (!published.ok) throw new Error("Gift saved but could not be published (" + published.status + ")");
+  const url = new URL(window.location.href); url.hash = ""; url.search = "?gift=" + encodeURIComponent(record.id); return url.href;
+}
+async function readPublishedGiftFromUrl() {
+  const id = new URLSearchParams(window.location.search).get("gift");
+  if (!id || !/^[a-f0-9]{32}$/.test(id)) return null;
+  const result = await fetch(DEARLY_API + "/v1/gifts/" + id);
+  if (!result.ok) throw new Error("This shared gift could not be found.");
+  const body = await result.json(); return body.gift || null;
+}
+
 let selectedTheme = "celestial";
 let themeWasChosen = false;
 let currentDraft = null;
@@ -168,7 +186,7 @@ async function openShareQr() {
   if (!currentDraft) return;
   readEditorIntoDraft();
   try {
-    const link = await createGiftLink(currentDraft);
+    const link = await createPublishedGiftLink(currentDraft);
     const svg = await QRCode.toString(link, {
       type: "svg",
       errorCorrectionLevel: "L",
@@ -1059,7 +1077,7 @@ $("#share-link").addEventListener("click", async () => {
   if (!currentDraft) return;
   readEditorIntoDraft();
   try {
-    const link = await createGiftLink(currentDraft);
+    const link = await createPublishedGiftLink(currentDraft);
     const title = "A little world for " + currentDraft.name;
     if (navigator.share) {
       await navigator.share({ title, text: "A little gift made with Dearly", url: link });
@@ -1302,7 +1320,8 @@ addHeroDepthMotion();
 setTheme(selectedTheme);
 setFormat(selectedFormat);
 updateDraftCount();
-readGiftFromLocation().then((sharedGift) => {
+Promise.all([readGiftFromLocation(), readPublishedGiftFromUrl().catch((error) => { console.warn("Dearly shared gift could not be loaded", error); return null; })]).then(([localGift, remoteGift]) => {
+  const sharedGift = remoteGift || localGift;
   if (!sharedGift) return;
   const frame = document.createElement("iframe");
   frame.className = "shared-gift-frame";
