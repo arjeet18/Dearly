@@ -33,3 +33,8 @@
 .dearly-premium-footer .share-qr-primary{grid-column:auto;min-height:44px}
 .dearly-premium-disclaimer{margin:13px 0 0;color:#7a8179;font-size:10px;line-height:1.6}
 @media(max-width:600px){.dearly-premium-grid{grid-template-columns:1fr}.dearly-premium-footer{align-items:stretch;flex-direction:column}.dearly-premium-footer .share-qr-primary{width:100%}.dearly-premium-backdrop{padding:0}.dearly-premium-dialog{max-height:100dvh;border:0;border-radius:0}}
+
+.qr-card-photo-wrap{width:104px;height:104px;margin:10px auto 12px;padding:5px;border:1px solid #c9a77d;border-radius:50%;background:#fffdf8;box-shadow:0 4px 16px rgba(40,35,25,.12)}
+.qr-card-photo-wrap[hidden]{display:none}
+.qr-card-photo-wrap img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+@media print{.qr-card-photo-wrap{break-inside:avoid}}
