@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f0e8">
+  <meta name="theme-color" content="#1b1024">
   <meta name="description" content="Create a one-of-one gift website with words, motion and a little world of its own. Private, personal and made in your browser.">
   <title>dearly — make them a little world</title>
   <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
@@ -11,6 +11,78 @@
   <link rel="apple-touch-icon" href="%BASE_URL%icon.svg">
   <link rel="stylesheet" href="./app.css">
   <link rel="stylesheet" href="./premium.css">
+<style>
+:root{--rose:#ab3957;--ink:#fff7f2;--paper:#301c32;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+body{background:#fff7f2}
+.topbar{background:#1b1024f7;border-color:#ffffff18;height:74px}
+.topbar .brand{font:italic bold 33px Georgia;color:#fff3e7;letter-spacing:-2px}
+.brand-dot,.topbar .mobile-menu{color:#ffafba}
+.brand-mark span{background:#ffacba}
+.topnav a,.topnav .quiet-link,.topbar .privacy-pill,.topbar .install-app{color:#f5dce4;border-color:#ffffff38}
+.topnav a:hover,.topnav .quiet-link:hover{color:#ffacba}
+.topbar .status-light{background:#ffb9bd}
+.dusk{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:clamp(68px,7vw,115px) max(7vw,calc(50vw - 620px));background:radial-gradient(ellipse at 77% 62%,#83435988,transparent 45%),radial-gradient(ellipse at 5% 110%,#522642,transparent 52%),#1b1024;color:#fff3e9}
+.sky-dust{position:absolute;inset:0;z-index:-1}
+.sky-dust i{position:absolute;border-radius:50%;background:#ffe1b1;box-shadow:0 0 8px #ffc693;animation:pulse 4s infinite alternate}
+.pitch{position:relative;animation:rise .9s ease both}
+.d-label{font:600 11px var(--sans);letter-spacing:.22em;color:#ffbdb9}
+.pitch h1{font:400 clamp(64px,7.4vw,112px)/.99 var(--serif);letter-spacing:-.065em;color:inherit;margin:25px 0}
+.pitch h1 i{color:#ffb1bd}
+.pitch p{max-width:425px;font:400 clamp(16px,1.3vw,19px)/1.65 var(--sans);color:#e3cfda;margin:0 0 32px}
+.d-actions{display:flex;gap:24px;align-items:center}
+.d-actions a,.d-actions button{font:600 15px var(--sans);cursor:pointer;color:inherit}
+.d-actions a{background:#ffb6bf;color:#34152a;border-radius:50px;padding:17px 25px;box-shadow:0 8px 38px #ff9aa31f;transition:.3s}
+.d-actions a:hover{transform:translateY(-4px);background:#ffd6ce}
+.d-actions a span{margin-left:18px;font-size:18px}
+.d-actions button{background:none;border:0;border-bottom:1px solid #ffd3c2;padding:6px 0}
+.pitch small{display:block;font-size:12px;color:#c7adbf;margin-top:18px}
+.mail{width:78%;max-width:450px;position:relative;margin:auto;perspective:1300px;transform:rotate(7deg);animation:arrive 1.2s ease both}
+#hero-art,.turn,.front,.back{display:block;width:100%;aspect-ratio:1;position:relative;transform-style:preserve-3d}
+#hero-art{padding:0;background:none;border:none;cursor:pointer;transition:transform .35s}
+.turn{transition:transform .85s cubic-bezier(.2,.72,.22,1)}
+#hero-art[aria-pressed=true] .turn{transform:rotateY(180deg) rotate(-7deg)}
+.front,.back{position:absolute;inset:0;background:#fff1da;padding:4%;border-radius:4px;backface-visibility:hidden;box-shadow:0 22px 52px #09051488;overflow:hidden}
+.front svg{display:block;width:100%}
+.signature{display:block;font:italic clamp(16px,2vw,30px)/2.1 Georgia;color:#603745;letter-spacing:-.04em}
+.back{transform:rotateY(180deg);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:5%;padding:11%;color:#532d42;font:clamp(14px,1.4vw,20px)/1.5 Georgia}
+.back i{font-size:1.3em}.back b{position:absolute;right:12%;top:9%;font-size:2em;color:#bc3850}
+.tape,.seal,.shine{position:absolute;pointer-events:none}
+.tape{background:#ffebc98c;top:-4%;left:32%;width:34%;height:9%;transform:rotate(-13deg)}
+.seal{left:-8%;bottom:1%;width:21%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#dd5261,#8c172e 75%);box-shadow:inset 1px 2px 4px #ffc6ac,0 4px 8px #310c2055;color:#ffbab1;font:clamp(29px,4vw,60px) Georgia;outline:2px solid #ffb69077;outline-offset:-7px;transform:rotate(-19deg)}
+.shine{color:#ffd1a5;font-size:52px;animation:pulse 2s infinite alternate}.one{left:-17%;top:13%}.two{right:-14%;bottom:15%;font-size:32px;animation-delay:-1s}
+#waves{animation:ripple 4s ease-in-out infinite alternate}
+@keyframes ripple{to{transform:translateX(6px);opacity:.65}}
+@keyframes pulse{from{opacity:.32;transform:scale(.75)}to{opacity:1;transform:scale(1.12)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes arrive{from{opacity:0;transform:translateY(50px) rotate(-6deg)}}
+#studio{background:linear-gradient(145deg,#fff7ef,#f9e4e5);padding-block:74px}
+#studio .section-heading{margin-bottom:34px}
+#studio h2,.how-intro h2,.inspiration-heading h2{color:#311c33;font-family:var(--serif)}
+#studio h2 em,.how-intro h2 em,.inspiration-heading h2 em,.eyebrow,.brand-dot{color:#ac3857}
+.topbar .brand-dot{color:#ffafba}
+#formats{padding:0;background:none;border:0;box-shadow:none}
+#formats .formats-heading{display:none}
+#formats .experience-options{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+#formats .experience-option{padding:18px 12px;border-radius:18px;background:#fffaf6;border:1px solid #63263d22;min-height:155px;transition:.3s}
+#formats .experience-option:hover{transform:translateY(-5px);box-shadow:0 10px 24px #692c4015}
+#formats .experience-option.selected{background:#391e38;border-color:#391e38;box-shadow:0 8px 20px #451e3326}
+#formats .experience-option.selected :is(strong,span:last-child){color:#fff3ee}
+#formats .experience-icon{background:#f8d9dd;color:#9d324c;border-radius:50%;font-size:21px}
+#studio :is(.composer-panel,.preview-panel),.editor-modal,.saved-modal,.inspiration-card{border-radius:24px;box-shadow:0 14px 44px #53273b0c}
+#studio .composer-panel,.editor-modal,.saved-modal{background:#fffaf7}
+#studio .wizard-step.current{background:#ffe8e8;border-color:#bb526e;color:#78233c}
+#studio .wizard-step.current>span,.wizard-progress span{background:#aa3854;border-color:#aa3854}
+#studio :is(.create-button,#wizard-next){background:#3b1b34;color:white;border-radius:30px}
+.wizard-pane.is-active{animation:rise .4s ease both}
+.memory-help{margin:12px 0;padding:12px 15px;background:#fceae8;color:#772a48;border-radius:14px;font-size:14px}
+.memory-help summary{cursor:pointer;font-weight:600}
+.memory-help button{background:transparent;border:0;text-align:left;display:block;color:inherit;padding:8px 0;cursor:pointer;font:inherit}
+.memory-help button:hover{text-decoration:underline}
+.inspiration-section{background:#fffaf7}.how-section{background:#fae7e5}
+@media(max-width:1050px){#formats .experience-options{grid-template-columns:repeat(4,1fr)}.dusk{padding-inline:5vw}.pitch h1{font-size:7.7vw}.mail{width:84%}}
+@media(max-width:760px){.topbar{height:64px}.dusk{grid-template-columns:1fr;gap:55px;padding:48px 22px 62px;text-align:center}.pitch h1{font-size:clamp(48px,13vw,76px);margin:18px 0}.pitch p{margin:0 auto 22px;max-width:365px}.d-actions{justify-content:center;gap:17px}.d-actions a{padding:14px 18px}.d-actions a span{margin-left:6px}.d-actions button,.d-actions a{font-size:14px}.mail{width:74%;max-width:340px}.back{font-size:clamp(12px,3.5vw,16px);line-height:1.32}.d-label{font-size:10px}#studio{padding-block:48px}#formats .experience-options{grid-template-columns:repeat(2,1fr)}#formats .experience-option{min-height:130px;padding:13px}.topbar .topnav.open{background:#fff5ed}.topbar .topnav.open :is(a,button){color:#41233b}}
+@media(prefers-reduced-motion:reduce){.dusk *,.wizard-pane.is-active{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
   <div class="noise-layer" aria-hidden="true"></div>
@@ -32,36 +104,54 @@
   </header>
 
   <main id="top">
-    <section class="hero-intro">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> A small internet, made with a lot of love</p>
-        <h1>Make them<br><em>a little world.</em></h1>
-        <p class="hero-lede">A letter, a memory archive, a song you share. Make a small, beautiful website for the person who matters most.</p>
-        <a class="text-link" href="#studio">Start making a keepsake <span aria-hidden="true">↘</span></a>
-      </div>
-      <div class="hero-art-wrap">
-        <div class="hero-caption"><span>VOL. 01</span><span>MADE FOR ONE</span></div>
-        <div class="hero-art" id="hero-art" aria-label="Abstract glowing 3D keepsake artwork">
-          <div class="art-halo halo-one"></div>
-          <div class="art-halo halo-two"></div>
-          <div class="art-orbit orbit-a"></div>
-          <div class="art-orbit orbit-b"></div>
-          <div class="art-orb"><div class="orb-inner"></div><span class="orb-star">✳</span></div>
-          <div class="art-ribbon"></div>
-          <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div><div class="art-spark spark-c">✦</div>
-          <div class="art-card-note"><span class="note-kicker">A NOTE FOR YOU</span><span class="note-script">you make<br>life softer</span><span class="note-flower">✿</span></div>
-        </div>
-        <div class="hero-caption bottom"><span>WORDS · ART · MOMENTS</span><span>01 / 05</span></div>
-      </div>
-    </section>
+    <section class="dusk" aria-label="Welcome to Dearly">
+<div class="sky-dust" aria-hidden="true"></div>
+<div class="pitch">
+<div class="d-label">✦ &nbsp; THE DIGITAL GIFT STUDIO</div>
+<h1>Give them<br><i>a little world.</i></h1>
+<p>Turn your photos, voice notes and favourite memories into a personal website they can open again and again.</p>
+<div class="d-actions"><a href="#studio">Create a gift <span>↗</span></a><button type="button" id="sample">Open a letter</button></div>
+<small>Free to create &nbsp; · &nbsp; No account needed</small>
+</div>
+<div class="mail">
+<button id="hero-art" type="button" aria-label="Turn the postcard over to read a sample letter" aria-pressed="false">
+<span class="turn">
+<span class="front">
+<svg viewBox="0 0 480 408" aria-hidden="true">
+<defs>
+<linearGradient id="evening" x2="0" y2="1"><stop stop-color="#201734"/><stop offset=".39" stop-color="#784678"/><stop offset=".72" stop-color="#ed838e"/><stop offset="1" stop-color="#ffcb91"/></linearGradient>
+<linearGradient id="water" x2=".1" y2="1"><stop stop-color="#ed9a91"/><stop offset=".45" stop-color="#8d567b"/><stop offset="1" stop-color="#302144"/></linearGradient>
+<radialGradient id="glimmer"><stop stop-color="#fff6c4" stop-opacity=".7"/><stop offset="1" stop-color="#ffb585" stop-opacity="0"/></radialGradient>
+<path id="fir" d="M0 0L-6 22L-3 21L-10 37L-6 35L-14 52L-2 49V59H2V49L14 52L6 35L10 37L3 21L6 22Z"/>
+</defs>
+<path fill="url(#evening)" d="M0 0H480V272H0Z"/>
+<g id="stars"></g>
+<circle cx="264" cy="198" r="134" fill="url(#glimmer)"/><circle cx="264" cy="198" r="46" fill="#fff0c9"/>
+<path fill="#b06381" d="M0 158L90 216L150 185L210 229L245 224L288 235L384 166L480 219V277H0"/>
+<path fill="#673e69" d="M0 158L35 170L90 205L131 212L193 246L228 252L285 249L375 210L411 200L480 154V270H0"/>
+<path fill="url(#water)" d="M0 264H480V408H0Z"/><g id="waves"></g>
+<path fill="#382345" d="M0 195Q84 249 121 248L196 268L0 286M480 202L376 247L325 266L480 277"/>
+<g id="woods" fill="#21172f"></g>
+<path fill="#171325" d="M0 285L52 307L127 354L205 380L355 372L480 304V408H0"/>
+<path fill="#100d20" d="M164 362H344V370H164ZM175 366H181V394H175ZM330 366H336V394H330Z"/>
+<g fill="#161126"><circle cx="232" cy="309" r="11"/><circle cx="255" cy="304" r="12"/><path d="M207 362Q215 327 220 316Q214 293 235 299L242 317L249 320L249 313Q273 311 276 331L285 362Z"/></g>
+<path d="M128 118q8 -3 13 4q2 -8 12 -9M155 99q6 -2 10 3q3 -6 9 -6" stroke="#ffdfc5" fill="none" stroke-width="1.7"/>
+</svg>
+<span class="signature">Somewhere with you. ♡</span>
+</span>
+<span class="back"><b>♡</b><i>For you,</i><span>Remember that evening when we missed the sunset because we were laughing in the car?<br><br>I can’t remember the joke anymore. I still remember how much I wanted the drive to last.</span><i>Always, me</i></span>
+</span></button>
+<div class="seal" aria-hidden="true">♡</div><span class="tape"></span>
+<span class="shine one">✧</span><span class="shine two">✦</span>
+</div></section>
 
     <section class="studio-section" id="studio">
       <div class="section-heading">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> THE DEARLY STUDIO</p>
-          <h2>Begin with <em>them.</em></h2>
+          <p class="eyebrow"><span class="eyebrow-line"></span> 01 &nbsp; / &nbsp; CHOOSE A FORMAT</p>
+          <h2>What feels like <em>them?</em></h2>
         </div>
-        <p class="section-side-copy">Start with the details only you know. Dearly helps you turn them into something they can keep.</p>
+        <p class="section-side-copy">Pick a starting point. You can switch formats later without losing your words.</p>
       </div>
 
       <section class="formats-area" id="formats" aria-labelledby="formats-title">
@@ -113,7 +203,7 @@
             <textarea id="prompt" rows="5" maxlength="2000" placeholder="A little website for my sister Maya’s 25th birthday. She loves late-night drives, old songs, and laughing until we cry. Make it feel like a warm summer evening..."></textarea>
             <div class="prompt-footer"><span><span class="spark-mini">✦</span> Specific little details make it theirs</span><span id="char-count">0 / 2000</span></div>
           </div>
-          <div class="dictation-strip">
+          <details class="memory-help"><summary>Need a first line?</summary><p>Choose a line to add to your story, then finish it in your own words.</p><button type="button">I still smile when I think about…</button><button type="button">The little thing you do that I love most is…</button><button type="button">If we could relive one day, I’d choose…</button><button type="button">The next thing I want us to do together is…</button></details><div class="dictation-strip">
             <button class="dictation-button" id="prompt-dictation" type="button" aria-pressed="false">
               <svg class="dictation-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v4m-3 0h6"></path></svg>
               <span class="dictation-label">Voice type</span>
@@ -379,5 +469,47 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./app.js"></script>
   <script type="module" src="./premium.js"></script>
+<script type="module">
+const find=id=>document.getElementById(id);
+let seed=174;
+const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+const dust=document.querySelector('.sky-dust');
+for(let i=0;i<85;i++){
+ const dot=document.createElement('i'), size=1+rand()*2;
+ dot.style.cssText='width:'+size+'px;height:'+size+'px;left:'+rand()*100+'%;top:'+rand()*100+'%;animation-delay:-'+rand()*5+'s';
+ dust.append(dot);
+}
+function draw(id,tag,attrs){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+ find(id).append(node);
+}
+for(let i=0;i<115;i++){
+ draw('stars','circle',{cx:rand()*480,cy:rand()*172,r:rand()*1.35,fill:'#fff5cf',opacity:.35+rand()*.65});
+ const y=rand()*110;
+ draw('waves','rect',{x:263+(rand()-.5)*(48+y)-rand()*26,y:265+y,width:rand()*38,height:rand()*2,fill:'#ffdea4',opacity:rand()*.75});
+}
+for(let i=0;i<76;i++){
+ const x=rand()*130, h=(1-x/140)*(.4+rand()*1.8);
+ draw('woods','use',{href:'#fir',transform:'translate('+(i%2?x:480-x)+' '+(327+x*.34-54*h)+') scale('+h+')'});
+}
+const card=find('hero-art'),sample=find('sample');
+function flip(){
+ const open=card.getAttribute('aria-pressed')!=='true';
+ card.setAttribute('aria-pressed',String(open));
+ card.setAttribute('aria-label',open?'Show the postcard illustration':'Read a sample letter');
+ sample.textContent=open?'See postcard':'Open a letter';
+}
+card.onclick=sample.onclick=flip;
+const promptBox=find('prompt');
+document.querySelectorAll('.memory-help button').forEach(btn=>btn.onclick=()=>{
+ const extra=(promptBox.value.trim()?'\n':'')+btn.textContent+' ';
+ if(promptBox.value.length+extra.length<=promptBox.maxLength){
+ promptBox.value+=extra;
+ promptBox.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ promptBox.focus();promptBox.setSelectionRange(promptBox.value.length,promptBox.value.length);
+});
+</script>
 </body>
 </html>
