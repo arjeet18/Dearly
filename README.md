@@ -1,5 +1,7 @@
 # Dearly
 
+**[Open Dearly](https://arjeet18.github.io/Dearly/)** · [Start creating a gift](https://arjeet18.github.io/Dearly/#studio)
+
 Dearly is a free, privacy-first studio for making a personal gift website. It is a static browser app, with no account system, application server, paid AI API, or required AI service.
 
 ## Create a keepsake
