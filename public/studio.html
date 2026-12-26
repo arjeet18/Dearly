@@ -639,5 +639,27 @@ if(location.hash==='#miles'){
  document.body.innerHTML='<main></main>'
  player(d)
  }catch{document.body.textContent='This link is incomplete. Ask the sender for the complete gift file.'}
-}else studio()
+}else {
+ studio()
+ const info=document.createElement('p')
+ info.style.cssText='text-align:center;font-size:12px;padding:16px'
+ info.innerHTML='Cookie-free page counts via Vercel · <a style="text-decoration:underline" href="/boardmaths-10/visit-preferences.html" target="_blank" rel="noopener">Visit preferences</a>'
+ document.body.append(info)
+}
+</script><script>
+;(() => {
+  if (window !== window.top || location.origin !== 'https://arjeet18.github.io' ||
+      !["/Dearly/studio.html"].includes(location.pathname) ||
+      navigator.doNotTrack === '1' || navigator.globalPrivacyControl ||
+      document.getElementById('bm-visit')) return;
+  if (location.search || !['','#top','#studio','#miles','#demo','#start'].includes(location.hash)) return;
+  try { if (localStorage.getItem('arjeet18:skip-count') === 'yes') return; } catch { return; }
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  frame.id = 'bm-visit';
+  frame.title = 'Anonymous page statistics';
+  frame.referrerPolicy = 'no-referrer';
+  frame.src = 'https://boardmaths-10-stats-arjeet18.vercel.app/dearly/studio';
+  document.body.append(frame);
+})();
 </script></body></html>

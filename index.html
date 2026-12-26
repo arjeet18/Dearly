@@ -382,7 +382,7 @@ body.classic-view #examples{display:none}
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>dearly<span class="brand-dot">.</span></span></a><p>For the people who make your world.</p><span class="footer-private">NO ACCOUNTS · NO TRACKING · JUST LOVE</span></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>dearly<span class="brand-dot">.</span></span></a><p>For the people who make your world.</p><span class="footer-private"><a href="/boardmaths-10/visit-preferences.html">COOKIE-FREE ANALYTICS · PRIVACY</a></span></footer>
 
   <div class="modal-backdrop" id="editor-modal" hidden>
     <section class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
@@ -558,5 +558,21 @@ document.querySelectorAll('.memory-help button').forEach(btn=>btn.onclick=()=>{
  promptBox.focus();promptBox.setSelectionRange(promptBox.value.length,promptBox.value.length);
 });
 </script>
-</body>
+<script>
+;(() => {
+  if (window !== window.top || location.origin !== 'https://arjeet18.github.io' ||
+      !["/Dearly/","/Dearly/index.html"].includes(location.pathname) ||
+      navigator.doNotTrack === '1' || navigator.globalPrivacyControl ||
+      document.getElementById('bm-visit')) return;
+  if (location.search || !['','#top','#studio','#miles','#demo','#start'].includes(location.hash)) return;
+  try { if (localStorage.getItem('arjeet18:skip-count') === 'yes') return; } catch { return; }
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  frame.id = 'bm-visit';
+  frame.title = 'Anonymous page statistics';
+  frame.referrerPolicy = 'no-referrer';
+  frame.src = 'https://boardmaths-10-stats-arjeet18.vercel.app/dearly/index';
+  document.body.append(frame);
+})();
+</script></body>
 </html>
