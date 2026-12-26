@@ -10,7 +10,7 @@
   <link rel="icon" href="%BASE_URL%icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="%BASE_URL%icon.svg">
   <link rel="stylesheet" href="./app.css">
-  <link rel="stylesheet" href="./premium.css">
+  
 <style>
 :root{--rose:#ab3957;--ink:#fff7f2;--paper:#301c32;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
 body{background:#fff7f2}
@@ -97,6 +97,10 @@ body .how-section{background:#fae7e5}
 body .inspiration-section{background:#fffaf7}
 body .studio-section .eyebrow,body .how-section .eyebrow{color:#963752}
 @media(max-width:370px){body .mail{width:85%}.back{padding:9%}}
+body:not(.classic-view) #studio,body:not(.classic-view) #inspiration,body.classic-view .dusk,body.classic-view .how-section{display:none!important}
+body:not(.classic-view) #saved-open{display:none}
+body:not(.classic-view) .how-section{padding-block:64px}
+body.classic-view #studio{padding-top:52px}
 </style>
 </head>
 <body>
@@ -107,10 +111,10 @@ body .studio-section .eyebrow,body .how-section .eyebrow{color:#963752}
       <span>dearly<span class="brand-dot">.</span></span>
     </a>
     <nav class="topnav" id="main-navigation" aria-label="Main navigation">
-      <a href="#studio">Create</a>
-      <a href="#formats">Gift formats</a>
+      <a href="./studio.html">Story studio</a>
+      <a href="#studio">Classic editor</a>
       <button id="saved-open" class="quiet-link" type="button">My keepsakes <span class="draft-count" id="draft-count">0</span></button>
-      <a href="#inspiration">Inspiration</a>
+      <a href="./studio.html#demo">Birthday demo</a>
       <a href="#how">How it works</a>
     </nav>
     <div class="privacy-pill"><span class="status-light"></span><span>made on your device</span></div>
@@ -124,8 +128,8 @@ body .studio-section .eyebrow,body .how-section .eyebrow{color:#963752}
 <div class="pitch">
 <div class="d-label">✦ &nbsp; THE DIGITAL GIFT STUDIO</div>
 <h1>Give them<br><i>a little world.</i></h1>
-<p>Turn your photos, voice notes and favourite memories into a personal website they can open again and again.</p>
-<div class="d-actions"><a href="#studio">Create a gift <span>↗</span></a><button type="button" id="sample">Open a letter</button></div>
+<p>Turn photos, voice notes and memories into a gift website that opens one page at a time. For a first month, a first job or any day worth keeping.</p>
+<div class="d-actions"><a href="./studio.html">Create a gift <span>↗</span></a><button type="button" id="sample">Open a letter</button></div>
 <small>Free to create &nbsp; · &nbsp; No account needed</small>
 </div>
 <div class="mail">
@@ -350,8 +354,8 @@ body .studio-section .eyebrow,body .how-section .eyebrow{color:#963752}
       <div class="how-intro"><p class="eyebrow"><span class="eyebrow-line"></span> MADE WITH CARE</p><h2>From a thought<br>to <em>something lasting.</em></h2><p>Dearly turns the details only you know into a tiny experience they’ll want to revisit.</p></div>
       <div class="how-steps">
         <article class="how-step"><span class="step-number">01</span><div class="step-art step-art-prompt"><span>“the way she<br>lights up a room”</span><b>✦</b></div><h3>Tell their story</h3><p>Describe the person, the moment, and the feeling you want them to keep.</p></article>
-        <article class="how-step"><span class="step-number">02</span><div class="step-art step-art-design"><span class="art-stack"><i></i><i></i><i></i></span><b>✧</b></div><h3>Shape their world</h3><p>Choose an atmosphere, refine the words, and make the design feel unmistakably theirs.</p></article>
-        <article class="how-step"><span class="step-number">03</span><div class="step-art step-art-share"><span class="share-window">FOR MAYA<br><small>OPEN WHENEVER</small></span><b>↗</b></div><h3>Give it to them</h3><p>Download one beautiful self-contained page and share it however you like.</p></article>
+        <article class="how-step"><span class="step-number">02</span><div class="step-art step-art-design"><span class="art-stack"><i></i><i></i><i></i></span><b>✧</b></div><h3>Shape their world</h3><p>Pick an illustrated theme, reorder the pages and tuck a surprise between your memories.</p></article>
+        <article class="how-step"><span class="step-number">03</span><div class="step-art step-art-share"><span class="share-window">FOR MAYA<br><small>OPEN WHENEVER</small></span><b>↗</b></div><h3>Give it to them</h3><p>Download the complete story with photos and audio, or copy a text-only link.</p></article>
       </div>
     </section>
   </main>
@@ -482,8 +486,14 @@ body .studio-section .eyebrow,body .how-section .eyebrow{color:#963752}
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./app.js"></script>
-  <script type="module" src="./premium.js"></script>
+  <script>
+function chooseView(){
+ document.body.classList.toggle('classic-view',['#studio','#formats','#inspiration'].includes(location.hash))
+}
+chooseView();window.addEventListener('hashchange',chooseView)
+</script>
+<script type="module" src="./app.js"></script>
+  
 <script type="module">
 const find=id=>document.getElementById(id);
 let seed=174;
