@@ -101,6 +101,18 @@ body:not(.classic-view) #studio,body:not(.classic-view) #inspiration,body.classi
 body:not(.classic-view) #saved-open{display:none}
 body:not(.classic-view) .how-section{padding-block:64px}
 body.classic-view #studio{padding-top:52px}
+body.classic-view #examples{display:none}
+#examples{background:#fff6ed;padding:clamp(46px,6vw,96px) max(6vw,calc(50vw - 610px));scroll-margin-top:74px}
+#examples .d-label{color:#9c3654}
+#examples h2{font:normal clamp(38px,5vw,76px)/1.05 Georgia;letter-spacing:-.05em;margin:16px 0 32px;color:#30182b}
+#examples h2 i{color:#a43852}
+.sample-duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sample-duo a{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px #411c3512;padding:clamp(20px,2.6vw,40px);color:#fff4e1;background:radial-gradient(at 76% 20%,#693557,transparent 68%),#1c162d;transition:transform .4s}
+.sample-duo a+a{background:radial-gradient(at 60% 0%,#be665e,transparent 66%),#67213f}
+.sample-duo small{font:600 11px system-ui;letter-spacing:.14em;color:#ffdbbd}.sample-duo strong{font:normal clamp(26px,2.6vw,38px) Georgia;letter-spacing:-.04em}
+.sample-duo span{font:15px/1.6 system-ui;color:#f5dfe3;margin-top:9px}.sample-duo svg{width:100%;margin:15px 0 22px;font-family:Georgia;transition:transform .5s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.sample-duo a:hover{transform:translateY(-5px)}.sample-duo a:hover svg{transform:scale(1.06) rotate(-3deg)}}
+@media(max-width:700px){.sample-duo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -114,7 +126,7 @@ body.classic-view #studio{padding-top:52px}
       <a href="./studio.html">Story studio</a>
       <a href="#studio">Classic editor</a>
       <button id="saved-open" class="quiet-link" type="button">My keepsakes <span class="draft-count" id="draft-count">0</span></button>
-      <a href="./studio.html#demo">Birthday demo</a>
+      <a href="#examples">Gift demos</a>
       <a href="#how">How it works</a>
     </nav>
     <div class="privacy-pill"><span class="status-light"></span><span>made on your device</span></div>
@@ -350,6 +362,16 @@ body.classic-view #studio{padding-top:52px}
       </div>
     </section>
 
+    <section id="examples" aria-label="Gift demos">
+<div class="d-label">✦ &nbsp; TWO STORIES TO OPEN</div>
+<h2>See what <i>they’ll see.</i></h2>
+<div class="sample-duo">
+<a href="./studio.html#miles"><small>01 &nbsp; / &nbsp; FIRST MONTH</small>
+<svg viewBox="0 0 420 158" aria-hidden="true"><g fill="#ffe6bd"><circle cx="69" cy="118" r="6"/><circle cx="351" cy="42" r="6"/><circle cx="69" cy="118" r="16" fill-opacity=".2"/><circle cx="351" cy="42" r="16" fill-opacity=".2"/><path d="M69 118Q169 -6 351 42" stroke="#ffdbbc" fill="none" stroke-width="2" stroke-dasharray="5 7"/><text x="45" y="151">Mumbai</text><text x="324" y="20">London</text><text x="173" y="55" font-size="40" fill="#ffacb1">♥</text><text x="278" y="119" font-size="31">✧</text><text x="98" y="30">✦</text></g></svg>
+<strong>Under the same sky ↗</strong><span>Trace the distance and open a jar of little notes.</span></a>
+<a href="./studio.html#demo"><small>02 &nbsp; / &nbsp; BIRTHDAY</small>
+<svg viewBox="0 0 420 158" aria-hidden="true"><g transform="translate(210 80) rotate(-9)"><rect x="-85" y="-54" width="170" height="108" rx="6" fill="#f8bc99"/><path fill="#ffe2bc" d="M-85 54L0 -10L85 54Z"/><path fill="#fff1d7" d="M-85 -54L0 14L85 -54Z"/><circle cy="6" r="19" fill="#b73752"/><text y="13" text-anchor="middle" fill="#ffdaae" font-size="21">♥</text></g><g fill="#ffe2ae" font-size="30"><text x="58" y="99">✧</text><text x="327" y="48">✦</text><text x="300" y="136">✧</text></g></svg>
+<strong>A wish for Mira ↗</strong><span>Blow out candles, match pairs and uncover a clue.</span></a></div></section>
     <section class="how-section" id="how">
       <div class="how-intro"><p class="eyebrow"><span class="eyebrow-line"></span> MADE WITH CARE</p><h2>From a thought<br>to <em>something lasting.</em></h2><p>Dearly turns the details only you know into a tiny experience they’ll want to revisit.</p></div>
       <div class="how-steps">
