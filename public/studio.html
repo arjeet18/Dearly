@@ -30,6 +30,13 @@ let id='gradient'+i
 return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x2=".3" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="600" fill="url(#${id})"/>${scene}</svg>`
 }
 function player(d,initial=0){
+ if(Number.isFinite(d.opens)&&d.opens>Date.now()&&d.opens<8640000000000000){
+ const main=document.querySelector('main')
+ main.innerHTML='<div class="sky">'+art(d.theme)+'</div><section><small>A gift for '+esc(d.name)+'</small><h1>Almost time.</h1><h2></h2><p>'+esc(new Date(d.opens).toLocaleString())+'</p></section>'
+ function tick(){let t=Math.ceil((d.opens-Date.now())/1000);if(t<=0){clearInterval(timer);player(d);return}
+ main.querySelector('h2').textContent=Math.floor(t/86400)+'d '+Math.floor(t/3600)%24+'h '+Math.floor(t/60)%60+'m '+t%60+'s'}
+ let timer=setInterval(tick,1000);tick();return
+ }
 let n=initial,hits=0,interval,opened=false,playing=false
 const root=document.querySelector('main'),audio=new Audio(),motion=d.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches
 audio.loop=true
@@ -48,7 +55,7 @@ function view(){
  clearInterval(interval);hits=0
  const p=d.pages[n],kind=p.kind,first=n===0,last=n===d.pages.length-1
  let visual=p.photo&&kind!=='album'&&!(kind==='compare'&&p.second)?`<img alt="" src="${esc(p.photo)}">`:''
- let action=['Wish on a star','Play the movie','Turn the page','Bloom','Develop the photo','Break the seal','Clear the rain','Celebrate','Drop the needle','Say hello','Read the story','Watch the sunset'][d.theme]
+ let action=['Open your letter','Play the movie','Turn the page','Bloom','Develop the photo','Break the seal','Clear the rain','Celebrate','Drop the needle','Say hello','Read the story','Watch the sunset'][d.theme]
  let extra='',next=first?d.open||action:last?'Replay ↻':'Next  →'
  if(kind==='stars')extra=`<div class="stars">${[1,2,3,4,5].map(i=>`<button aria-label="Star ${i}">✦</button>`).join('')}</div><p id="hint" role="status">Tap five stars to open your message</p>`
  if(kind==='scratch')extra='<button id="scratch">Rub or tap to reveal</button>'
@@ -162,6 +169,7 @@ if(kind==='wheel'){
  let turn=0
  el('wheel').onclick=()=>{let b=el('wheel');b.disabled=true;note.hidden=true;turn+=1080+Math.random()*360;story.querySelector('.spinner').style.transform='rotate('+turn+'deg)';setTimeout(()=>{if(!b.isConnected)return;note.textContent=lines[Math.floor(Math.random()*lines.length)]||'♡';b.disabled=false;b.textContent='Spin again';reveal()},motion?1150:0)}
 }
+if(first){let emblem=scene.querySelector('.book,.mailbox,.disk');if(emblem){emblem.style.cursor='pointer';emblem.onclick=()=>el('next').click()}}
 if(p.button&&!first)el('next').textContent=p.button
 if(d.volume!=null)audio.volume=Math.max(0,Math.min(1,Number(d.volume)/100))
 if(p.voice){let voice=story.querySelector('audio');voice.onplay=()=>audio.volume=.1;voice.onpause=()=>audio.volume=Number(d.volume??100)/100}
@@ -222,8 +230,16 @@ function upload(label,key,target,accept){
  }catch{tell('Could not read that file. Try a different format.')}
  }
 }
-function gift(start=0){
- return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For '+esc(d.name)+'</title><style>'+giftCSS+'</style><body><main></main><script>const themes='+JSON.stringify(themes)+';'+esc.toString()+'\n'+art.toString()+'\n('+player.toString()+')('+JSON.stringify(d).replace(/</g,'\\u003c')+','+start+')<\/script></body></html>'
+function recipientCopy(){
+ const copy=structuredClone(d)
+ for(const key of ['memory','wish','admire','note','highlights','date','release'])delete copy[key]
+ copy.opens=Date.parse(d.release)||0
+ return copy
+}
+function gift(start=0,delivery=false){
+ const copy=recipientCopy()
+ if(!delivery)delete copy.opens
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For '+esc(d.name)+'</title><style>'+giftCSS+'</style><body><main></main><script>const themes='+JSON.stringify(themes)+';'+esc.toString()+'\n'+art.toString()+'\n('+player.toString()+')('+JSON.stringify(copy).replace(/</g,'\\u003c')+','+start+')<\/script></body></html>'
 }
 let timer
 function refresh(){clearTimeout(timer);timer=setTimeout(()=>{if($('iframe'))$('iframe').srcdoc=gift(current===4?edit:0)},240)}
@@ -261,10 +277,11 @@ function go(i){
  }
  if(i===0){
  let hero=add(`<div class="grid intro"><div><div class="kicker">✦ &nbsp; Dearly / Story studio</div><h1>One gift.<br><em>Many little moments.</em></h1><p>Make a website that opens one page at a time. Start with a name, a memory and something you’ve always wanted to say.</p><div class="row" id="start"></div></div><div class="art">${art(11)}<i>For you, always.</i></div></div>`)
+ if(!d.pages.length&&(d.name||d.note))btn('Resume draft',()=>go(1),'pink',$('#start'))
  if(d.pages.length)btn('Continue for '+d.name,()=>go(4),'pink',$('#start'))
- btn(d.pages.length?'New story':'Start a story →',()=>{if(d.pages.length){if(!confirm('Replace this local draft? Download a copy first if you want to keep it.'))return;checkpoint();d=blank();save()}go(1)},d.pages.length?'':'pink',$('#start'))
+ btn(d.pages.length||d.name||d.note?'New story':'Start a story →',()=>{if(d.pages.length||d.name||d.note){archive(()=>{d=blank();edit=0;historyList=[];future=[];save();go(1)});return}go(1)},d.pages.length?'':'pink',$('#start'))
  btn('Try a sample',()=>{const original=d;d={...blank(),name:'Mira',from:'Ari',occasion:'21st birthday',theme:0,note:'We missed the last bus trying to photograph the moon. I found the picture today. Your thumb covers half the sky. It’s still my favourite.',memory:'One pair of earphones. Two terrible singers. A walk home that felt like five minutes.',admire:'You always leave me the chocolate at the bottom of the cone.',wish:'Meet me at our bus stop at eight. I’ll bring the cake. ♡'};generate();d.pages.splice(-1,0,{kind:'match',title:'Find our little pairs',pairs:'🌙,🍦,🎧,🚌',text:'A bus, a moon, one cone and two earphones. Our whole night in four little pictures.'},{kind:'scratch',title:'Your birthday clue',text:'Meet me at the bus stop at eight. This time I packed a picnic.'});let preview=document.createElement('dialog');preview.style.cssText='width:min(100%,1020px);border:none;border-radius:18px;padding:9px;background:#fff5ef';document.body.append(preview);btn('Close preview ×',()=>preview.close(),'dark',preview);let fr=document.createElement('iframe');fr.title='Birthday sample';fr.setAttribute('sandbox','allow-scripts');fr.style.cssText='width:100%;height:78dvh;border:0;margin-top:6px';fr.srcdoc=gift();preview.append(fr);d=original;preview.onclose=()=>preview.remove();preview.showModal()},'',$('#start'))
- add('<p>Free to create and download. One draft is stored in this browser. <a href="./#studio"><u>Open the classic editor</u></a></p>');return
+ add('<p>Free to create and download. Drafts stay in this browser. Starting a new story archives your current gift here. <a href="./#studio"><u>Open the classic editor</u></a></p>');shelf();return
  }
  if(i===1){
  heading('01 / The occasion','What are we <em>celebrating?</em>','Choose a suggestion or type anything, from your first month together to a first day at work.')
@@ -377,6 +394,8 @@ function style(){
  }
  let vol=field('Music volume','volume',d,'range');vol.value=d.volume??80;vol.min='0';vol.max='100'
  field(' Play animations ','motion',d,'checkbox')
+ field('Optional opening date and time','release',d,'datetime-local')
+ add('<small>Uses your current time zone. Recipients see a countdown until that instant. Previews skip the wait. Anyone with the file can still inspect its contents.</small>',$('#form'))
  upload('Background photo','bg',d,'image/*');upload('Music or ambience','song',d,'audio/*')
  add('<small>Use audio you have permission to share. Music starts when the cover opens. Up to 15 MB per file.</small>',$('#form'))
  frame(g)
@@ -384,7 +403,8 @@ function style(){
 function share(){
  heading('07 / Delivery','Ready for <em>'+esc(d.name)+'?</em>','The complete gift is a single HTML file. Your recipient can open it in a browser. No account or hosting required.')
  let form=add('<div class="panel"><h3>Take the complete gift</h3><p>Includes photos and audio. Anyone with the file can open it. Some messaging apps require saving the attachment first.</p><div class="row"></div></div>').lastElementChild
- let file=new File([gift()],'dearly-gift.html',{type:'text/html'})
+ if(Date.parse(d.release)>Date.now())add('<p>Opens '+esc(new Date(d.release).toLocaleString())+' · Countdown only. Use a locked download for privacy.</p>')
+ let file=new File([gift(0,true)],'dearly-gift.html',{type:'text/html'})
  btn('Download gift · '+(file.size/1e6).toFixed(2)+' MB',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)},'dark',form)
  if(navigator.canShare?.({files:[file]}))btn('Share file',async()=>{try{await navigator.share({files:[file]})}catch{}},'',form)
  
@@ -413,12 +433,38 @@ btn('Download locked gift',async()=>{
  }catch{tell('Could not lock the gift. Use a browser with Web Crypto support.')}
 },'dark',box)
 
- let light=structuredClone(d);delete light.bg;delete light.song;for(let p of light.pages){delete p.photo;delete p.voice;delete p.movie;delete p.second;delete p.third}
+ let light=recipientCopy();delete light.bg;delete light.song;for(let p of light.pages){delete p.photo;delete p.voice;delete p.movie;delete p.second;delete p.third}
  delete light.highlights;delete light.note;delete light.wish;delete light.admire;delete light.memory
  const link=location.href.split('#')[0]+'#gift='+encodeURIComponent(JSON.stringify(light))
  add('<p>Or share a text-only link. It includes the page text in the URL and leaves out your photos and audio. Anyone with the link can read it, including hidden answers. Avoid sensitive content.</p>')
  if(link.length<=7500&&light.pages.length<=100)btn('Copy text-only link',async()=>{try{await navigator.clipboard.writeText(link);tell('Link copied')}catch{let box=add('<textarea readonly></textarea>');box.value=link;box.select()}})
  else add('<small>This story is too long for a reliable link. Use the complete file above.</small>')
+}
+function archive(next){
+ if(!d.pages.length&&!d.name&&!d.note){next();return}
+ if(!db){tell('Browser storage unavailable. Keep this tab open and download your gift.');return}
+ const tx=db.transaction('work','readwrite')
+ tx.objectStore('work').put(d,'saved-'+Date.now())
+ tx.oncomplete=next;tx.onabort=()=>tell('Storage full. The current story is still open.')
+}
+function shelf(){
+ if(!db)return
+ let panel=add('<div></div>'),r=db.transaction('work').objectStore('work').getAllKeys()
+ r.onsuccess=()=>{
+ let keys=r.result.filter(k=>String(k).startsWith('saved-')).reverse()
+ if(!keys.length)return
+ panel.className='panel';add('<h3>Saved stories</h3><p>Opening a copy archives the current story first.</p>',panel)
+ for(const key of keys){
+ const row=add('<div class="item"></div>',panel)
+ let item=db.transaction('work').objectStore('work').get(key)
+ item.onsuccess=()=>{
+ let entry=item.result;if(!entry)return
+ btn((entry.name||'Untitled')+' · '+(entry.occasion||'In progress')+' · '+new Date(Number(key.slice(6))).toLocaleDateString(),()=>archive(()=>{d=entry;historyList=[];future=[];edit=0;save();go(d.pages.length?4:1)}),'name',row)
+ btn('Remove',()=>{if(!confirm('Delete this saved copy from this browser?'))return
+ let tx=db.transaction('work','readwrite');tx.objectStore('work').delete(key);tx.oncomplete=()=>row.remove()},'mini',row)
+ }
+ }
+ }
 }
 function start(){
  let num=()=>steps.findIndex(x=>'#'+x.toLowerCase()===location.hash)
@@ -436,7 +482,7 @@ if(location.hash.startsWith('#gift=')){
  try{
  const raw=JSON.parse(decodeURIComponent(location.hash.slice(6)))
  if(!Array.isArray(raw.pages)||!raw.pages.length||raw.pages.length>100||!Number.isInteger(raw.theme)||!themes[raw.theme])throw Error()
- const d={theme:raw.theme,font:Number(raw.font)||0,color:/^#[a-f0-9]{6}$/i.test(raw.color)?raw.color:'#ffbabc',motion:!!raw.motion,speed:[.5,1,2].includes(raw.speed)?raw.speed:1,name:String(raw.name),occasion:String(raw.occasion),from:String(raw.from||''),open:String(raw.open||''),pages:raw.pages.map(p=>({title:String(p.title||''),text:String(p.text||''),button:String(p.button||''),pairs:String(p.pairs||''),date:String(p.date||''),kind:/^[a-z]+$/.test(p.kind)?String(p.kind):'letter'}))}
+ const d={opens:Number(raw.opens)||0,theme:raw.theme,font:Number(raw.font)||0,color:/^#[a-f0-9]{6}$/i.test(raw.color)?raw.color:'#ffbabc',motion:!!raw.motion,speed:[.5,1,2].includes(raw.speed)?raw.speed:1,name:String(raw.name),occasion:String(raw.occasion),from:String(raw.from||''),open:String(raw.open||''),pages:raw.pages.map(p=>({title:String(p.title||''),text:String(p.text||''),button:String(p.button||''),pairs:String(p.pairs||''),date:String(p.date||''),kind:/^[a-z]+$/.test(p.kind)?String(p.kind):'letter'}))}
  document.querySelector('style').textContent=giftCSS
  document.body.innerHTML='<main></main>'
  player(d)
