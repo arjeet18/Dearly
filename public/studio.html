@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dearly · Story studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf6ef;color:#30192a;font:16px/1.5 system-ui,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer;color:inherit;text-decoration:none}button,.pill{border:1px solid #49203830;background:#fffaf6;border-radius:30px;padding:11px 18px;font-size:14px;font-weight:550}button:hover,.pill:hover{border-color:#ae405e;transform:translateY(-2px)}button:disabled{opacity:.38;cursor:default}button{transition:.22s}button:focus-visible,a:focus-visible{outline:3px solid #db7899;outline-offset:3px}.dark,.active{background:#36172e;color:white}.pink{background:#ffb9bd;color:#35132a}.brand{font:bold italic 32px Georgia;letter-spacing:-2px}.brand b,em{color:#ac3857}header,footer,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:15px 5vw;border-bottom:1px solid #49203820;justify-content:space-between}#save,small{font-size:12px;color:#775768}nav{max-width:1150px;margin:22px auto;padding:0 22px;justify-content:center}nav button{background:none;border:0;color:#856678;padding:10px 14px}nav button.active{background:#f6dfe0;color:#871b40}main{max-width:1120px;padding:15px 26px 60px;margin:auto;animation:enter .45s ease}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(40px,5vw,76px)/1.02 Georgia;letter-spacing:-.055em}h2{font-size:clamp(32px,4vw,52px)}h3{font-size:27px}p{color:#785e69;margin:14px 0 22px;max-width:580px}.kicker{font-size:11px;font-weight:700;color:#9b3954;letter-spacing:.19em;text-transform:uppercase;margin-bottom:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);align-items:start}.panel{padding:clamp(18px,3vw,34px);background:#fffdf9;border:1px solid #50253520;border-radius:26px;box-shadow:0 18px 56px #50102b08}label{display:block;font-size:14px;font-weight:550;margin:16px 0 6px}input,textarea,select{width:100%;background:#fffaf5;border:1px solid #58233935;border-radius:12px;padding:12px;font-size:16px}textarea{resize:vertical;min-height:125px}input[type=color]{height:52px;padding:5px}input[type=checkbox]{width:auto}input:focus,textarea:focus{outline:2px solid #b95878}footer{justify-content:space-between;margin-top:32px;padding:20px 0;border-top:1px solid #53123025}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.tile{border-radius:19px;padding:6px;overflow:hidden;text-align:left}.tile strong{display:block;padding:10px;font-size:15px}.tile.active{background:#36172e}.art{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:1.13;display:grid;place-items:center;color:white}.art svg{width:100%;height:100%;position:absolute;inset:0}.art i{position:relative;font:italic 23px Georgia;text-shadow:0 2px 10px #100419}.stage{background:#201025;border-radius:22px;padding:8px;position:sticky;top:14px}.stage iframe{display:block;width:100%;height: min(69vh,680px);border:0;border-radius:16px}.wide{margin:18px auto;max-width:100%}.wide.phone{max-width:390px}.stage.wide{position:relative;top:0}.stage.wide iframe{height:75dvh}.item{display:flex;gap:6px;align-items:center;border-bottom:1px solid #50253518;padding:9px 0}.item button{padding:7px 11px}.item .name{flex:1;text-align:left;overflow-wrap:anywhere}.item[draggable]{cursor:grab}.item.over{border-top:3px solid #b54c6d}.thumb{max-height:175px;max-width:100%;border-radius:14px}.intro{background:#28142d;color:#fff5e8;padding:clamp(25px,5vw,65px);border-radius:30px;overflow:hidden;position:relative}.intro p{color:#f0cfda}.intro em{color:#ffb1ba}.intro .art{aspect-ratio:1;transform:rotate(6deg);border:9px solid #ffebdc;box-shadow:0 20px 45px #11081788}.intro .art i{font-size:clamp(30px,4vw,60px)}.intro .kicker{color:#ffbac5}.intro .row{margin-top:24px}.intro .art:hover{transform:rotate(0deg);transition:.5s}.intro.grid{align-items:center}.mini{font-size:13px;padding:8px 13px}.notice{color:#973352}#message{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#37172d;color:white;max-width:95%;border-radius:18px;padding:12px 24px;z-index:5}#message:empty{display:none}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}@media(max-width:850px){.choices{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.intro .art{max-width:350px;width:87%;margin:20px auto}.stage{position:relative;top:0}nav{justify-content:start;flex-wrap:nowrap;overflow:auto;margin:10px auto;padding:4px 12px}nav button{white-space:nowrap}main{padding:14px}header{padding:12px 16px}.stage iframe{height:560px}}@media(max-width:540px){.choices{grid-template-columns:1fr 1fr;gap:9px}.tile strong{font-size:13px;padding:8px 4px}.art i{font-size:18px}.brand{font-size:26px}header .row{gap:4px}header button{padding:8px 11px}#save{max-width:110px}.intro .row{align-items:stretch;flex-direction:column}.panel{padding:16px}.item button{padding:7px 9px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><body><header><a href="./" class="brand">dearly<b>.</b></a><span id="save" role="status"></span><div class="row" id="tools"></div></header><nav></nav><main></main><div id="message" role="status"></div><script>
+const themes=[["Midnight Universe","#161638","#61396b","#ffdc9b"],["Our Little Movie","#180b14","#9c4438","#ffdeab"],["The Storybook","#542838","#ae624c","#ffdfa0"],["Eternal Garden","#0c392f","#718a50","#fff0ad"],["Vintage Memories","#884531","#d39176","#fff4cd"],["Sealed With Love","#7f152e","#c06b74","#ffd5ae"],["Rainy Window","#0d243d","#496794","#d2e6ff"],["The Achievement","#351f58","#83488d","#ffd663"],["Our Playlist","#581739","#b34359","#efb582"],["Little World","#8a3d65","#e9868a","#ffe2af"],["The Special Edition","#483933","#726455","#f4e6c8"],["Golden Hour","#4f2746","#ff8859","#ffe8ab"]],giftCSS="*{box-sizing:border-box}body{margin:0;color:#fff5e9;background:#17111d;text-align:center;overflow-x:hidden}.sky,.sky>*{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.sky:after{content:'';position:absolute;inset:0;background:radial-gradient(#100815a8,#120a1770)}section{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:100svh;gap:30px;padding:88px 6vw 72px;perspective:1100px}.scene{width:min(100%,830px);animation:lift var(--speed) both}.story{max-width:690px;margin:auto;overflow-wrap:anywhere}.scene img{max-width:92%;max-height:42svh;border:9px solid ivory;border-bottom-width:26px;transform:rotate(-3deg);box-shadow:0 14px 45px #11061566;margin-bottom:32px}h1{font-weight:400;font-size:clamp(38px,7vw,91px);line-height:1.04;letter-spacing:-.045em;margin:22px 0;outline:none;text-wrap:balance}small,aside{font:600 12px system-ui;letter-spacing:.14em;text-transform:uppercase}p,i{white-space:pre-line;font-size:clamp(18px,2.2vw,25px);line-height:1.6;text-wrap:pretty}i{display:block;font-size:32px}button{font:600 15px system-ui;background:#201527ce;color:white;border:1px solid #ffffff65;border-radius:50px;padding:13px 22px;cursor:pointer;transition:.3s}button:hover{transform:translateY(-3px)}#next{color:#241223;background:#fff8ef;box-shadow:0 0 35px color-mix(in srgb,var(--accent) 42%,transparent);border:3px solid var(--accent)}aside{display:grid;grid-template-columns:1fr 1fr 1fr;place-items:center;position:fixed;top:0;left:0;right:0;padding:14px 3px;z-index:2;background:linear-gradient(#180e20a8,transparent);color:white}aside button{font-size:12px;padding:9px 12px}.progress{position:fixed;bottom:0;height:4px;background:var(--accent)}.stars{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}.stars button{font-size:32px;padding:6px;color:#ffe2a3;background:none;border:none;animation:float 1.7s infinite alternate}.stars button:nth-child(even){animation-delay:-1s}.balloons button{background:#b93c62;padding:14px;width:64px;border-radius:50%}#scratch{background:repeating-linear-gradient(135deg,#875e4c,#bc8c6b 5px);touch-action:none;padding:32px}#cake{font-size:22px;line-height:1.1;border:0;background:none}#cake span{color:#ffd869;animation:float 1s infinite alternate}audio{max-width:100%}.spark{position:fixed;top:95%;pointer-events:none;color:var(--accent);font-size:22px;animation:fly 2s both}\n.s1 .scene{border-block:2px solid #ffeec996;padding:30px 0;animation-name:film}.s1 h1{text-transform:uppercase;letter-spacing:.06em;font:700 clamp(30px,5vw,75px) system-ui}.s2 .scene,.s5 .scene,.s10 .scene,.letter .scene{padding:clamp(22px,5vw,55px);color:#472637;background:#fff3dc;box-shadow:0 18px 68px #120c2366;text-align:left}.s2 .scene{transform-origin:left;animation-name:book;border-left:10px double #b28963}.letter p{text-align:left}.s3 .scene{border:1px solid #fff7d8;border-radius:180px 180px 20px 20px;padding:80px 22px 24px;background:#122d23ab;animation-name:bloom}.s4 .scene{animation-name:film}.s4 h1,.s11 h1{font-style:italic}.s5 .scene{text-align:center;border:6px double #c78e75}.s5 .scene:before{content:'♡';display:inline-block;padding:15px 19px;border-radius:50%;background:#9b1e3b;color:white;font-size:28px}.s6 .scene{background:#cedfff14;backdrop-filter:blur(9px);border-radius:32px;padding:38px 20px;border:1px solid #ffffff38}.s7 h1{font-weight:bold}.s7 .scene{border:5px double #efc97d;padding:44px 18px}.s8 .scene{animation-name:bloom}.s8 h1{font-style:italic}.s9 .scene{background:#451732ba;border:3px dashed #ffe2c6;border-radius:50px;padding:38px 20px}.s10 .scene{background:#f5edd8;color:#282127}.s10 h1{font-weight:bold;border-block:3px double;padding:18px 0}.s11 .scene{animation-name:lift}.cover h1{font-size:clamp(48px,9vw,120px)}.still *{animation:none!important;transition:none!important}\n@keyframes lift{from{opacity:0;transform:translateY(32px)}}@keyframes book{from{opacity:0;transform:rotateY(-76deg)}}@keyframes film{from{filter:blur(10px);opacity:0;transform:scale(.86)}}@keyframes bloom{from{transform:scale(.7) rotate(-8deg);opacity:0}}@keyframes float{to{transform:translateY(-8px)}}@keyframes fly{to{transform:translateY(-95vh) rotate(160deg);opacity:0}}";
+function esc(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
+function art(i){
+const [a,b,c]=themes[i].slice(1)
+let seed=403,rand=()=> (seed=seed*16807%2147483647)/2147483647,repeat=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('')
+const stamp=(x,y,s,t)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-family="Georgia,serif" font-size="${s}">${t}</text>`
+const stars=repeat(85,()=>`<circle cx="${rand()*600}" cy="${rand()*600}" r="${rand()*2.5}" fill="${c}" opacity="${rand()}"/>`)
+let scene=[
+stars+`<path stroke="${c}" fill="none" opacity=".6" d="M70 171L155 96L245 145L332 58L485 117L553 76"/>`+stamp(155,115,50,'✦')+stamp(450,506,92,'☾'),
+repeat(2,j=>`<rect x="0" y="${j*548}" width="600" height="52" fill="#120f18"/>`+repeat(14,k=>`<rect x="${k*45}" y="${j*548+12}" width="26" height="25" rx="4" fill="${c}"/>`))+stamp(300,151,24,'•  REC    /    SCENE 01'),
+`<path fill="#fff2cc22" stroke="${c}" d="M30 80Q150 35 300 92Q450 35 570 80V533Q450 483 300 542Q150 483 30 533ZM300 92V542"/>`+stamp(300,165,45,'❦'),
+repeat(28,j=>`<g transform="translate(${j%2?rand()*115:485+rand()*115} ${rand()*600}) rotate(${rand()*360}) scale(${.4+rand()})">`+repeat(6,k=>`<ellipse cy="-19" rx="11" ry="21" transform="rotate(${k*60})" fill="${j%3?c:'#ed95a8'}" opacity=".8"/>`)+`<circle r="10" fill="#f6bf60"/></g>`),
+repeat(3,j=>`<g transform="translate(${110+j*193} ${j==1?450:123}) rotate(${j==0?-13:13})"><rect x="-80" y="-92" width="160" height="192" fill="#fff2dc"/><rect x="-70" y="-80" width="140" height="140" fill="${a}"/>${stamp(0,15,60,['♡','☀','✧'][j])}</g>`),
+`<path fill="${c}" opacity=".36" d="M0 140L300 400L600 140V600H0Z"/><path stroke="${c}" stroke-width="4" fill="none" d="M0 140L300 400L600 140M0 600L220 330M600 600L380 330"/><circle cx="300" cy="411" r="63" fill="#981c3d"/>`+stamp(300,434,68,'♡'),
+repeat(95,()=>`<path stroke="#eeeaff" stroke-linecap="round" opacity="${rand()*.4}" stroke-width="3" d="M${rand()*635} ${rand()*600}l-21 49"/>`)+stamp(300,166,75,'☂'),
+repeat(64,()=>`<rect x="${rand()*600}" y="${rand()*600}" width="7" height="24" transform="rotate(${rand()*65} 300 300)" fill="${rand()>.5?c:'#ff987b'}"/>`)+stamp(300,166,93,'★'),
+`<circle cx="300" cy="300" r="276" fill="#16121c"/>`+repeat(35,j=>`<circle cx="300" cy="300" r="${95+j*5}" fill="none" stroke="${c}" opacity=".22"/>`)+`<circle cx="300" cy="300" r="95" fill="${b}"/>`,
+repeat(6,j=>`<circle cx="${j*130}" cy="${525+rand()*55}" r="115" fill="${c}" opacity=".5"/>`)+stamp(300,172,86,'ʕ•ᴥ•ʔ'),
+`<path fill="none" stroke="${c}" stroke-width="4" d="M46 67H554M46 183H554M46 441H554M46 460H554"/>`+stamp(300,146,61,'The Daily')+stamp(300,520,28,'S P E C I A L   E D I T I O N'),
+`<circle cx="374" cy="224" r="113" fill="${c}"/><path fill="${a}" d="M0 240L194 363L395 347L600 262V600H0Z"/>`+repeat(40,()=>`<rect x="${240+rand()*180}" y="${365+rand()*230}" width="${rand()*80}" height="3" fill="${c}" opacity=".55"/>`)
+][i]
+let id='gradient'+i
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x2=".3" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="600" fill="url(#${id})"/>${scene}</svg>`
+}
+function player(d,initial=0){
+let n=initial,hits=0,interval,opened=false,playing=false
+const root=document.querySelector('main'),audio=new Audio(),motion=d.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches
+audio.loop=true
+if(d.song)audio.src=d.song
+document.body.style.setProperty('--accent',d.color)
+document.body.style.setProperty('--speed',d.speed+'s')
+document.body.style.fontFamily=['Georgia,serif','system-ui,sans-serif','monospace','cursive'][d.font]
+if(!motion)document.body.classList.add('still')
+const el=id=>document.getElementById(id)
+function sound(){
+ if(!d.song)return
+ if(playing){audio.pause();playing=false}else{playing=true;audio.play().catch(()=>{playing=false;if(el('sound'))el('sound').textContent='Audio unavailable'})}
+ if(el('sound'))el('sound').textContent=playing?'Ⅱ Pause':'♫ Music'
+}
+function view(){
+ clearInterval(interval);hits=0
+ const p=d.pages[n],kind=p.kind,first=n===0,last=n===d.pages.length-1
+ let visual=p.photo?`<img alt="" src="${esc(p.photo)}">`:''
+ let action=['Wish on a star','Play the movie','Turn the page','Bloom','Develop the photo','Break the seal','Clear the rain','Celebrate','Drop the needle','Say hello','Read the story','Watch the sunset'][d.theme]
+ let extra='',next=first?d.open||action:last?'Replay ↻':'Next  →'
+ if(kind==='stars')extra=`<div class="stars">${[1,2,3,4,5].map(i=>`<button aria-label="Star ${i}">✦</button>`).join('')}</div><p id="hint" role="status">Tap five stars to open your message</p>`
+ if(kind==='scratch')extra='<button id="scratch">Rub or tap to reveal</button>'
+ if(kind==='quiz')extra=`<button id="reveal">Reveal the answer</button>`
+ if(kind==='clock')extra='<h2 id="clock"></h2>'
+ if(kind==='cake')extra='<button id="cake" aria-label="Blow out the candles"><span>✦ ✦ ✦</span><br>┃ ┃ ┃<br>▰▰▰▰▰<br>Make a wish</button>'
+ if(kind==='wheel')extra='<button id="wheel">Spin for a wish ↻</button>'
+ if(kind==='balloons')extra='<div class="stars balloons">'+['♡','♡','♡'].map(x=>`<button aria-label="Pop balloon">${x}</button>`).join('')+'</div>'
+ if(kind==='openwhen')extra='<button id="reveal">Open the envelope ♡</button>'
+ if(kind==='voice'&&p.voice)extra+=`<audio controls src="${esc(p.voice)}"></audio>`
+ let hide=['quiz','stars','scratch','cake','wheel','balloons','openwhen'].includes(kind)
+ root.innerHTML=`<div class="sky">${d.bg?`<img src="${esc(d.bg)}" alt="">`:art(d.theme)}</div><section class="s${d.theme} ${kind}" aria-label="Page ${n+1}"><div class="scene">${visual}<div class="story"><small>${first?esc(d.occasion):esc(d.name)+' &nbsp; / &nbsp; '+String(n+1).padStart(2,'0')}</small><h1 tabindex="-1">${esc(p.title)}</h1>${extra}<p id="note" ${hide?'hidden':''}>${esc(p.text)}</p>${last?`<i>${esc(d.from)}</i>`:''}</div></div><button id="next">${esc(next)}</button></section><aside>${first?'<span></span>':'<button id="prev">← Back</button>'}<span>${n+1} / ${d.pages.length}</span>${d.song?`<button id="sound">${playing?'Ⅱ Pause':'♫ Music'}</button>`:'<span></span>'}</aside><div class="progress" style="width:${100*(n+1)/d.pages.length}%"></div>`
+ scrollTo(0,0)
+ if(el('sound'))el('sound').onclick=sound
+ if(el('prev'))el('prev').onclick=()=>go(n-1)
+ el('next').onclick=()=>{if(first&&!opened){opened=true;if(d.song&&!playing)sound()}go(last?0:n+1)}
+ function reveal(){
+  el('note').hidden=false
+  if(!motion)return
+  for(let j=0;j<30;j++){
+   const bit=document.createElement('b');bit.className='spark';bit.textContent=j%2?'✦':'♡';bit.style.left=Math.random()*100+'%';bit.style.animationDelay=Math.random()*.35+'s';root.append(bit);bit.onanimationend=()=>bit.remove()
+  }
+ }
+ if(el('clock')){
+  function update(){
+   let t=new Date(p.date).getTime()-Date.now(),s=Math.floor(Math.abs(t)/1000)
+   el('clock').textContent=isFinite(s)?`${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s ${t>0?'to go':'since'}`:''
+  }update();interval=setInterval(update,1000)
+ }
+ for(const id of ['reveal','cake','scratch','wheel'])if(el(id))el(id).onclick=()=>{
+  if(id==='wheel'){let list=p.text.split('\n').filter(Boolean);el('note').textContent=list[Math.floor(Math.random()*list.length)]||'♡';el(id).textContent='Spin again ↻'}
+  else el(id).hidden=true
+  reveal()
+ }
+ if(el('scratch'))el('scratch').onpointermove=e=>{if(e.buttons&&++hits>12)el('scratch').click()}
+ let stars=root.querySelectorAll('.stars button')
+ stars.forEach(b=>b.onclick=()=>{b.disabled=true;b.style.opacity='0';if(++hits===stars.length){if(el('hint'))el('hint').hidden=true;reveal()}})
+ if(last&&!hide)reveal()
+}
+function go(i){n=i;view();root.querySelector('h1').focus({preventScroll:true})}
+document.onkeydown=e=>{if(e.target.tagName==='AUDIO')return;if(e.key==='ArrowRight'&&n<d.pages.length-1)el('next').click();if(e.key==='ArrowLeft'&&n)go(n-1)}
+view()
+}
+function studio(){
+const $=s=>document.querySelector(s),main=$('main'),status=$('#save')
+const blank=()=>({name:'',from:'',occasion:'',theme:0,color:'#ffb5be',font:0,motion:true,speed:1,open:'',pages:[]})
+let d=blank(),current=0,edit=0,db,historyList=[],future=[],timeout,toastTimer,phone=false
+const steps=['Welcome','Occasion','Story','Theme','Pages','Style','Preview','Share']
+const occasions=['Birthday','Our first month','100 days together','Anniversary','First internship','New job','First salary','Graduation','Exam results','Friendship','Thank you','Long distance','Just because']
+const kinds={letter:'Letter',memory:'Photo & memory',clock:'Live counter',stars:'Collect stars',quiz:'Question',cake:'Birthday cake',scratch:'Scratch card',balloons:'Pop balloons',wheel:'Wish spinner',openwhen:'Open when',voice:'Voice note',final:'Final wish'}
+function tell(s){$('#message').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#message').textContent='',4000)}
+function save(){
+ clearTimeout(timeout);status.textContent='Saving…'
+ timeout=setTimeout(()=>{
+ if(!db){status.textContent='Session only';return}
+ try{let tx=db.transaction('work','readwrite');tx.objectStore('work').put(d,'current');tx.oncomplete=()=>status.textContent='Saved on device';tx.onabort=()=>status.textContent='Storage full · export now'}catch{status.textContent='Session only'}
+ },320)
+}
+function checkpoint(){historyList.push(structuredClone(d));if(historyList.length>16)historyList.shift();future=[]}
+function undo(back){let src=back?historyList:future;if(!src.length)return; (back?future:historyList).push(d);d=src.pop();edit=0;save();go(!d.pages.length&&current>3?3:current)}
+function btn(text,fn,cl='',parent=main){let b=document.createElement('button');b.textContent=text;b.className=cl;b.onclick=fn;parent.append(b);return b}
+function add(html,parent=main){parent.insertAdjacentHTML('beforeend',html);return parent.lastElementChild}
+function field(label,key,target=d,type='text',placeholder='',parent=$('#form')){
+ let l=add('<label>'+esc(label)+'</label>',parent),input=document.createElement(type==='area'?'textarea':'input')
+ if(type!=='area')input.type=type
+ input.placeholder=placeholder;input.maxLength=type==='area'?6000:110
+ if(type==='checkbox')input.checked=!!target[key];else input.value=target[key]||''
+ l.append(input);input.onfocus=checkpoint
+ input.oninput=()=>{target[key]=type==='checkbox'?input.checked:input.value;save();refresh()}
+ return input
+}
+function upload(label,key,target,accept){
+ let l=add('<label>'+label+'</label>',$('#form')),f=document.createElement('input');f.type='file';f.accept=accept;l.append(f)
+ if(target[key]){if(accept.startsWith('image'))add(`<img class="thumb" alt="Selected photo" src="${esc(target[key])}">`,l.parentNode)
+ btn('Remove '+label,()=>{checkpoint();delete target[key];save();go(current)},'mini',l.parentNode)}
+ f.onchange=async()=>{
+ let file=f.files[0];if(!file)return
+ if(file.size>15000000||!file.type.startsWith(accept.split('/')[0]+'/'))return tell('Choose a matching file under 15 MB.')
+ const dest=d
+ try{
+ let result
+ if(accept.startsWith('image')){
+ let img=await createImageBitmap(file),c=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(img.width,img.height))
+ c.width=img.width*ratio;c.height=img.height*ratio;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();result=c.toDataURL('image/jpeg',.84)
+ }else result=await new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})
+ if(dest!==d)return
+ checkpoint();target[key]=result;save();go(current)
+ }catch{tell('Could not read that file. Try a different format.')}
+ }
+}
+function gift(start=0){
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For '+esc(d.name)+'</title><style>'+giftCSS+'</style><body><main></main><script>const themes='+JSON.stringify(themes)+';'+esc.toString()+'\n'+art.toString()+'\n('+player.toString()+')('+JSON.stringify(d).replace(/</g,'\\u003c')+','+start+')<\/script></body></html>'
+}
+let timer
+function refresh(){clearTimeout(timer);timer=setTimeout(()=>{if($('iframe'))$('iframe').srcdoc=gift(current===4?edit:0)},240)}
+function frame(parent=main){add(`<div class="stage ${current===6?'wide':''}"><iframe sandbox="allow-scripts" title="Gift preview" allow="autoplay"></iframe></div>`,parent);refresh()}
+function heading(k,h,p){add(`<div class="kicker">${k}</div><h2>${h}</h2><p>${p}</p>`)}
+function split(){return add('<div class="grid"><div class="panel" id="form"></div></div>')}
+function occasionType(){return /intern|salary|job|exam|graduat|success|promotion|achiev|win|admission/i.test(d.occasion)?1:/birthday/i.test(d.occasion)?2:/month|anniversary|together|distance/i.test(d.occasion)?3:0}
+function generate(){
+ let k=occasionType(),page=(kind,title,text)=>({kind,title,text})
+ d.pages=[page('cover','For '+d.name,d.occasion),page('letter',['A little note for you','Look how far you’ve come','Happy birthday, '+d.name,'My favourite part of us'][k],d.note||'I wanted you to have a little corner of the world that’s just yours.')]
+ if(d.date)d.pages.push({...page('clock',k===3?'Our time together':'A day to remember',d.occasion),date:d.date})
+ if(d.memory)d.pages.push(page('memory',k===1?'The moment I knew':'Do you remember?',d.memory))
+ d.pages.push(page(k===2?'cake':k===1?'balloons':k===3?'stars':'openwhen',k===2?'Make a wish':k===1?'You did it!':k===3?'A sky full of us':'Open when you need a smile',d.admire||['You make ordinary days worth remembering.','I hope you take a moment to be proud of yourself. I am.','The best part of today is getting to celebrate you.','I’d choose our little moments all over again.'][k]))
+ d.pages.push(page('final','One last thing…',d.wish||'I hope you know just how much you mean to me.'))
+ edit=0
+}
+function forward(){
+ if(current===1){
+ d.name=d.name.trim();d.occasion=d.occasion.trim()
+ if(!d.name||!d.occasion)return tell('Add their name and the occasion first.')
+ if(!d.pages.length)d.theme=[0,7,3,11][occasionType()]
+ else{d.pages[0].title='For '+d.name;d.pages[0].text=d.occasion}
+ }
+ if(current===3&&!d.pages.length){checkpoint();generate()}
+ save();go(current+1)
+}
+function go(i){
+ current=i;main.replaceChildren();$('nav').replaceChildren();$('#tools').replaceChildren()
+ window.scrollTo(0,0)
+ if(i){
+ btn('Undo',()=>undo(true),'mini',$('#tools'));btn('Redo',()=>undo(false),'mini',$('#tools'))
+ steps.forEach((s,j)=>{let b=btn(j?j+' · '+s:'Home',()=>{if(j===i+1)forward();else go(j)},j===i?'active':'',$('nav'));b.disabled=j>i+1&&(!d.pages.length||!d.name.trim()||!d.occasion.trim())})
+ $('nav .active')?.scrollIntoView({block:'nearest',inline:'center'})
+ }
+ if(i===0){
+ let hero=add(`<div class="grid intro"><div><div class="kicker">✦ &nbsp; Dearly / Story studio</div><h1>One gift.<br><em>Many little moments.</em></h1><p>Make a website that opens one page at a time. Start with a name, a memory and something you’ve always wanted to say.</p><div class="row" id="start"></div></div><div class="art">${art(11)}<i>For you, always.</i></div></div>`)
+ if(d.pages.length)btn('Continue for '+d.name,()=>go(4),'pink',$('#start'))
+ btn(d.pages.length?'New story':'Start a story →',()=>{if(d.pages.length){if(!confirm('Replace this local draft? Download a copy first if you want to keep it.'))return;checkpoint();d=blank();save()}go(1)},d.pages.length?'':'pink',$('#start'))
+ btn('Try a sample',()=>{if(d.pages.length&&!confirm('Replace this local draft with a sample?'))return;checkpoint();d={...blank(),name:'Mira',from:'Ari',occasion:'21st birthday',theme:0,note:'We missed the last bus trying to photograph the moon. I found the picture today. Your thumb covers half the sky. It’s still my favourite.',memory:'One pair of earphones. Two terrible singers. A walk home that felt like five minutes.',admire:'You always leave me the chocolate at the bottom of the cone.',wish:'Meet me at our bus stop at eight. I’ll bring the cake. ♡'};generate();save();go(6)},'',$('#start'))
+ add('<p>Free to create and download. One draft is stored in this browser. <a href="./#studio"><u>Open the classic editor</u></a></p>');return
+ }
+ if(i===1){
+ heading('01 / The occasion','What are we <em>celebrating?</em>','Choose a suggestion or type anything, from your first month together to a first day at work.')
+ let g=split();field('Their name','name',d,'text','Mira');field('Your name or sign-off','from',d,'text','With love, Ari');let oc=field('Your own occasion','occasion',d,'text','Our first flat together')
+ let opts=add('<div class="panel"><h3>Some ideas</h3><p>Every milestone counts.</p><div class="row"></div></div>',g).lastElementChild
+ for(let o of occasions)btn(o,()=>{checkpoint();oc.value=d.occasion=o;save();oc.focus()},'mini',opts)
+ }
+ if(i===2){
+ let k=occasionType()
+ heading('02 / In your words','Only <em>you</em> know this part.',d.pages.length?'These are your starting notes. Rebuild the pages below to use changed notes, or edit individual pages directly.':'Your answers become pages. Leave any optional details blank.')
+ let g=split();field(['What do you want to tell them?','What did it take to get here?','What do you want to say on their birthday?','What has this time together meant to you?'][k],'note',d,'area','Write your letter here…')
+ field('A moment you shared','memory',d,'area','I still smile when I think about…')
+ add('<div class="panel" id="more"></div>',g)
+ field(k===1?'What makes you proud?':'A little thing you admire','admire',d,'area','You always…',$('#more'));field('Your final wish','wish',d,'area','For the year ahead…',$('#more'));field('Optional date for a live counter','date',d,'datetime-local','',$('#more'))
+ if(d.pages.length)btn('Rebuild pages from these notes',()=>{if(confirm('Replace the current pages and their media with these notes?')){checkpoint();generate();save();go(3)}},'dark')
+ }
+ if(i===3){
+ heading('03 / Art direction','Choose their <em>world.</em>','Each theme pairs an illustrated background with its own opening, lettering and page style.')
+ let list=add('<div class="choices"></div>')
+ themes.forEach(([name],j)=>{let b=btn('',()=>{checkpoint();d.theme=j;d.color=themes[j][3];save();list.querySelectorAll('button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true')},'tile '+(j===d.theme?'active':''),list);b.innerHTML=`<div class="art">${art(j)}<i>For ${esc(d.name)}</i></div><strong>${name}</strong>`;b.setAttribute('aria-pressed',String(j===d.theme))})
+ }
+ if(i===4)pages()
+ if(i===5)style()
+ if(i===6){
+ let row=add('<div class="row"><h3>Recipient preview</h3></div>')
+ btn('Phone',()=>$('.wide').classList.add('phone'),'mini',row);btn('Full width',()=>$('.wide').classList.remove('phone'),'mini',row);btn('Restart',()=>refresh(),'mini',row)
+ frame()
+ }
+ if(i===7)share()
+ let foot=add('<footer></footer>');btn('← '+steps[i-1],()=>go(i-1),'',foot)
+ if(i<7)btn(['','','Choose a theme','Customise pages','Choose styling','Preview gift','Finish & share'][i]||'Tell their story',forward,'dark',foot)
+ }
+
+function pages(){
+ heading('04 / Page editor','Arrange the <em>surprise.</em>','Select a page to edit it. Drag pages or use the arrows to move them. The cover stays first.')
+ let g=split(),form=$('#form'),list=add('<div></div>',form)
+ edit=Math.min(edit,d.pages.length-1)
+ function move(j,k){if(j<=0||k<=0||j===k||k>=d.pages.length)return;checkpoint();d.pages.splice(k,0,d.pages.splice(j,1)[0]);edit=k;save();go(4)}
+ d.pages.forEach((p,j)=>{
+ let r=add('<div class="item"></div>',list)
+ btn((j+1)+' · '+(kinds[p.kind]||'Cover'),()=>{edit=j;go(4)},'name '+(edit===j?'active':''),r)
+ if(!j)return
+ r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('text/plain',String(j));r.ondragover=e=>{e.preventDefault();r.classList.add('over')};r.ondragleave=()=>r.classList.remove('over');r.ondrop=e=>{e.preventDefault();r.classList.remove('over');let index=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(index)&&index<d.pages.length)move(index,j)}
+ btn('↑',()=>move(j,j-1),'',r).disabled=j===1;btn('↓',()=>move(j,j+1),'',r).disabled=j===d.pages.length-1
+ btn('×',()=>{checkpoint();d.pages.splice(j,1);edit=Math.min(edit,d.pages.length-1);save();go(4)},'',r).disabled=d.pages.length<=2
+ })
+ let pick=add('<label>Add another page<select>'+Object.entries(kinds).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')+'</select></label>',form).lastElementChild
+ btn('+ Add page',()=>{checkpoint();let kind=pick.value;edit=d.pages.length-1;d.pages.splice(edit,0,{kind,title:({quiz:'Do you remember?',cake:'Make a wish',openwhen:'Open when you miss me',stars:'Catch the stars',wheel:'A wish for you'})[kind]||kinds[kind],text:kind==='wheel'?'A midnight drive\nA picnic for two\nA movie marathon':'',date:d.date||''});save();go(4);$('#editing').scrollIntoView({block:'center'})},'dark',form)
+ const p=d.pages[edit]
+ add(`<h3 id="editing" style="margin-top:24px">Editing page ${edit+1}</h3>`,form)
+ field(p.kind==='quiz'?'Question':'Heading','title',p)
+ field(p.kind==='wheel'?'Wishes, one per line':p.kind==='quiz'?'Answer to reveal':'Your message','text',p,'area')
+ if(p.kind==='clock')field('Date and time','date',p,'datetime-local')
+ if(!edit)field('Opening button','open',d,'text','Use the theme default')
+ upload('Photo','photo',p,'image/*')
+ if(p.kind==='voice')upload('Voice recording','voice',p,'audio/*')
+ frame(g)
+}
+function style(){
+ heading('05 / Finishing touches','Set the <em>mood.</em>','Personalise the whole story. Select a photo to replace the illustrated background.')
+ let g=split()
+ field('Accent colour','color',d,'color')
+ for(let [key,label,options] of [['font','Lettering',['Classic serif','Modern sans','Typewriter','Handwritten']],['speed','Entrance speed',['Quick','Gentle','Slow']]]){
+ let s=add(`<label>${label}<select>${options.map((v,j)=>`<option ${j===(key==='font'?d.font:[.5,1,2].indexOf(d.speed))?'selected':''}>${v}</option>`).join('')}</select></label>`,$('#form')).lastElementChild
+ s.onchange=()=>{checkpoint();d[key]=key==='font'?s.selectedIndex:[.5,1,2][s.selectedIndex];save();refresh()}
+ }
+ field(' Play animations ','motion',d,'checkbox')
+ upload('Background photo','bg',d,'image/*');upload('Music or ambience','song',d,'audio/*')
+ add('<small>Use audio you have permission to share. Music starts when the cover opens. Up to 15 MB per file.</small>',$('#form'))
+ frame(g)
+}
+function share(){
+ heading('07 / Delivery','Ready for <em>'+esc(d.name)+'?</em>','The complete gift is a single HTML file. Your recipient can open it in a browser. No account or hosting required.')
+ let form=add('<div class="panel"><h3>Take the complete gift</h3><p>Includes photos and audio. Anyone with the file can open it. Some messaging apps require saving the attachment first.</p><div class="row"></div></div>').lastElementChild
+ let file=new File([gift()],'dearly-gift.html',{type:'text/html'})
+ btn('Download gift · '+(file.size/1e6).toFixed(2)+' MB',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)},'dark',form)
+ if(navigator.canShare?.({files:[file]}))btn('Share file',async()=>{try{await navigator.share({files:[file]})}catch{}},'',form)
+ let light=structuredClone(d);delete light.bg;delete light.song;for(let p of light.pages){delete p.photo;delete p.voice}
+ delete light.note;delete light.wish;delete light.admire;delete light.memory
+ const link=location.href.split('#')[0]+'#gift='+encodeURIComponent(JSON.stringify(light))
+ add('<p>Or share a text-only link. It includes the page text in the URL and leaves out your photos and audio. Anyone with the link can read it, including hidden answers. Avoid sensitive content.</p>')
+ if(link.length<=7500)btn('Copy text-only link',async()=>{try{await navigator.clipboard.writeText(link);tell('Link copied')}catch{let box=add('<textarea readonly></textarea>');box.value=link;box.select()}})
+ else add('<small>This story is too long for a reliable link. Use the complete file above.</small>')
+}
+function start(){
+ let num=()=>steps.findIndex(x=>'#'+x.toLowerCase()===location.hash)
+ const render=go
+ go=i=>{if(location.hash!=='#'+steps[i].toLowerCase())history.pushState(null,'','#'+steps[i].toLowerCase());render(i)}
+ onpopstate=()=>{let i=num();go(i<0||(!d.pages.length&&i>3)?0:i)}
+ let req=indexedDB.open('dearly-story-v2',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('work')
+ req.onsuccess=()=>{db=req.result;let r=db.transaction('work').objectStore('work').get('current');r.onsuccess=()=>{if(r.result)d=r.result;let i=num();go(i<0||(!d.pages.length&&i>3)?0:i)};r.onerror=()=>go(0)}
+ req.onerror=()=>go(0)
+}
+try{start()}catch{go(0)}
+}
+if(location.hash.startsWith('#gift=')){
+ try{
+ const raw=JSON.parse(decodeURIComponent(location.hash.slice(6)))
+ if(!Array.isArray(raw.pages)||!raw.pages.length||raw.pages.length>100||!Number.isInteger(raw.theme)||!themes[raw.theme])throw Error()
+ const d={theme:raw.theme,font:Number(raw.font)||0,color:/^#[a-f0-9]{6}$/i.test(raw.color)?raw.color:'#ffbabc',motion:!!raw.motion,speed:[.5,1,2].includes(raw.speed)?raw.speed:1,name:String(raw.name),occasion:String(raw.occasion),from:String(raw.from||''),open:String(raw.open||''),pages:raw.pages.map(p=>({title:String(p.title||''),text:String(p.text||''),date:String(p.date||''),kind:/^[a-z]+$/.test(p.kind)?String(p.kind):'letter'}))}
+ document.querySelector('style').textContent=giftCSS
+ document.body.innerHTML='<main></main>'
+ player(d)
+ }catch{document.body.textContent='This link is incomplete. Ask the sender for the complete gift file.'}
+}else studio()
+</script></body></html>
