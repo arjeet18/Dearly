@@ -1,4 +1,4 @@
-const CACHE_NAME = "dearly-runtime-v6";
+const CACHE_NAME = "dearly-runtime-v7";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
@@ -21,14 +21,15 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
+    const page = url.pathname.endsWith("/studio.html") ? "./studio.html" : "./index.html";
     event.respondWith(
-      fetch(request).then((response) => {
+      fetch(request).then(async (response) => {
         if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(page, response.clone()).catch(() => {});
         }
         return response;
-      }).catch(async () => (await caches.match("./index.html")) || Response.error())
+      }).catch(async () => (await caches.match(page)) || Response.error())
     );
     return;
   }
