@@ -104,7 +104,15 @@ function gift(start=0,delivery=false){
  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For '+esc(d.name)+'</title><style>'+giftCSS+'</style><body><main></main><script>const world='+JSON.stringify(copy.pages.some(p=>p.kind==='distance')?world:'')+',themes='+JSON.stringify(themes)+';'+esc.toString()+'\n'+art.toString()+'\n('+player.toString()+')('+JSON.stringify(copy).replace(/</g,'\\u003c')+','+start+')<\/script></body></html>'
 }
 let timer
-function refresh(){clearTimeout(timer);timer=setTimeout(()=>{if($('iframe'))$('iframe').srcdoc=gift(current===4?edit:0)},240)}
+function refresh(){
+ clearTimeout(timer)
+ const preview=main.querySelector('.stage iframe')
+ if(!preview)return
+ timer=setTimeout(()=>{
+  const page=current===4?edit:0
+  if(preview.isConnected&&d.pages[page])preview.srcdoc=gift(page)
+ },240)
+}
 function frame(parent=main){add(`<div class="stage ${current===6?'wide':''}"><iframe sandbox="allow-scripts" title="Gift preview" allow="autoplay"></iframe></div>`,parent);refresh()}
 function heading(k,h,p){add(`<div class="kicker">${k}</div><h2>${h}</h2><p>${p}</p>`)}
 function split(){return add('<div class="grid"><div class="panel" id="form"></div></div>')}
