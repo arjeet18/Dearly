@@ -32,6 +32,8 @@ function player(d, initial = 0) {
     replay: "M4 10a8 8 0 1 1 1 7M4 4v6h6",
     music:
       "M9 17V6l11-2v11M9 17c0 4-7 4-7 .6 0-2 4-3.8 7-1.6M20 15c0 4-7 4-7 .6 0-2 4-3.8 7-1.6",
+    speaker: "M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14",
+    mute: "M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6",
     pause: "M8 5v14m8-14v14",
     heart:
       "M12 21C7 16 2 13 2 8.3 2 2 9 1.5 12 7c3-5.5 10-5 10 1.3C22 13 17 16 12 21Z",
@@ -61,6 +63,7 @@ function player(d, initial = 0) {
     d.opens < 8640000000000000;
   root.innerHTML = `<div aria-hidden="true" class="sky ${backdrop ? "art" : "lake"}">${backdrop}${motion ? '<div class="fireflies">' + glints + "</div>" : ""}</div>
   <header><span class="wordmark">dearly<span>.</span></span><div class="tools">
+  ${!locked ? '<button id="effects" class="circle" aria-label="Sound effects"></button>' : ""}
   ${d.song && !locked ? '<button id="sound" class="circle" aria-label="Play music">' + icon("music") + "</button>" : ""}
   ${canExpand ? '<button id="expand" class="circle" aria-label="Enter fullscreen">' + icon("expand") + "</button>" : ""}
   </div></header><div id="pages"></div><div id="feedback" role="status"></div>`;
@@ -120,6 +123,7 @@ function player(d, initial = 0) {
     moving = false,
     reply = "",
     visited = false;
+  const playEffect = giftSoundKit(el("effects"), d.effects !== false, icon, feedback);
   const memories = new Map();
   const audio = new Audio();
   const volume = Math.min(1, Math.max(0, Number(d.volume ?? 80) / 100));
@@ -156,34 +160,48 @@ function player(d, initial = 0) {
       : d.theme === 2
         ? '<div class="book" aria-hidden="true"><div>❦</div></div>'
         : envelope;
-  const cakeArt = `<svg viewBox="0 0 300 240" class="cakeArt" aria-hidden="true">
- <defs><linearGradient id="icing"><stop stop-color="#f1ad97"/><stop offset=".5" stop-color="#fff1cc"/><stop offset="1" stop-color="#eb947c"/></linearGradient>
- <radialGradient id="light"><stop stop-color="#ffcc60" stop-opacity=".55"/><stop offset="1" stop-color="#f8b543" stop-opacity="0"/></radialGradient></defs>
- <ellipse cx="150" cy="205" rx="134" ry="24" fill="#c09863"/><ellipse cx="150" cy="201" rx="134" ry="23" fill="#fff2d5"/><ellipse cx="150" cy="201" rx="125" ry="18" fill="none" stroke="#d69553" stroke-width="2"/>
- <path d="M48 118H252V193Q249 222 150 222T48 193Z" fill="url(#icing)"/>
- <path d="M48 170Q49 191 150 191T252 170V181Q249 203 150 203T48 181Z" fill="#d36063"/>
- <path d="M47 115Q43 134 54 147T74 144Q82 137 84 156T105 158T126 157T145 169T165 162T183 149T202 152T221 140T238 139T253 115Z" fill="#f3757d"/>
- <ellipse cx="150" cy="116" rx="104" ry="26" fill="#ffb3ad"/>
- ${[0, 1, 2]
-   .map(
-     (
-       j,
-     ) => `<g transform="translate(${100 + j * 50} ${j === 1 ? 0 : 9})"><rect x="-6" y="57" width="12" height="57" rx="2" fill="#fff2ce"/>
- <path d="M-6 70l12-8M-6 84l12-8M-6 98l12-8M-6 112l12-8" stroke="#d86a64" stroke-width="5"/>
- <path d="M0 57v-8" stroke="#4a3029" stroke-width="2"/><g class="fire"><circle cy="40" r="41" fill="url(#light)"/><path d="M1 16C-2 32-20 43 0 52C16 48 9 30 1 16" fill="#ffad39"/><path d="M2 32Q-10 50 0 51Q10 48 2 32" fill="#fffee7"/></g></g>`,
-   )
-   .join("")}
- ${[60, 83, 108, 135, 163, 191, 217, 240].map((x) => `<circle cx="${x}" cy="${133 - ((x - 150) / 21) ** 2}" r="7" fill="#ffefd5"/>`).join("")}</svg>`;
-  const jar = `<svg viewBox="0 0 220 210" class="vessel" aria-hidden="true">
- <defs><clipPath id="glass"><rect x="43" y="52" width="134" height="144" rx="30"/></clipPath></defs>
- <path d="M60 33h100v14q20 5 20 30v93q0 29-29 29H69q-29 0-29-29V77q0-25 20-30z" fill="#b4e3ff22" stroke="#ffeace" stroke-width="2"/>
- <g clip-path="url(#glass)">${Array.from({ length: 15 }, (_, j) => `<g transform="translate(${58 + (j % 3) * 49} ${180 - Math.floor(j / 3) * 21 - (j % 2) * 10}) rotate(${((j * 57) % 70) - 35})"><rect x="-23" y="-14" width="46" height="29" rx="2" fill="${["#f9da9a", "#e49591", "#fff1dc", "#f4b8a0"][j % 4]}"/><path d="M-23-14L0 4L23-14" fill="none" stroke="#aa7055"/><circle r="4" fill="#b7474c"/></g>`).join("")}</g>
- <rect x="55" y="20" width="110" height="21" rx="5" fill="#dca974" stroke="#ffe1a5" stroke-width="2"/><path d="M55 45h112M113 44Q154 8 151 38Q150 52 113 44Q83 12 80 32Q78 51 113 44l-26 36m26-36 19 26" stroke="#e98078" stroke-width="4" fill="none"/><path d="M51 113V76q0-10 8-14m-8 64v8" fill="none" stroke="#fff9" stroke-linecap="round" stroke-width="5"/></svg>`;
+  const cakeArt = `<div class="dessert" aria-hidden="true">
+    ${[0, 1, 2].map(i => `<i class="candle" style="--i:${i}">
+      <i class="flame"></i>
+      <svg viewBox="0 0 32 90" class="smoke" fill="none">
+        <path d="M5 89C41 61 -10 52 14 32S28 8 28 1" stroke="currentColor" stroke-width="2.2" />
+      </svg>
+    </i>`).join("")}
+  </div>`;
+  const keepsake = (type) => `<i aria-hidden="true" class="treasure ${type}"></i>`;
+  function burst(target, count = 16) {
+    if (!motion || !target.animate) return;
+    const r = target.getBoundingClientRect();
+    const x = r.x + r.width / 2, y = r.y + r.height / 2;
+    for (let j = 0; j < count; j++) {
+      const bit = document.createElement("i");
+      bit.className = "ribbon";
+      bit.setAttribute("aria-hidden", "true");
+      bit.style.left = x + "px";
+      bit.style.top = y + "px";
+      bit.style.background = ["#ff9191", "#ffcf71", "#fff2cb", "#b9b9ff"][j % 4];
+      if (j % 3 === 0) bit.style.borderRadius = "50%";
+      pages.append(bit);
+      const angle = j / count * Math.PI * 2;
+      const speed = (45 + Math.random() * 85) * (count > 10 ? 1 : .6);
+      const dx = speed * Math.cos(angle), dy = speed * Math.sin(angle) - 50;
+      const frames = Array.from({ length: 10 }, (_, k) => {
+        const t = k / 9;
+        return {
+          transform: `translate(${dx*t*(2-t)}px,${dy*t*(2-t) + 150*t*t}px) rotate(${t * (270 + j*26)}deg) scale(${1-t*.6})`,
+          opacity: Math.min(1, (1-t)*3),
+        };
+      });
+      bit.animate(frames, 510 + Math.random() * 360).onfinish = () => bit.remove();
+    }
+  }
   function view() {
     clearInterval(interval);
     audio.volume = volume;
-    let hits = 0,
-      restoring = false;
+    let restoring = false;
+    const fx = (name, index) => {
+      if (!restoring && !moving && story.isConnected) playEffect(name, index);
+    };
     const p = d.pages[n],
       kind = p.kind,
       first = n === 0,
@@ -231,30 +249,25 @@ function player(d, initial = 0) {
     if (kind === "memory" && p.illustration === "earbuds" && !p.photo)
       extra =
         '<svg aria-hidden="true" viewBox="0 0 320 146" class="earbuds">\n<g stroke="#8e533f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">\n<path d="M47 52C41 81 41 122 86 121C134 120 181 35 201 58C217 76 189 96 160 114C136 98 105 70 125 57C151 40 178 122 237 121Q280 120 270 52"/>\n<g transform="translate(53 40) rotate(20)"><rect x="-7" y="-13" width="12" height="41" rx="5" fill="#ffe2ac"/><path d="M15-20C-23-23-22 12 14 8Z" fill="#ffebca"/><ellipse cx="15" cy="-6" rx="7" ry="14" fill="#9c5944"/><path d="M14-13V2" stroke="#ffedce"/><path d="M-7 19H5"/></g>\n<g transform="translate(264 40) rotate(-20) scale(-1 1)"><rect x="-7" y="-13" width="12" height="41" rx="5" fill="#ffe2ac"/><path d="M15-20C-23-23-22 12 14 8Z" fill="#ffebca"/><ellipse cx="15" cy="-6" rx="7" ry="14" fill="#9c5944"/><path d="M14-13V2" stroke="#ffedce"/><path d="M-7 19H5"/></g>\n<path d="M160 95C130 75 154 65 160 80C166 65 190 75 160 95" fill="#bc4e4d" stroke="#ae4540"/>\n<path d="M151 39V17L174 11V33" stroke-width="3"/><ellipse cx="145" cy="39" rx="6" ry="4" fill="#8e533f"/><ellipse cx="168" cy="33" rx="6" ry="4" fill="#8e533f"/>\n<path d="M98 46Q98 63 109 63Q98 63 98 80Q98 63 87 63Q98 63 98 46M224 46Q224 63 235 63Q224 63 224 80Q224 63 213 63Q224 63 224 46" fill="#eab26e" stroke="#d49a56"/>\n</g></svg>';
-    if (kind === "stars")
-      extra = `<div class="stars">${[1, 2, 3, 4, 5].map((i) => `<button aria-label="Star ${i}">✦</button>`).join("")}</div><p id="hint" role="status">Tap five stars to open your message</p>`;
-    if (kind === "quiz")
-      extra = `<button id="reveal">Reveal the answer</button>`;
-    if (kind === "clock") extra = '<h2 id="clock"></h2>';
+    if (kind === "stars" || kind === "balloons") {
+      const balloons = kind === "balloons";
+      const tokens = balloons ? [1, 2, 3] : [1, 2, 3, 4, 5];
+      const balloon = `<i class="helium">${icon("heart")}
+        <svg class="thread" viewBox="0 0 36 125" fill="none" aria-hidden="true">
+          <path d="M18 0Q-2 26 18 57T14 124M18 4Q-3 -7 6 7T18 4Q38 -7 31 6T18 4" stroke="currentColor" stroke-width="1.5"/>
+        </svg></i>`;
+      extra = `<div class="collect ${balloons ? "bunch" : "constellation"}">
+        ${tokens.map(x => `<button aria-label="${balloons ? "Pop balloon " + x : "Star " + x}">${balloons ? balloon : icon("star")}</button>`).join("")}
+      </div>${keepsake(balloons ? "parcel" : "posy")}<p id="hint" role="status">${balloons ? "Pop all three balloons" : "Collect all five stars"}</p>`;
+    }
+    if (kind === "quiz") extra = '<button id="reveal">Reveal the answer</button>';
+    if (kind === "clock") extra = ornament + '<h2 id="clock"></h2>';
     if (kind === "cake")
-      extra =
-        '<button id="cake" aria-label="Blow out the candles">' +
-        cakeArt +
-        "<span>Blow out the candles</span></button>";
-    if (kind === "wheel")
-      extra = '<button id="wheel">Spin for a wish ↻</button>';
-    if (kind === "balloons")
-      extra =
-        '<p id="hint">Pop all three balloons</p>' +
-        '<div class="stars balloons">' +
-        ["♡", "♡", "♡"]
-          .map((x) => `<button aria-label="Pop balloon">${x}</button>`)
-          .join("") +
-        "</div>";
+      extra = '<button id="cake">' + cakeArt + "<span>Blow out the candles</span></button>";
+    if (kind === "wheel") extra = '<button id="wheel">Spin for a wish ↻</button>';
     if (kind === "openwhen")
-      extra = '<button id="reveal">Open the envelope</button>';
-    if (kind === "voice" && p.voice)
-      extra += `<audio controls src="${esc(p.voice)}"></audio>`;
+      extra = envelope + '<button id="reveal">Open the envelope</button>';
+    if (kind === "final" && !p.photo) extra = keepsake("posy");
     const hide = [
       "quiz",
       "stars",
@@ -271,6 +284,11 @@ function player(d, initial = 0) {
     let content = cover
       ? heading + message + emblem + visual
       : (writing ? ornament : "") + heading + visual + extra + message;
+    if (p.voice && kind !== "movie")
+      content += `<div class="voiceStrip" ${hide ? "hidden" : ""}>
+        <div><i></i><i></i><i></i><i></i><i></i></div>Voice note
+        <audio controls preload="metadata" aria-label="Voice note" src="${esc(p.voice)}"></audio>
+      </div>`;
     if (last && d.from)
       content += `<div class="signature" dir="auto">${esc(d.from)}</div>`;
     pages.innerHTML = `<section class="s${d.theme} ${esc(kind)} ${writing ? "writing" : ""}" aria-label="Page ${n + 1} of ${total}">
@@ -306,13 +324,32 @@ function player(d, initial = 0) {
     if (cover)
       scene.querySelector(".keepsake,.disk,.book").onclick = () =>
         el("next").click();
-    function reveal() {
+    // Keep the heading and controls anchored while the revealed note settles.
+    function captureLayout() {
+      if (!motion || restoring || !story.animate) return null;
+      return [story, el("next").parentElement].map(node => [node, node.getBoundingClientRect().top]);
+    }
+    function settle(layout) {
+      if (!layout) return;
+      for (const [node, top] of layout) {
+        const shift = top - node.getBoundingClientRect().top;
+        if (Math.abs(shift) < 2) continue;
+        node.animate([{ translate: "0 " + shift + "px" }, { translate: "0 0" }],
+          { duration: 480, easing: "cubic-bezier(.22,.8,.26,1)" });
+      }
+    }
+    function reveal(layout) {
       if (!story.isConnected) return;
       pending(false);
       state.solved = true;
       state.text = note.textContent;
       note.hidden = false;
       note.classList.add("revealed");
+      story.classList.add("unsealed");
+      const voice = story.querySelector(".voiceStrip");
+      if (voice) voice.hidden = false;
+      if (visited || kind !== "final") fx("success");
+      settle(layout);
       note.setAttribute("role", "status");
       if (!restoring && note.getBoundingClientRect().bottom > innerHeight)
         note.scrollIntoView({
@@ -332,9 +369,25 @@ function player(d, initial = 0) {
     }
     if (el("reveal"))
       el("reveal").onclick = () => {
-        el("reveal").hidden = true;
-        reveal();
+        const trigger = el("reveal");
+        trigger.disabled = true;
+        fx("open");
+        const openNote = () => {
+          if (!trigger.isConnected) return;
+          const layout = captureLayout();
+          trigger.hidden = true;
+          reveal(layout);
+        };
+        if (kind === "openwhen" && motion) {
+          story.querySelector(".keepsake").classList.add("opening");
+          setTimeout(openNote, 920 * tempo);
+        } else openNote();
       };
+    if (kind === "openwhen") {
+      story.querySelector(".keepsake").onclick = () => {
+        if (!state.solved) el("reveal").click();
+      };
+    }
     if (el("clock")) {
       function update() {
         let t = new Date(p.date).getTime() - Date.now(),
@@ -346,19 +399,32 @@ function player(d, initial = 0) {
       update();
       interval = setInterval(update, 1000);
     }
-    let stars = root.querySelectorAll(".stars button");
-    stars.forEach(
-      (b) =>
-        (b.onclick = () => {
-          b.disabled = true;
-          b.style.opacity = "0";
-          if (++hits === stars.length) {
-            if (el("hint")) el("hint").hidden = true;
-            b.parentNode.hidden = true;
-            reveal();
-          }
-        }),
-    );
+    const stars = story.querySelectorAll(".collect button");
+    stars.forEach((b, i) => {
+      const balloons = kind === "balloons";
+      const collected = state.collected ??= [];
+      function updateCount() {
+        const left = stars.length - collected.length;
+        const item = balloons ? "balloon" : "star";
+        el("hint").textContent = left + " " + item + (left > 1 ? "s" : "") + " left";
+      }
+      if (collected.includes(i)) {
+        b.disabled = true;
+        updateCount();
+      }
+      b.onclick = () => {
+        fx(balloons ? "pop" : "clink", i);
+        burst(b.firstElementChild, balloons ? 23 : 10);
+        b.disabled = true;
+        collected.push(i);
+        if (collected.length === stars.length) {
+          const layout = captureLayout();
+          el("hint").hidden = true;
+          b.parentNode.hidden = true;
+          reveal(layout);
+        } else updateCount();
+      };
+    });
     if (kind === "match") {
       note.hidden = true;
       let pairs = (p.pairs || "🌙,🌷,🪐,🦋")
@@ -385,6 +451,7 @@ function player(d, initial = 0) {
         story.querySelector(".deck").append(b);
         b.onclick = () => {
           if (lock || prev === b || b.disabled) return;
+          fx("flip");
           b.textContent = face;
           b.classList.add("up");
           b.setAttribute("aria-label", face);
@@ -393,6 +460,9 @@ function player(d, initial = 0) {
             return;
           }
           if (prev.textContent === face) {
+            burst(b, 8);
+            burst(prev, 8);
+            if (score + 1 < pairs.length) fx("clink", score);
             prev.disabled = b.disabled = true;
             prev = null;
             score++;
@@ -439,6 +509,11 @@ function player(d, initial = 0) {
       ctx.strokeStyle = "#985727";
       ctx.lineWidth = 1;
       ctx.strokeRect(12, 12, 516, 196);
+      ctx.strokeRect(19, 19, 502, 182);
+      ctx.fillStyle = "#855932";
+      ctx.textAlign = "center";
+      ctx.font = "26px Georgia";
+      for (let y of [60, 178]) ctx.fillText("·   ✦   ·", 270, y);
       ctx.fillStyle = "#5b362a";
       ctx.font = "italic 38px Georgia";
       ctx.textAlign = "center";
@@ -446,28 +521,46 @@ function player(d, initial = 0) {
       ctx.globalCompositeOperation = "destination-out";
       const cells = new Set();
       c.onpointerdown = (e) => {
+        lastPoint = null;
         c.setPointerCapture(e.pointerId);
         rub(e);
       };
       c.onpointermove = (e) => {
         if (c.hasPointerCapture(e.pointerId)) rub(e);
       };
+      let lastPoint;
       function rub(e) {
         let r = c.getBoundingClientRect(),
           x = ((e.clientX - r.left) * 540) / r.width,
           y = ((e.clientY - r.top) * 220) / r.height;
         if (x < 0 || x > 540 || y < 0 || y > 220) return;
+        fx("scratch");
+        const [fromX, fromY] = lastPoint || [x,y];
+        ctx.lineWidth = 85;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.arc(x, y, 45, 0, 7);
-        ctx.fill();
-        cells.add(Math.floor(x / 54) + 10 * Math.floor(y / 44));
+        ctx.moveTo(fromX, fromY);
+        ctx.lineTo(x + .01, y);
+        ctx.stroke();
+        lastPoint = [x,y];
+        const steps = Math.ceil(Math.hypot(x-fromX, y-fromY) / 20) || 1;
+        for (let j=1; j<=steps; j++) {
+          const col = Math.floor((fromX + (x-fromX)*j/steps) / 54);
+          const row = Math.floor((fromY + (y-fromY)*j/steps) / 44);
+          cells.add(col + row*10);
+        }
         if (cells.size > 13) el("skip").click();
       }
       el("skip").onclick = () => {
-        c.remove();
+        const layout = captureLayout();
+        if (motion && !restoring) {
+          c.style.pointerEvents = "none";
+          c.style.opacity = "0";
+          setTimeout(() => c.remove(), 420);
+        } else c.remove();
         note.removeAttribute("aria-hidden");
         el("skip").hidden = true;
-        reveal();
+        reveal(layout);
       };
     }
     if (kind === "jar" || kind === "wrapped" || kind === "timeline") {
@@ -487,7 +580,7 @@ function player(d, initial = 0) {
         place(
           `<div class="stack" aria-live="polite"></div><button id="pick">${kind === "jar" ? "Pick a little note" : "Show our first highlight"}</button>`,
         );
-        if (kind === "jar") story.querySelector(".stack").innerHTML = jar;
+        story.querySelector(".stack").innerHTML = keepsake(kind === "jar" ? "letters" : "parcel");
         if (!lines.length) el("pick").hidden = true;
         let index = state.lastNote ?? 0;
         el("pick").onclick = () => {
@@ -495,6 +588,9 @@ function player(d, initial = 0) {
           state.lastNote = index;
           pending(false);
           const item = story.querySelector(".stack");
+          const layout = captureLayout();
+          fx("paper");
+          if (!restoring) burst(item, 10);
           item.innerHTML =
             "<div><small>" +
             (index + 1) +
@@ -503,6 +599,7 @@ function player(d, initial = 0) {
             "</small><p>" +
             esc(lines[index]) +
             "</p></div>";
+          settle(layout);
           index = (index + 1) % lines.length;
           el("pick").textContent = index ? "Another one →" : "Read again ↻";
         };
@@ -537,32 +634,53 @@ function player(d, initial = 0) {
     if (kind === "movie" && p.movie)
       place(`<video controls playsinline src="${esc(p.movie)}"></video>`);
     if (kind === "cake") {
-      let cake = el("cake");
+      const cake = el("cake");
+      const label = cake.querySelector("span");
       cake.onclick = () => {
+        if (cake.classList.contains("out")) {
+          fx("tap");
+          cake.classList.remove("out", "settled");
+          label.textContent = "Blow out the candles";
+          return;
+        }
+        fx("blow");
         cake.classList.add("out");
         cake.disabled = true;
-        cake.querySelector("span").hidden = true;
-        reveal();
+        if (restoring) cake.classList.add("settled");
+        const finish = () => {
+          if (!cake.isConnected) return;
+          const layout = captureLayout();
+          label.textContent = "Light them again";
+          cake.disabled = false;
+          if (!state.solved || restoring) reveal(layout);
+          else fx("success");
+        };
+        if (!motion || restoring) finish();
+        else setTimeout(finish, 500);
       };
     }
     if (kind === "wheel") {
-      place('<div class="spinner" aria-hidden="true"></div>');
+      place('<div class="dial" aria-hidden="true"><div class="spinner">' +
+        Array.from({length:8}, (_,i) => '<i style="--sector:' + i + '">' + icon(i%2 ? "heart" : "star") + '</i>').join("") +
+        '</div><b>' + icon("heart") + '</b></div>');
       let turn = 0;
       el("wheel").onclick = () => {
         let b = el("wheel");
         b.disabled = true;
         note.hidden = true;
+        fx(motion ? "spin" : "flip");
         turn += 1080 + Math.random() * 360;
         story.querySelector(".spinner").style.transform =
           "rotate(" + turn + "deg)";
         setTimeout(
           () => {
             if (!b.isConnected) return;
+            const layout = captureLayout();
             note.textContent =
               lines[Math.floor(Math.random() * lines.length)] || "♡";
             b.disabled = false;
             b.textContent = "Spin again";
-            reveal();
+            reveal(layout);
           },
           motion ? 1150 : 0,
         );
@@ -679,6 +797,7 @@ function player(d, initial = 0) {
           );
         }
         let controls = story.querySelectorAll(".controls button");
+        controls.forEach(b => b.addEventListener("click", () => fx("tap")));
         controls[0].onclick = () => {
           scale = Math.max(0.36, scale / 1.5);
           offX = offY = 0;
@@ -762,6 +881,7 @@ function player(d, initial = 0) {
           el("roll").textContent = "Play slideshow";
         }
         function jump(j) {
+          fx("paper");
           slide = (j + count) % count;
           drawFrame();
           if (running) {
@@ -846,6 +966,7 @@ function player(d, initial = 0) {
       };
       for (let b of response.querySelectorAll("div button"))
         b.onclick = () => {
+          fx("tap");
           msg.value = (msg.value + " " + b.textContent).trim().slice(0, 1200);
           msg.oninput();
           msg.focus();
@@ -893,7 +1014,7 @@ function player(d, initial = 0) {
         if (el("reveal")) el("reveal").hidden = true;
         if (el("wheel")) el("wheel").textContent = "Spin again";
         if (stars.length) {
-          story.querySelector(".stars").hidden = true;
+          story.querySelector(".collect").hidden = true;
           el("hint").hidden = true;
         }
         note.textContent = state.text;
@@ -901,13 +1022,23 @@ function player(d, initial = 0) {
       }
       restoring = false;
     }
-    if (state.lastNote != null && el("pick")) el("pick").click();
+    if (state.lastNote != null && el("pick")) {
+      restoring = true;
+      el("pick").click();
+      restoring = false;
+    }
     if (last && kind === "final" && !first && !state.solved) reveal();
     const media = story.querySelector("audio,video");
     if (media) {
-      media.onplay = () => (audio.volume = Math.min(0.1, volume));
+      media.onplay = () => {
+        audio.volume = Math.min(0.1, volume);
+        media.parentNode.classList.add("listening");
+      };
       media.onpause = () => {
-        if (media.isConnected) audio.volume = volume;
+        if (media.isConnected) {
+          media.parentNode.classList.remove("listening");
+          audio.volume = volume;
+        }
       };
     }
     if (visited) story.querySelector("h1").focus({ preventScroll: true });
@@ -917,6 +1048,7 @@ function player(d, initial = 0) {
   function go(i) {
     if (moving || i < 0 || i >= d.pages.length) return;
     const opening = n === 0 && i === 1 && d.pages[n].kind === "cover";
+    playEffect(opening ? "open" : "paper");
     moving = true;
     const section = pages.querySelector("section");
     const media = section.querySelector("audio,video");

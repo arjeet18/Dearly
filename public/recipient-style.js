@@ -1,5 +1,5 @@
 // Shared by the live player, sandboxed previews and standalone downloads.
-const giftCSS = giftArtCSS + String.raw`
+const giftCSS = giftArtCSS + keepsakeCSS + String.raw`
 /* Foundation */
 * {
   box-sizing: border-box;
@@ -780,32 +780,10 @@ audio {
   border: 0;
   background: none;
 }
-.cakeArt {
-  width: min(72vw, 36vh, 320px);
-  height: auto;
-  filter: drop-shadow(0 12px 22px #04122c6b);
-}
-.fire {
-  transform-origin: 0 54px;
-  animation: flicker 1.2s infinite ease-in-out;
-}
-.cakeArt g:nth-child(odd) .fire {
-  animation-delay: -0.6s;
-}
-@keyframes flicker {
-  50% {
-    transform: rotate(-7deg) scaleY(0.92);
-  }
-}
-.out .fire {
-  opacity: 0;
-  transition: opacity 0.36s;
-}
 #cake span,
 #skip,
 .score,
-#hint,
-.balloons + p {
+#hint {
   font: 500 16px/1.4 var(--ui);
   color: var(--cream);
   text-shadow: 0 1px 6px #07152c;
@@ -858,7 +836,6 @@ audio {
 .deck .up {
   background: #fff1d7;
   color: #492130;
-  transform: rotateY(360deg);
   outline-color: #b08756;
 }
 .deck .up:disabled {
@@ -900,35 +877,10 @@ audio {
   touch-action: none;
   cursor: crosshair;
 }
-.stars {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 24px auto;
-}
-.stars button {
-  width: 58px;
-  padding: 0;
-  font-size: 40px;
-  color: var(--gold);
-  border: none;
-  background: none;
-  text-shadow: 0 0 12px #ffc77299;
-}
-.stars button:nth-child(even) {
-  transform: translateY(-12px);
-}
 .spinner {
   width: min(58vw, 220px);
   aspect-ratio: 1;
   border-radius: 50%;
-}
-.vessel {
-  width: min(55vw, 240px);
-  height: auto;
-  margin-bottom: 15px;
-  filter: drop-shadow(0 14px 22px #0208194d);
 }
 .stack > div {
   max-width: 410px;
@@ -949,39 +901,9 @@ audio {
     500 clamp(24px, 2.9vw, 32px)/1.25 caveat,
     cursive;
 }
-.balloons button {
-  background: radial-gradient(
-    ellipse at 32% 22%,
-    #ffadab,
-    #cc325e 54%,
-    #821740
-  );
-  height: 81px;
-  position: relative;
-  margin: 0 7px 13px;
-  box-shadow: inset -4px -6px 12px #21052030;
-}
-.balloons button:nth-child(2) {
-  background: radial-gradient(
-    ellipse at 32% 22%,
-    #ffe9b9,
-    #d78736 54%,
-    #72272a
-  );
-}
-.balloons button:after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 45%;
-  border: 5px solid transparent;
-  border-bottom-color: #f9d09e;
-}
 .spinner {
   margin: 20px auto;
-  background: repeating-conic-gradient(#ffbd99 0deg 45deg, #b74260 45deg 90deg);
-  border: 6px double ivory;
-  box-shadow: 0 9px 20px #12091355;
+  position: relative;
   transition: transform 1.1s cubic-bezier(0.14, 0.72, 0.1, 1);
 }
 
@@ -1057,7 +979,7 @@ audio {
   color: #ca3353;
   text-shadow: 0 0 4px ivory;
 }
-.compare {
+div.compare {
   position: relative;
   aspect-ratio: 4/3;
   max-width: 480px;
@@ -1506,9 +1428,6 @@ section:not(.writing) .response button {
   font: 600 15px/1.5 var(--ui);
   padding: 12px 21px;
 }
-#cake.out {
-  gap: 0;
-}
 .map .cities {
   padding-bottom: 10px;
 }
@@ -1671,4 +1590,329 @@ section:not(.writing) .response button {
     max-width: 70vw;
   }
 }
+
+/* Illustrated gifts */
+.ribbon {
+  width: 7px;
+  height: 12px;
+  position: fixed;
+  z-index: 6;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.treasure {
+  display: block;
+  width: min(54vw, 29vh, 235px);
+  margin: 8px auto 24px;
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 12px 14px #0811245c);
+  animation: unwrap .72s cubic-bezier(.18,.96,.25,1.18) both;
+}
+.letters { background-image: var(--letters); }
+.parcel { background-image: var(--parcel); }
+.posy { background-image: var(--posy); }
+.final .posy {
+  width: min(42vw, 19vh, 152px);
+  margin: 15px auto;
+  filter: drop-shadow(0 6px 5px #79371f28);
+}
+.collect:not([hidden]) + .treasure { display: none; }
+@keyframes unwrap {
+  from { opacity: 0; transform: scale(.72) translateY(22px) rotate(-12deg); }
+  80% { transform: rotate(2deg); }
+}
+
+/* The candle flames pivot at the wick and extinguish from left to right. */
+.dessert {
+  position: relative;
+  width: min(75vw, 34vh, 312px);
+  aspect-ratio: 631/602;
+  margin-top: clamp(46px, 8.5vh, 84px);
+  background: var(--torte) center / contain no-repeat;
+  filter: drop-shadow(0 14px 18px #15102c61);
+}
+.dessert:before {
+  content: "";
+  position: absolute;
+  width: 145%;
+  height: 115%;
+  left: -22.5%;
+  bottom: 51%;
+  background: radial-gradient(ellipse closest-side,#ffc36558, #ffc36513 55%,transparent);
+  transition: opacity .5s;
+  pointer-events: none;
+}
+.candle {
+  --wax: #de5e61;
+  position: absolute;
+  width: 4.8%;
+  height: 32%;
+  left: calc(30.6% + 17% * var(--i));
+  bottom: 69%;
+  border-radius: 38% 38% 45% 45% / 4%;
+  background: linear-gradient(90deg,#82292455, #ffffff70 30%,transparent 65%,#76212570),
+    repeating-linear-gradient(155deg, #fff2cd 0 7%, var(--wax) 7% 14%);
+  box-shadow: 0 3px 2px #753f2e66, inset 0 2px 1px #fff6bb;
+}
+.candle:nth-child(2) { bottom: 75%; --wax: #daa035; }
+.candle:last-child { --wax: #c96b89; }
+.candle:before {
+  content: "";
+  position: absolute;
+  bottom: 98%;
+  left: 43%;
+  width: 15%;
+  height: 10%;
+  border-radius: 80%;
+  background: #52282a;
+}
+.flame {
+  position: absolute;
+  height: 31%;
+  width: 120%;
+  bottom: 105%;
+  left: -10%;
+  background: radial-gradient(ellipse at 50% 78%,#fff 0 10%,#fff2aa 21%,#ffbc3f 49%,#ff8c28 76%);
+  border-radius: 65% 35% 53% 47% / 76% 68% 32% 24%;
+  transform-origin: 50% 100%;
+  box-shadow: 0 0 7px #ffcf72,0 0 21px #ffae42,0 0 44px 8px #ff992475;
+  animation: dance 1.15s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.35s);
+}
+.smoke {
+  position: absolute;
+  color: #fff4db;
+  opacity: 0;
+  bottom: 108%;
+  left: 10%;
+  width: 215%;
+  filter: blur(1px);
+}
+@keyframes dance {
+  22% { transform: scale(.92,1.13) skewX(-7deg); }
+  58% { transform: scale(1.04,.87) skewX(7deg); }
+  75% { transform: scale(.94,1.03) skewX(1deg); }
+}
+.out .dessert:before { opacity: 0; }
+.out .flame {
+  opacity: 0;
+  animation: extinguish .26s calc(.025s + var(--i) * .085s) ease-out both;
+}
+.out .smoke { animation: wisp 1.15s calc(.19s + var(--i) * .085s) ease-out both; }
+.settled .flame, .settled .smoke { animation: none; }
+#cake.out span {
+  background: #0a173d80;
+  color: var(--cream);
+  border-color: #fff2d960;
+  font-size: 14px;
+  padding: 9px 18px;
+}
+@keyframes extinguish {
+  from { opacity: 1; }
+  55% { opacity: 1; transform: skewX(-43deg) scale(.75,.85); }
+  to { opacity: 0; transform: skewX(-68deg) scale(.04,.23); }
+}
+@keyframes wisp {
+  0% { opacity: 0; transform: translate(-10%,32%) scale(.35); }
+  18% { opacity: .85; }
+  100% { opacity: 0; transform: translate(70%,-59%) scale(1.3); }
+}
+
+/* Silk strings and etched stars */
+.collect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+}
+.collect button {
+  flex: none;
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.collect button:disabled {
+  opacity: 0;
+  transform: scale(1.15);
+  transition: transform 95ms, opacity 90ms;
+}
+.bunch {
+  width: min(84vw, 49vh, 442px);
+  padding: clamp(42px, 8vh, 80px) 0 clamp(80px, 15vh, 150px);
+}
+.bunch button { width: 31.5%; aspect-ratio: .82; }
+.bunch button:nth-child(2) { top: max(-8vh, -70px); }
+.helium {
+  --shine: #ffb2a3;
+  --tint: #ed5267;
+  --edge: #9f2853;
+  --tilt: -10deg;
+  --phase: -1s;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 49% 51% / 44% 44% 56% 56%;
+  background:
+    radial-gradient(ellipse at 30% 19%, #fff9 0 2%,transparent 12%),
+    radial-gradient(ellipse at 37% 30%,var(--shine),var(--tint) 48%,var(--edge) 79%);
+  box-shadow: inset 0 0 3px #fff, inset -3px -7px 9px #fff4, inset 0 -13px 15px #5c081b41, 0 14px 15px #07031b2b;
+  animation: bob 4.6s var(--phase) ease-in-out infinite;
+  transform-origin: 50% 92%;
+  transform: rotate(var(--tilt));
+}
+.bunch button:nth-child(2) .helium {
+  --shine: #fff2be;
+  --tint: #f2ac45;
+  --edge: #c86431;
+  --tilt: 2deg;
+  --phase: -3s;
+}
+.bunch button:last-child .helium {
+  --shine: #ebddff;
+  --tint: #ab94e5;
+  --edge: #6452ae;
+  --tilt: 10deg;
+  --phase: -.3s;
+}
+.helium:before, .helium:after {
+  content: "";
+  position: absolute;
+}
+.helium:before {
+  top: 8%;
+  left: 12%;
+  width: 22%;
+  height: 37%;
+  transform: rotate(33deg);
+  border-left: 6px solid #fff9;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+.helium:after {
+  bottom: -6%;
+  width: 13%;
+  height: 9%;
+  background: linear-gradient(var(--edge), var(--tint));
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+}
+.thread {
+  pointer-events: none;
+  position: absolute;
+  top: 103%;
+  left: 37%;
+  width: 26%;
+  color: #ffe5b9;
+}
+.helium .icon {
+  width: 29%;
+  height: auto;
+  stroke-width: 1;
+  color: #fff9ddc7;
+}
+@keyframes bob {
+  50% { transform: translateY(-7%) rotate(calc(var(--tilt) + 4deg)); }
+}
+.constellation {
+  width: min(88vw, 405px);
+  height: min(46vw, 205px);
+  margin-bottom: 16px;
+}
+.constellation button { width: 19%; aspect-ratio: 1; }
+.constellation button:nth-child(odd) { top: 17%; }
+.constellation button:nth-child(even) { top: -21%; }
+.constellation button .icon {
+  width: 73%;
+  height: auto;
+  color: #ffe4a4;
+  filter: drop-shadow(0 0 12px #ffd55ab3);
+  animation: pulseStar 2.6s ease-in-out infinite;
+}
+.constellation button:nth-child(even) .icon { animation-delay: -1s; }
+@keyframes pulseStar { 50% { transform: scale(.72) rotate(12deg); } }
+#hint { font-size: 17px; }
+
+
+/* Gold inlay and letterpress */
+.dial { width: fit-content; margin: 30px auto 14px; position: relative; }
+.dial:before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: calc(50% - 13px);
+  border: 13px solid transparent;
+  border-top: 31px solid #ffdf9c;
+  filter: drop-shadow(0 3px 2px #53161977);
+  z-index: 1;
+}
+.dial .spinner {
+  background: repeating-conic-gradient(#f7c787 0 45deg,#ab3758 45deg 90deg);
+  border: 7px double #fff0ca;
+  box-shadow: inset 0 0 16px #48182e66, 0 14px 22px #10092166;
+}
+.spinner i {
+  position: absolute;
+  inset: 12% 0;
+  transform: rotate(calc(22.5deg + 45deg * var(--sector)));
+  color: #fff2d9;
+}
+.spinner i:nth-child(odd) { color: #93354a; }
+.dial b {
+  position: absolute;
+  inset: 38%;
+  display: grid;
+  place-items: center;
+  border: 3px double #ae7751;
+  background: #fff2d9;
+  border-radius: 50%;
+  color: #a33652;
+  box-shadow: 0 2px 7px #61202e66;
+}
+.dial b .icon { fill: currentColor; }
+.openwhen .keepsake { width: min(58vw, 36vh, 300px); margin: 40px auto; }
+.openwhen .unsealed .keepsake { display: none; }
+.openwhen .unsealed:before {
+  content: "";
+  display: block;
+  margin: auto auto 12px;
+  width: min(38vw, 19vh, 150px);
+  aspect-ratio: 1;
+  background: var(--posy) center / contain no-repeat;
+  animation: unwrap .65s ease-out;
+}
+.board figure { transition: transform .4s cubic-bezier(.2,.85,.3,1); }
+.timeline div, .writing .story { animation: letterDrop calc(var(--speed) * .7) cubic-bezier(.23,.79,.22,1) both; }
+.timeline div:nth-child(2) { animation-delay: .08s; }
+.timeline div:nth-child(3) { animation-delay: .16s; }
+.timeline div:nth-child(n+4) { animation-delay: .24s; }
+@keyframes letterDrop {
+  from { opacity: 0; transform: translateY(16px) rotate(-2deg); }
+}
+.deck .up { transform: none; animation: turnCard .32s ease-out; }
+@keyframes turnCard {
+  from { transform: perspective(320px) rotateY(-85deg); }
+  75% { transform: perspective(320px) rotateY(10deg); }
+}
+.foil canvas { transition: opacity .4s; }
+#clock { text-shadow: 0 3px 16px #1d1039; }
+.voiceStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 20px auto;
+  max-width: min(100%, 330px);
+  font: 500 15px var(--ui);
+}
+.voiceStrip audio { width: 100%; height: 46px; }
+.voiceStrip div { display: flex; gap: 3px; align-items: center; }
+.voiceStrip i { width: 3px; height: 9px; background: currentColor; border-radius: 4px; }
+.voiceStrip i:nth-child(even) { height: 15px; animation-delay: -.21s; }
+.voiceStrip i:nth-child(3) { height: 21px; animation-delay: -.36s; }
+.listening i { animation: bounceLine .63s ease-in-out infinite alternate; }
+@keyframes bounceLine { to { transform: scaleY(.38); } }
+
 `;
