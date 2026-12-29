@@ -31,6 +31,7 @@ let id='gradient'+i
 return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x2=".3" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="600" fill="url(#${id})"/>${scene}</svg>`
 }
 function studio(){
+const hasDraft=()=>!!(d.pages.length||d.name||d.note||d.from||d.occasion||d.memory||d.admire||d.wish||d.highlights||d.date)
 const $=s=>document.querySelector(s),main=$('main'),status=$('#save')
 const blank=()=>({name:'',from:'',occasion:'',theme:0,color:'#ffb5be',font:0,motion:true,speed:1,open:'',pages:[]})
 let d=blank(),current=0,edit=0,db,historyList=[],future=[],timeout,toastTimer,phone=false
@@ -153,27 +154,29 @@ function forward(){
  save();go(current+1)
 }
 function go(i){
- current=i;main.replaceChildren();$('nav').replaceChildren();$('#tools').replaceChildren()
+ document.body.dataset.step=i; current=i;main.replaceChildren();$('nav').replaceChildren();$('#tools').replaceChildren()
  window.scrollTo(0,0)
  if(i){
  btn('Undo',()=>undo(true),'mini',$('#tools'));btn('Redo',()=>undo(false),'mini',$('#tools'))
- steps.forEach((s,j)=>{let b=btn(j?j+' · '+s:'Home',()=>{if(j===i+1)forward();else if(i===1&&j>1){if(!d.name.trim()||!d.occasion.trim())return tell('Enter a name and occasion.');d.pages[0].title='For '+d.name;save();go(j)}else go(j)},j===i?'active':'',$('nav'));b.disabled=j>i+1&&(!d.pages.length||!d.name.trim()||!d.occasion.trim())})
+ steps.forEach((s,j)=>{let b=btn(j?j+' · '+s:'Home',()=>{if(j===i+1)forward();else if(i===1&&j>1){if(!d.name.trim()||!d.occasion.trim())return tell('Enter a name and occasion.');d.pages[0].title='For '+d.name;save();go(j)}else go(j)},j===i?'active':'',$('nav'));if(i===j)b.setAttribute('aria-current','step');b.disabled=j>i+1&&(!d.pages.length||!d.name.trim()||!d.occasion.trim())})
  $('nav .active')?.scrollIntoView({block:'nearest',inline:'center'})
  }
  if(i===0){
- let hero=add(`<div class="grid intro"><div><div class="kicker">✦ &nbsp; Dearly / Story studio</div><h1>One gift.<br><em>Many little moments.</em></h1><p>Make a website that opens one page at a time. Start with a name, a memory and something you’ve always wanted to say.</p><div class="row" id="start"></div></div><div class="art">${art(11)}<i>For you, always.</i></div></div>`)
- if(!d.pages.length&&(d.name||d.note))btn('Resume draft',()=>go(1),'pink',$('#start'))
+ add('<div class="grid intro"><div><div class="kicker">Story studio</div><h1>Make it <em>theirs.</em></h1><p>Start with their name and a memory you share. Then add photos, your voice or a little game for them to play.</p><div class="row" id="start"></div></div><img class="intro-art" src="./daylight/keepsake.webp" alt=""></div>')
+ if(!d.pages.length&&hasDraft())btn('Resume draft',()=>go(1),'pink',$('#start'))
  if(d.pages.length)btn('Continue for '+d.name,()=>go(4),'pink',$('#start'))
- btn(d.pages.length||d.name||d.note?'New story':'Start a story →',()=>{if(d.pages.length||d.name||d.note){archive(()=>{d=blank();edit=0;historyList=[];future=[];save();go(1)});return}go(1)},d.pages.length?'':'pink',$('#start'))
+ btn(hasDraft()?'New story':'Start a story →',()=>{if(hasDraft()){archive(()=>{d=blank();edit=0;historyList=[];future=[];save();go(1)});return}go(1)},hasDraft()?'':'pink',$('#start'))
  btn('Try a sample',()=>{const original=d;d=birthdaySample();let preview=document.createElement('dialog');preview.style.cssText='width:min(100%,1020px);border:none;border-radius:18px;padding:9px;background:#fff5ef';document.body.append(preview);btn('Close preview ×',()=>preview.close(),'dark',preview);let fr=document.createElement('iframe');fr.title='Birthday sample';fr.setAttribute('sandbox','allow-scripts');fr.style.cssText='width:100%;height:78dvh;border:0;margin-top:6px';fr.srcdoc=gift();preview.append(fr);d=original;preview.onclose=()=>preview.remove();preview.showModal()},'',$('#start'))
- add('<p><a href="./studio.html#miles" target="_blank" rel="noopener" class="pill">Explore a long-distance gift ↗</a></p>')
- add('<p>Free to create and download. Drafts stay in this browser. Starting a new story archives your current gift here. <a href="./#studio"><u>Open the classic editor</u></a></p>');shelf();return
+ add('<aside><span>Drafts stay in this browser. Starting a new story saves the last one here.</span><a href="./studio.html#miles">Long-distance example</a><a href="./#studio">Classic editor</a></aside>')
+ shelf();return
  }
  if(i===1){
- heading('01 / The occasion','What are we <em>celebrating?</em>','Choose a suggestion or type anything, from your first month together to a first day at work.')
+ heading('01 / The occasion','What are we <em>celebrating?</em>','Their name goes on the cover. Your sign-off is optional.')
  let g=split();field('Their name','name',d,'text','Mira');field('Your name or sign-off','from',d,'text','With love, Ari');let oc=field('Your own occasion','occasion',d,'text','Our first flat together')
- let opts=add('<div class="panel"><h3>Some ideas</h3><p>Every milestone counts.</p><div class="row"></div></div>',g).lastElementChild
- for(let o of occasions)btn(o,()=>{checkpoint();oc.value=d.occasion=o;save();oc.focus()},'mini',opts)
+ let opts=add('<div class="panel"><h3>Pick an occasion</h3><p>Choose one to fill in the occasion, or write your own.</p><div class="row"></div></div>',g).lastElementChild
+ const sync=()=>Array.from(opts.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===oc.value)))
+  for(let o of occasions)btn(o,()=>{checkpoint();oc.value=d.occasion=o;save();sync()},'mini',opts)
+ oc.addEventListener('input',sync);sync()
  }
  if(i===2){
  let k=occasionType()
@@ -187,7 +190,7 @@ function go(i){
  if(i===3){
  heading('03 / Art direction','Choose their <em>world.</em>','Each theme pairs an illustrated background with its own opening, lettering and page style.')
  let list=add('<div class="choices"></div>')
- themes.forEach(([name],j)=>{let b=btn('',()=>{checkpoint();d.theme=j;d.color=themes[j][3];save();list.querySelectorAll('button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true')},'tile '+(j===d.theme?'active':''),list);b.innerHTML=`<div class="art">${art(j)}<i>For ${esc(d.name)}</i></div><strong>${name}</strong>`;b.setAttribute('aria-pressed',String(j===d.theme))})
+ themes.forEach(([name],j)=>{let b=btn('',()=>{checkpoint();d.theme=j;d.color=themes[j][3];save();list.querySelectorAll('button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true')},'tile '+(j===d.theme?'active':''),list);b.innerHTML=`<div class="art">${art(j)}<i>For ${esc(d.name)}</i></div><strong>${name}</strong>`;if(j===0)b.querySelector('.art').classList.add('lake-scene');b.setAttribute('aria-pressed',String(j===d.theme))})
  }
  if(i===2&&!d.pages.length)btn('Quick create · preview now →',()=>{checkpoint();generate();save();go(6)},'dark')
  if(i===4)pages()
@@ -347,7 +350,7 @@ function share(){
  let file=new File([gift(0,true)],'dearly-gift.html',{type:'text/html'})
  btn('Download gift · '+(file.size/1e6).toFixed(2)+' MB',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)},'dark',form)
  if(navigator.canShare?.({files:[file]}))btn('Share file',async()=>{try{await navigator.share({files:[file]})}catch{}},'',form)
- 
+
 let box=add('<details class="panel"><summary>Protect a copy with a password</summary><p>The password stays on this device. Send it separately. A lost password cannot be recovered.</p></details>')
 let pass=add('<input type="password" autocomplete="new-password" placeholder="12 or more characters" aria-label="Gift password">',box)
 btn('Download locked gift',async()=>{
@@ -383,7 +386,7 @@ btn('Download locked gift',async()=>{
  else add('<small>This story is too long for a reliable link. Use the complete file above.</small>')
 }
 function archive(next){
- if(!d.pages.length&&!d.name&&!d.note){next();return}
+ if(!hasDraft()){next();return}
  if(!db){tell('Browser storage unavailable. Keep this tab open and download your gift.');return}
  const tx=db.transaction('work','readwrite')
  tx.objectStore('work').put(d,'saved-'+Date.now())
@@ -408,15 +411,38 @@ function shelf(){
  }
  }
 }
-function start(){
- let num=()=>steps.findIndex(x=>'#'+x.toLowerCase()===location.hash)
+ const num=()=>steps.findIndex(x=>'#'+x.toLowerCase()===location.hash)
  const render=go
+ function begin(){
+  if(location.hash==='#start')history.replaceState(null,'',hasDraft()?'#welcome':'#occasion')
+  if(location.hash==='#begin'){
+   let draft
+   try{draft=JSON.parse(sessionStorage.getItem('dearly-first-line'))}catch{}
+   if(typeof draft?.name==='string'&&typeof draft?.note==='string'&&(draft.name||draft.note)){
+    const create=()=>{
+     d=blank();d.name=draft.name.slice(0,110);d.note=draft.note.slice(0,150)
+     try{sessionStorage.removeItem('dearly-first-line')}catch{}
+     history.replaceState(null,'','#occasion')
+     save();go(1)
+    }
+    if(hasDraft()){
+     render(0)
+     archive(create)
+    }else create()
+    return
+   }
+  }
+  let i=num();go(i<0||(!d.pages.length&&i>3)?0:i)
+ }
+
+function start(){
+
  go=i=>{if(location.hash!=='#'+steps[i].toLowerCase())history[location.hash?'pushState':'replaceState'](null,'','#'+steps[i].toLowerCase());render(i)}
  onpopstate=()=>{let i=num();render(i<0||(!d.pages.length&&i>3)?0:i)}
  let req=indexedDB.open('dearly-story-v2',1)
  req.onupgradeneeded=()=>req.result.createObjectStore('work')
- req.onsuccess=()=>{db=req.result;let r=db.transaction('work').objectStore('work').get('current');r.onsuccess=()=>{if(r.result)d=r.result;let i=num();go(i<0||(!d.pages.length&&i>3)?0:i)};r.onerror=()=>go(0)}
- req.onerror=()=>go(0)
+ req.onsuccess=()=>{db=req.result;let r=db.transaction('work').objectStore('work').get('current');r.onsuccess=()=>{if(r.result)d=r.result;begin()};r.onerror=()=>{db=null;begin()}}
+ req.onerror=()=>begin()
 }
 if(location.hash==='#demo'){
  document.querySelector('style').textContent=giftCSS
@@ -424,7 +450,9 @@ if(location.hash==='#demo'){
  player(birthdaySample())
  return
 }
-try{start()}catch{go(0)}
+ for(const css of ['font','studio']){const link=document.createElement('link');link.rel='stylesheet';link.href='./daylight/'+css+'.css';document.head.append(link)}
+ document.body.classList.add('building');$('nav').setAttribute('aria-label','Story steps')
+ try{start()}catch{db=null;begin()}
 }
 if(location.hash==='#miles'){
  document.querySelector('style').textContent=giftCSS

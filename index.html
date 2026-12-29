@@ -3,184 +3,186 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1b1024">
+  <meta name="theme-color" content="#b9dcfa">
   <meta name="description" content="Create a one-of-one gift website with words, motion and a little world of its own. Private, personal and made in your browser.">
-  <title>dearly — make them a little world</title>
+  <title>Dearly · Make a personal gift website</title>
   <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
   <link rel="icon" href="%BASE_URL%icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="%BASE_URL%icon.svg">
   <link rel="stylesheet" href="./app.css">
-  
-<style>
-:root{--rose:#ab3957;--ink:#fff7f2;--paper:#301c32;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
-body{background:#fff7f2}
-.topbar{background:#1b1024f7;border-color:#ffffff18;height:74px}
-.topbar .brand{font:italic bold 33px Georgia;color:#fff3e7;letter-spacing:-2px}
-.brand-dot,.topbar .mobile-menu{color:#ffafba}
-.brand-mark span{background:#ffacba}
-.topnav a,.topnav .quiet-link,.topbar .privacy-pill,.topbar .install-app{color:#f5dce4;border-color:#ffffff38}
-.topnav a:hover,.topnav .quiet-link:hover{color:#ffacba}
-.topbar .status-light{background:#ffb9bd}
-.dusk{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:clamp(68px,7vw,115px) max(7vw,calc(50vw - 620px));background:radial-gradient(ellipse at 77% 62%,#83435988,transparent 45%),radial-gradient(ellipse at 5% 110%,#522642,transparent 52%),#1b1024;color:#fff3e9}
-.sky-dust{position:absolute;inset:0;z-index:-1}
-.sky-dust i{position:absolute;border-radius:50%;background:#ffe1b1;box-shadow:0 0 8px #ffc693;animation:pulse 4s infinite alternate}
-.pitch{position:relative;animation:rise .9s ease both}
-.d-label{font:600 11px var(--sans);letter-spacing:.22em;color:#ffbdb9}
-.pitch h1{font:400 clamp(64px,7.4vw,112px)/.99 var(--serif);letter-spacing:-.065em;color:inherit;margin:25px 0}
-.pitch h1 i{color:#ffb1bd}
-.pitch p{max-width:425px;font:400 clamp(16px,1.3vw,19px)/1.65 var(--sans);color:#e3cfda;margin:0 0 32px}
-.d-actions{display:flex;gap:24px;align-items:center}
-.d-actions a,.d-actions button{font:600 15px var(--sans);cursor:pointer;color:inherit}
-.d-actions a{background:#ffb6bf;color:#34152a;border-radius:50px;padding:17px 25px;box-shadow:0 8px 38px #ff9aa31f;transition:.3s}
-.d-actions a:hover{transform:translateY(-4px);background:#ffd6ce}
-.d-actions a span{margin-left:18px;font-size:18px}
-.d-actions button{background:none;border:0;border-bottom:1px solid #ffd3c2;padding:6px 0}
-.pitch small{display:block;font-size:12px;color:#c7adbf;margin-top:18px}
-.mail{width:78%;max-width:450px;position:relative;margin:auto;perspective:1300px;transform:rotate(7deg);animation:arrive 1.2s ease both}
-#hero-art,.turn,.front,.back{display:block;width:100%;aspect-ratio:1;position:relative;transform-style:preserve-3d}
-#hero-art{padding:0;background:none;border:none;cursor:pointer;transition:transform .35s}
-.turn{transition:transform .85s cubic-bezier(.2,.72,.22,1)}
-#hero-art[aria-pressed=true] .turn{transform:rotateY(180deg) rotate(-7deg)}
-.front,.back{position:absolute;inset:0;background:#fff1da;padding:4%;border-radius:4px;backface-visibility:hidden;box-shadow:0 22px 52px #09051488;overflow:hidden}
-.front svg{display:block;width:100%}
-.signature{display:block;font:italic clamp(16px,2vw,30px)/2.1 Georgia;color:#603745;letter-spacing:-.04em}
-.back{transform:rotateY(180deg);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:5%;padding:11%;color:#532d42;font:clamp(14px,1.4vw,20px)/1.5 Georgia}
-.back i{font-size:1.3em}.back b{position:absolute;right:12%;top:9%;font-size:2em;color:#bc3850}
-.tape,.seal,.shine{position:absolute;pointer-events:none}
-.tape{background:#ffebc98c;top:-4%;left:32%;width:34%;height:9%;transform:rotate(-13deg)}
-.seal{left:-8%;bottom:1%;width:21%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#dd5261,#8c172e 75%);box-shadow:inset 1px 2px 4px #ffc6ac,0 4px 8px #310c2055;color:#ffbab1;font:clamp(29px,4vw,60px) Georgia;outline:2px solid #ffb69077;outline-offset:-7px;transform:rotate(-19deg)}
-.shine{color:#ffd1a5;font-size:52px;animation:pulse 2s infinite alternate}.one{left:-17%;top:13%}.two{right:-14%;bottom:15%;font-size:32px;animation-delay:-1s}
-#waves{animation:ripple 4s ease-in-out infinite alternate}
-@keyframes ripple{to{transform:translateX(6px);opacity:.65}}
-@keyframes pulse{from{opacity:.32;transform:scale(.75)}to{opacity:1;transform:scale(1.12)}}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-@keyframes arrive{from{opacity:0;transform:translateY(50px) rotate(-6deg)}}
-#studio{background:linear-gradient(145deg,#fff7ef,#f9e4e5);padding-block:74px}
-#studio .section-heading{margin-bottom:34px}
-#studio h2,.how-intro h2,.inspiration-heading h2{color:#311c33;font-family:var(--serif)}
-#studio h2 em,.how-intro h2 em,.inspiration-heading h2 em,.eyebrow,.brand-dot{color:#ac3857}
-.topbar .brand-dot{color:#ffafba}
-#formats{padding:0;background:none;border:0;box-shadow:none}
-#formats .formats-heading{display:none}
-#formats .experience-options{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-#formats .experience-option{padding:18px 12px;border-radius:18px;background:#fffaf6;border:1px solid #63263d22;min-height:155px;transition:.3s}
-#formats .experience-option:hover{transform:translateY(-5px);box-shadow:0 10px 24px #692c4015}
-#formats .experience-option.selected{background:#391e38;border-color:#391e38;box-shadow:0 8px 20px #451e3326}
-#formats .experience-option.selected :is(strong,span:last-child){color:#fff3ee}
-#formats .experience-icon{background:#f8d9dd;color:#9d324c;border-radius:50%;font-size:21px}
-#studio :is(.composer-panel,.preview-panel),.editor-modal,.saved-modal,.inspiration-card{border-radius:24px;box-shadow:0 14px 44px #53273b0c}
-#studio .composer-panel,.editor-modal,.saved-modal{background:#fffaf7}
-#studio .wizard-step.current{background:#ffe8e8;border-color:#bb526e;color:#78233c}
-#studio .wizard-step.current>span,.wizard-progress span{background:#aa3854;border-color:#aa3854}
-#studio :is(.create-button,#wizard-next){background:#3b1b34;color:white;border-radius:30px}
-.wizard-pane.is-active{animation:rise .4s ease both}
-.memory-help{margin:12px 0;padding:12px 15px;background:#fceae8;color:#772a48;border-radius:14px;font-size:14px}
-.memory-help summary{cursor:pointer;font-weight:600}
-.memory-help button{background:transparent;border:0;text-align:left;display:block;color:inherit;padding:8px 0;cursor:pointer;font:inherit}
-.memory-help button:hover{text-decoration:underline}
-.inspiration-section{background:#fffaf7}.how-section{background:#fae7e5}
-@media(max-width:1050px){#formats .experience-options{grid-template-columns:repeat(4,1fr)}.dusk{padding-inline:5vw}.pitch h1{font-size:7.7vw}.mail{width:84%}}
-@media(max-width:760px){.topbar{height:64px}.dusk{grid-template-columns:1fr;gap:55px;padding:48px 22px 62px;text-align:center}.pitch h1{font-size:clamp(48px,13vw,76px);margin:18px 0}.pitch p{margin:0 auto 22px;max-width:365px}.d-actions{justify-content:center;gap:17px}.d-actions a{padding:14px 18px}.d-actions a span{margin-left:6px}.d-actions button,.d-actions a{font-size:14px}.mail{width:74%;max-width:340px}.back{font-size:clamp(12px,3.5vw,16px);line-height:1.32}.d-label{font-size:10px}#studio{padding-block:48px}#formats .experience-options{grid-template-columns:repeat(2,1fr)}#formats .experience-option{min-height:130px;padding:13px}.topbar .topnav.open{background:#fff5ed}.topbar .topnav.open :is(a,button){color:#41233b}}
-@media(prefers-reduced-motion:reduce){.dusk *,.wizard-pane.is-active{animation:none!important;transition:none!important}}
-body header.topbar{background:#1b1024f7;border-color:#ffffff20}
-body .topbar .topnav:not(.open) a,body .topbar #saved-open,body .topbar #install-app,body .topbar .privacy-pill,body .topbar #mobile-menu{color:#fce2e5}
-body .topbar .topnav:not(.open) a:hover{color:#ffa5b6}
-body .topbar .topnav.open #saved-open{color:#392431}
-body .topbar .brand-mark span{background:#ffacba}
-body .topbar .draft-count{background:#ffd1d8;color:#411532}
-body .topbar #install-app,body .topbar #mobile-menu{background:#ffffff0d;border-color:#ffffff38}
-body .topbar .topnav.open{background:#fff7ef}
-body .mail .back{transform:rotateY(180deg) rotate(-14deg)}
-body .mail:has([aria-pressed=true]) .seal,body .mail:has([aria-pressed=true]) .tape{opacity:0}
-.seal,.tape{transition:opacity .3s}
-body .how-section{background:#fae7e5}
-body .inspiration-section{background:#fffaf7}
-body .studio-section .eyebrow,body .how-section .eyebrow{color:#963752}
-@media(max-width:370px){body .mail{width:85%}.back{padding:9%}}
-body:not(.classic-view) #studio,body:not(.classic-view) #inspiration,body.classic-view .dusk,body.classic-view .how-section{display:none!important}
-body:not(.classic-view) #saved-open{display:none}
-body:not(.classic-view) .how-section{padding-block:64px}
-body.classic-view #studio{padding-top:52px}
-body.classic-view #examples{display:none}
-#examples{background:#fff6ed;padding:clamp(46px,6vw,96px) max(6vw,calc(50vw - 610px));scroll-margin-top:74px}
-#examples .d-label{color:#9c3654}
-#examples h2{font:normal clamp(38px,5vw,76px)/1.05 Georgia;letter-spacing:-.05em;margin:16px 0 32px;color:#30182b}
-#examples h2 i{color:#a43852}
-.sample-duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.sample-duo a{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px #411c3512;padding:clamp(20px,2.6vw,40px);color:#fff4e1;background:radial-gradient(at 76% 20%,#693557,transparent 68%),#1c162d;transition:transform .4s}
-.sample-duo a+a{background:radial-gradient(at 60% 0%,#be665e,transparent 66%),#67213f}
-.sample-duo small{font:600 11px system-ui;letter-spacing:.14em;color:#ffdbbd}.sample-duo strong{font:normal clamp(26px,2.6vw,38px) Georgia;letter-spacing:-.04em}
-.sample-duo span{font:15px/1.6 system-ui;color:#f5dfe3;margin-top:9px}.sample-duo svg{width:100%;margin:15px 0 22px;font-family:Georgia;transition:transform .5s}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.sample-duo a:hover{transform:translateY(-5px)}.sample-duo a:hover svg{transform:scale(1.06) rotate(-3deg)}}
-@media(max-width:700px){.sample-duo{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-  <div class="noise-layer" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Dearly home">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-      <span>dearly<span class="brand-dot">.</span></span>
-    </a>
-    <nav class="topnav" id="main-navigation" aria-label="Main navigation">
-      <a href="./studio.html">Story studio</a>
-      <a href="#studio">Classic editor</a>
-      <button id="saved-open" class="quiet-link" type="button">My keepsakes <span class="draft-count" id="draft-count">0</span></button>
-      <a href="#examples">Gift demos</a>
-      <a href="#how">How it works</a>
-    </nav>
-    <div class="privacy-pill"><span class="status-light"></span><span>made on your device</span></div>
-    <button class="install-app" id="install-app" type="button" aria-label="Install Dearly as an app" title="Install Dearly as an app"><span aria-hidden="true">↓</span> Install</button>
-    <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false" type="button">☰</button>
-  </header>
+  <link rel="preload" href="%BASE_URL%daylight/lake.webp" as="image">
+  <link rel="stylesheet" href="/daylight/font.css">
+  <link rel="stylesheet" href="./daylight.css">
+</head><body>
 
+  <svg class="day-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="heart-mark" viewBox="0 0 32 30"><path fill="currentColor" stroke="none" d="M15 28C13 25 0 14 1 7 2-2 12-1 16 8 23-4 35 1 30 12 27 19 18 24 15 28Z"/></symbol>
+    <symbol id="book-mark" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-7-4.5L5 21V5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="arrow-mark" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="envelope-mark" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="glint" viewBox="0 0 28 34"><path d="M14 0C16 13 17 14 28 17 17 19 16 20 14 34 12 21 10 19 0 17 10 15 12 14 14 0Z" stroke="none" fill="currentColor"/></symbol>
+  </svg>
+  <a href="#examples" class="day-skip">Skip to examples</a>
+  <header class="day-header">
+    <a href="#top" class="wordmark" aria-label="Dearly home">dearly<span>.</span><svg aria-hidden="true"><use href="#heart-mark"/></svg></a>
+    <nav id="main-navigation" class="topnav" aria-label="Main navigation">
+      <a href="#examples">Gift examples</a>
+      <a href="#how">How it works</a>
+      <a href="#studio">Classic editor</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="day-tools">
+      <button id="install-app" type="button" aria-label="Install Dearly" title="Install Dearly" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5"/></svg></button>
+      <button id="saved-open" type="button" aria-label="My keepsakes"><svg aria-hidden="true"><use href="#book-mark"/></svg><span>My keepsakes</span><span id="draft-count">0</span></button>
+      <button id="mobile-menu" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false" type="button"><span></span><span></span></button>
+    </div>
+  </header>
   <main id="top">
-    <section class="dusk" aria-label="Welcome to Dearly">
-<div class="sky-dust" aria-hidden="true"></div>
-<div class="pitch">
-<div class="d-label">✦ &nbsp; THE DIGITAL GIFT STUDIO</div>
-<h1>Give them<br><i>a little world.</i></h1>
-<p>Turn photos, voice notes and memories into a gift website that opens one page at a time. For a first month, a first job or any day worth keeping.</p>
-<div class="d-actions"><a href="./studio.html">Create a gift <span>↗</span></a><button type="button" id="sample">Open a letter</button></div>
-<small>Free to create &nbsp; · &nbsp; No account needed</small>
-</div>
-<div class="mail">
-<button id="hero-art" type="button" aria-label="Turn the postcard over to read a sample letter" aria-pressed="false">
-<span class="turn">
-<span class="front">
-<svg viewBox="0 0 480 408" aria-hidden="true">
-<defs>
-<linearGradient id="evening" x2="0" y2="1"><stop stop-color="#201734"/><stop offset=".39" stop-color="#784678"/><stop offset=".72" stop-color="#ed838e"/><stop offset="1" stop-color="#ffcb91"/></linearGradient>
-<linearGradient id="water" x2=".1" y2="1"><stop stop-color="#ed9a91"/><stop offset=".45" stop-color="#8d567b"/><stop offset="1" stop-color="#302144"/></linearGradient>
-<radialGradient id="glimmer"><stop stop-color="#fff6c4" stop-opacity=".7"/><stop offset="1" stop-color="#ffb585" stop-opacity="0"/></radialGradient>
-<path id="fir" d="M0 0L-6 22L-3 21L-10 37L-6 35L-14 52L-2 49V59H2V49L14 52L6 35L10 37L3 21L6 22Z"/>
-</defs>
-<path fill="url(#evening)" d="M0 0H480V272H0Z"/>
-<g id="stars"></g>
-<circle cx="264" cy="198" r="134" fill="url(#glimmer)"/><circle cx="264" cy="198" r="46" fill="#fff0c9"/>
-<path fill="#b06381" d="M0 158L90 216L150 185L210 229L245 224L288 235L384 166L480 219V277H0"/>
-<path fill="#673e69" d="M0 158L35 170L90 205L131 212L193 246L228 252L285 249L375 210L411 200L480 154V270H0"/>
-<path fill="url(#water)" d="M0 264H480V408H0Z"/><g id="waves"></g>
-<path fill="#382345" d="M0 195Q84 249 121 248L196 268L0 286M480 202L376 247L325 266L480 277"/>
-<g id="woods" fill="#21172f"></g>
-<path fill="#171325" d="M0 285L52 307L127 354L205 380L355 372L480 304V408H0"/>
-<path fill="#100d20" d="M164 362H344V370H164ZM175 366H181V394H175ZM330 366H336V394H330Z"/>
-<g fill="#161126"><circle cx="232" cy="309" r="11"/><circle cx="255" cy="304" r="12"/><path d="M207 362Q215 327 220 316Q214 293 235 299L242 317L249 320L249 313Q273 311 276 331L285 362Z"/></g>
-<path d="M128 118q8 -3 13 4q2 -8 12 -9M155 99q6 -2 10 3q3 -6 9 -6" stroke="#ffdfc5" fill="none" stroke-width="1.7"/>
-</svg>
-<span class="signature">Somewhere with you. ♡</span>
-</span>
-<span class="back"><b>♡</b><i>For you,</i><span>Remember that evening when we missed the sunset because we were laughing in the car?<br><br>I can’t remember the joke anymore. I still remember how much I wanted the drive to last.</span><i>Always, me</i></span>
-</span></button>
-<div class="seal" aria-hidden="true">♡</div><span class="tape"></span>
-<span class="shine one">✧</span><span class="shine two">✦</span>
-</div></section>
+    <div class="home-only">
+      <section class="sky" aria-labelledby="day-title">
+        <div class="heaven" aria-hidden="true"></div>
+        <div class="sky-content">
+          <div class="poem">
+            <h1 id="day-title">A little website,<br><em>just for <span>them.<svg aria-hidden="true" viewBox="0 0 225 26" preserveAspectRatio="none"><path d="M2 22C54 7 139-3 219 11 172 7 94 9 44 19" /></svg></span></em></h1>
+            <p>Turn your photos, voice notes and memories into a personal gift they can open one page at a time.</p>
+            <div class="day-actions"><a href="./studio.html#start" class="ts-button">Create a gift <svg aria-hidden="true"><use href="#arrow-mark"/></svg></a>
+              <a href="./studio.html#demo" class="gift-play"><svg aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5"/><path d="M11 8.8v10.4l8-5.2Z" fill="currentColor" stroke="none"/></svg>See an example</a>
+            </div>
+            <small>Free to make <i></i> No account needed</small>
+          </div>
+          <div class="post">
+            <svg class="fly" aria-hidden="true" viewBox="0 0 440 215">
+              <path class="route" d="M5 158C107 16 199 186 229 163C276 126 264 57 218 91C201 57 152 68 173 105C215 178 344 135 365 59" />
+              <g class="paper-plane">
+                <path fill="#fffdf0" d="m326 36 89-26-42 69-7-24-16 11 1-22Z"/>
+                <path fill="#e8d7c2" d="m350 66 16-11 49-45-64 34Z"/>
+                <path fill="#ddc1a7" d="m350 66 10-16 6 5Z"/>
+                <path d="m326 36 89-26-42 69-13-29 55-40-64 34-25-8m25 8-1 22 10-16m-10 16 14-9"/>
+              </g>
+            </svg>
+            <svg class="spark s1" aria-hidden="true"><use href="#glint"/></svg>
+            <svg class="spark s2" aria-hidden="true"><use href="#glint"/></svg>
+            <svg class="spark s3" aria-hidden="true"><use href="#glint"/></svg>
+            <div class="air">
+              <button type="button" id="hero-art" aria-label="Read the sample letter" aria-pressed="false">
+                <span class="fold">
+                  <img src="./daylight/keepsake.webp" class="wax" width="1000" height="1000" alt="A love letter, sunset photo and daisies tucked in a wax-sealed envelope" fetchpriority="high">
+                  <span class="paper" id="little-letter" aria-hidden="true"><strong>For you,</strong><span>Remember that evening we missed the sunset because we were laughing in the car?</span><span>I can’t remember the joke. I remember wishing the drive was longer.</span><svg aria-hidden="true"><use href="#heart-mark"/></svg></span>
+                </span>
+              </button>
+            </div>
+            <button class="read-me" id="sample" aria-controls="little-letter" aria-expanded="false" type="button"><svg aria-hidden="true" viewBox="0 0 94 51"><path d="M92 39C63 56 17 43 7 5m-4 19L7 4l20 8"/></svg><span>Open me</span></button>
+          </div>
+        </div>
+        <a class="downhill" href="#examples" aria-label="Scroll to gift examples"><svg aria-hidden="true"><use href="#arrow-mark"/></svg></a>
+      </section>
+
+
+      <section id="examples" class="samples day-width section-space">
+        <div class="day-heading in-view">
+          <h2>Open a gift.</h2>
+          <p>Two stories to try, just as they’d arrive.</p>
+        </div>
+        <div class="sample-duo">
+          <a class="example mira in-view" href="./studio.html#demo">
+            <div class="scenery"><span class="night"><b>For <em>Mira</em></b><small>On your 21st birthday</small><img src="./daylight/letter.webp" alt="" width="290" height="180" loading="lazy"></span></div>
+            <div class="caption"><h3>A birthday wish</h3><p>Blow out the candles and scratch off a secret.</p><svg aria-hidden="true"><use href="#arrow-mark"/></svg></div>
+          </a>
+          <a class="example noor in-view" href="./studio.html#miles">
+            <div class="scenery"><span class="travel">
+              <span class="postcard-pic"></span>
+              <span class="postcard-note"><svg class="ink-heart" aria-hidden="true"><use href="#heart-mark"/></svg><b>For Noor</b><span>One month of<br>goodnight calls.</span><i></i></span>
+            </span></div>
+            <div class="caption"><h3>Under the same sky</h3><p>Trace the miles between two cities and pick a note.</p><svg aria-hidden="true"><use href="#arrow-mark"/></svg></div>
+          </a>
+        </div>
+      </section>
+      <section id="how" class="how-pair section-space">
+        <div class="day-width duet">
+          <div class="write in-view">
+            <h2>How it works</h2>
+            <div id="walkthrough">
+              <details open name="walk"><summary>Start with their name</summary><p>Try it here. Your words appear on the cover as you type.</p>
+                <label for="try-name">Their name</label><input maxlength="48" type="text" id="try-name" placeholder="Mira" autocomplete="off">
+              </details>
+              <details name="walk"><summary>Add a memory</summary><p>Write something only the two of you would remember. In the studio, you can add photos and voice notes too.</p>
+                <label for="try-line">A line for their letter</label><textarea maxlength="150" rows="3" id="try-line" placeholder="I still take the long way home past our old café."></textarea>
+              </details>
+              <details name="walk"><summary>Send it their way</summary><p>Preview the whole gift in the studio. Copy a text link or download the complete file to include your photos and recordings.</p></details>
+            </div>
+            <p id="carry-error" role="status" hidden></p>
+            <a href="./studio.html#start" id="carry" class="ts-button">Continue in studio <svg aria-hidden="true"><use href="#arrow-mark"/></svg></a>
+          </div>
+          <div class="little-world in-view" data-scene="0">
+            <div class="mini-cover"><span>For <em data-person>Mira</em></span><img src="./daylight/letter.webp" alt="" width="320" height="204" loading="lazy"></div>
+            <div class="mini-letter"><span>Dear <i data-person>Mira</i>,</span><span id="paper-line">I still take the long way home past our old café.</span><svg aria-hidden="true"><use href="#heart-mark"/></svg></div>
+            <div class="mini-end"><img src="./daylight/letter.webp" alt="" width="280" height="180" loading="lazy"><span>With love</span></div>
+          </div>
+        </div>
+      </section>
+      <section id="surprises" class="day-width duet reveal-gift section-space">
+        <div class="in-view">
+          <h2>Hide a little surprise.</h2>
+          <p>Leave a wish under the silver, a question only they can answer, or a jar of reasons you love them.</p>
+          <button type="button" class="underlink" id="scratch-toggle">Reveal the message</button>
+        </div>
+        <div class="ticket-area in-view">
+          <div class="ticket">
+            <span>Scratch here</span>
+            <div class="coupon"><p aria-live="polite" id="secret">Pack a bag. We’re going back to the lake!</p><canvas width="760" height="300" id="scratch" aria-hidden="true"></canvas></div>
+            <svg aria-hidden="true"><use href="#heart-mark"/></svg>
+          </div>
+        </div>
+      </section>
+      <section id="classic-invite" class="classic-invite">
+        <div class="day-width section-space">
+          <div class="day-heading in-view"><h2>Just one page?</h2><p>Choose a format in the Classic editor. Keep it short and add a printable QR card.</p></div>
+          <div class="classic-formats in-view">
+            <a href="#studio" data-choice="letter">Cinematic letter</a>
+            <a href="#studio" data-choice="museum">Memory museum</a>
+            <a href="#studio" data-choice="soundtrack">Soundtrack postcard</a>
+            <a href="#studio" data-choice="reasons">Little reasons</a>
+            <a href="#studio" data-choice="surprise">A little surprise</a>
+            <a href="#studio" data-choice="openwhen">Open when…</a>
+            <a href="#studio" data-choice="timeline">Our timeline</a>
+          </div>
+        </div>
+      </section>
+      <section id="sharing" class="day-width duet sending section-space">
+        <div class="send-options in-view"><h2>From you to them.</h2><p>Choose what travels with your story.</p>
+          <div class="delivery" role="group" aria-label="Delivery method">
+            <button type="button" aria-pressed="true">Link</button>
+            <button type="button" aria-pressed="false">File</button>
+            <button type="button" aria-pressed="false">Locked file</button>
+          </div>
+        </div>
+        <div class="sent-detail in-view" aria-live="polite">
+          <article><h3>Send a link in a message</h3><p>The link carries your words and interactions. Photos, video and audio stay out. Anyone who has the link can read its contents, including hidden answers.</p></article>
+          <article hidden><h3>Send the whole story</h3><p>Download an HTML file with your photos, video and audio inside. Send it as an attachment they can save and open in a browser, even offline.</p></article>
+          <article hidden><h3>Give them a password</h3><p>Choose the locked download in Story studio, then share the password separately. Keep a copy of the password. Dearly can’t recover it.</p></article>
+        </div>
+      </section>
+      <section id="faq" class="day-width section-space duet">
+        <h2 class="in-view">Questions?</h2>
+        <div class="answers in-view">
+          <details><summary>Do either of us need an account?</summary><p>No. You can make and send a gift for free. They can open it in their browser.</p></details>
+          <details><summary>Can I come back and finish later?</summary><p>Yes. Story studio saves your draft in this browser when storage is available. Come back on the same device. Clearing your browser data can erase your drafts.</p></details>
+          <details><summary>Can I set a date for them to open it?</summary><p>Yes. In Story studio, choose an opening date and time under Style. They’ll see a countdown. The countdown is for surprise, so use a locked file for sensitive gifts.</p></details>
+          <details><summary>Will I know when they open it?</summary><p>Dearly doesn’t send read receipts. You can add a reply page and let them choose whether to send you their words.</p></details>
+          <details><summary>What’s the difference between the editors?</summary><p><a href="./studio.html">Story studio</a> lets you build a sequence of pages with photos, games and notes. The <a href="#studio">Classic editor</a> makes a single keepsake with a choice of seven formats and a QR card.</p></details>
+        </div>
+      </section>
+      <section class="day-end">
+        <div class="in-view"><h2>Who’s on your mind?</h2>
+        <a href="./studio.html#start" class="ts-button">Create a gift <svg aria-hidden="true"><use href="#arrow-mark"/></svg></a></div>
+      </section>
+    </div>
 
     <section class="studio-section" id="studio">
       <div class="section-heading">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> 01 &nbsp; / &nbsp; CHOOSE A FORMAT</p>
-          <h2>What feels like <em>them?</em></h2>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Classic editor</p>
+          <h2>Choose a format.</h2>
         </div>
         <p class="section-side-copy">Pick a starting point. You can switch formats later without losing your words.</p>
       </div>
@@ -221,7 +223,7 @@ body.classic-view #examples{display:none}
 
       <div class="studio-grid">
         <section class="composer-panel" aria-labelledby="composer-title">
-          <div class="panel-topline"><span id="composer-title">YOUR CREATIVE BRIEF</span><span class="step-label" id="wizard-step-label">STEP 01 OF 03</span></div>
+          <div class="panel-topline"><span id="composer-title">Your gift</span><span class="step-label" id="wizard-step-label">STEP 01 OF 03</span></div>
           <div class="wizard-steps" role="group" aria-label="Creation steps">
             <button class="wizard-step current" type="button" data-wizard-target="1" aria-current="step"><span>01</span><strong>The story</strong></button>
             <button class="wizard-step" type="button" data-wizard-target="2"><span>02</span><strong>The details</strong></button>
@@ -286,7 +288,7 @@ body.classic-view #examples{display:none}
           </div>
           <div class="wizard-pane" data-wizard-pane="3">
           <div class="theme-area">
-            <div class="field-label">Visual world <span class="field-hint">Auto-matched to your story · tap to override</span></div>
+            <div class="field-label">Theme <span class="field-hint">Auto-matched to your story · tap to override</span></div>
             <div class="theme-options" role="radiogroup" aria-label="Visual world">
               <button class="theme-option selected" type="button" role="radio" aria-checked="true" data-theme="celestial">
                 <span class="theme-swatch celestial-swatch"><i></i><b></b></span><span>Celestial</span>
@@ -362,28 +364,8 @@ body.classic-view #examples{display:none}
       </div>
     </section>
 
-    <section id="examples" aria-label="Gift demos">
-<div class="d-label">✦ &nbsp; TWO STORIES TO OPEN</div>
-<h2>See what <i>they’ll see.</i></h2>
-<div class="sample-duo">
-<a href="./studio.html#miles"><small>01 &nbsp; / &nbsp; FIRST MONTH</small>
-<svg viewBox="0 0 420 158" aria-hidden="true"><g fill="#ffe6bd"><circle cx="69" cy="118" r="6"/><circle cx="351" cy="42" r="6"/><circle cx="69" cy="118" r="16" fill-opacity=".2"/><circle cx="351" cy="42" r="16" fill-opacity=".2"/><path d="M69 118Q169 -6 351 42" stroke="#ffdbbc" fill="none" stroke-width="2" stroke-dasharray="5 7"/><text x="45" y="151">Mumbai</text><text x="324" y="20">London</text><text x="173" y="55" font-size="40" fill="#ffacb1">♥</text><text x="278" y="119" font-size="31">✧</text><text x="98" y="30">✦</text></g></svg>
-<strong>Under the same sky ↗</strong><span>Trace the distance and open a jar of little notes.</span></a>
-<a href="./studio.html#demo"><small>02 &nbsp; / &nbsp; BIRTHDAY</small>
-<svg viewBox="0 0 420 158" aria-hidden="true"><g transform="translate(210 80) rotate(-9)"><rect x="-85" y="-54" width="170" height="108" rx="6" fill="#f8bc99"/><path fill="#ffe2bc" d="M-85 54L0 -10L85 54Z"/><path fill="#fff1d7" d="M-85 -54L0 14L85 -54Z"/><circle cy="6" r="19" fill="#b73752"/><text y="13" text-anchor="middle" fill="#ffdaae" font-size="21">♥</text></g><g fill="#ffe2ae" font-size="30"><text x="58" y="99">✧</text><text x="327" y="48">✦</text><text x="300" y="136">✧</text></g></svg>
-<strong>A wish for Mira ↗</strong><span>Blow out candles, match pairs and uncover a clue.</span></a></div></section>
-    <section class="how-section" id="how">
-      <div class="how-intro"><p class="eyebrow"><span class="eyebrow-line"></span> MADE WITH CARE</p><h2>From a thought<br>to <em>something lasting.</em></h2><p>Dearly turns the details only you know into a tiny experience they’ll want to revisit.</p></div>
-      <div class="how-steps">
-        <article class="how-step"><span class="step-number">01</span><div class="step-art step-art-prompt"><span>“the way she<br>lights up a room”</span><b>✦</b></div><h3>Tell their story</h3><p>Describe the person, the moment, and the feeling you want them to keep.</p></article>
-        <article class="how-step"><span class="step-number">02</span><div class="step-art step-art-design"><span class="art-stack"><i></i><i></i><i></i></span><b>✧</b></div><h3>Shape their world</h3><p>Pick an illustrated theme, reorder the pages and tuck a surprise between your memories.</p></article>
-        <article class="how-step"><span class="step-number">03</span><div class="step-art step-art-share"><span class="share-window">FOR MAYA<br><small>OPEN WHENEVER</small></span><b>↗</b></div><h3>Give it to them</h3><p>Download the complete story with photos and audio, or copy a text-only link.</p></article>
-      </div>
-    </section>
   </main>
-
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>dearly<span class="brand-dot">.</span></span></a><p>For the people who make your world.</p><span class="footer-private"><a href="/boardmaths-10/visit-preferences.html">COOKIE-FREE ANALYTICS · PRIVACY</a></span></footer>
-
+<footer class="day-footer"><a class="wordmark" href="#top">dearly<span>.</span></a><a href="./studio.html">Story studio</a><a href="#studio">Classic editor</a><a href="/boardmaths-10/visit-preferences.html">Privacy & analytics</a><span>Made for someone you love.</span></footer>
   <div class="modal-backdrop" id="editor-modal" hidden>
     <section class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
       <header class="editor-header"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR KEEPSAKE</p><h2 id="editor-title">A world for <em id="editor-recipient">someone special.</em></h2></div><button class="icon-button" type="button" id="close-editor" aria-label="Close editor">×</button></header>
@@ -463,8 +445,8 @@ body.classic-view #examples{display:none}
 
   <div class="modal-backdrop saved-backdrop" id="saved-modal" hidden>
     <section class="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-title">
-      <header class="saved-header"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR BROWSER</p><h2 id="saved-title">Saved with <em>care.</em></h2></div><button class="icon-button" type="button" id="close-saved" aria-label="Close saved drafts">×</button></header>
-      <p class="saved-description">Your private gallery lives in this browser. Back it up to move it to another device.</p>
+      <header class="saved-header"><div><p class="eyebrow"><span class="eyebrow-line"></span> Classic editor</p><h2 id="saved-title">My keepsakes</h2></div><button class="icon-button" type="button" id="close-saved" aria-label="Close saved drafts">×</button></header>
+      <a class="story-shelf" href="./studio.html">Open Story studio drafts <svg aria-hidden="true"><use href="#arrow-mark"/></svg></a><p class="saved-description">Classic gifts are saved in this browser. Export a backup to move them to another device.</p>
       <label class="field-label saved-search-label" for="saved-search">Find a keepsake</label>
       <input id="saved-search" class="saved-search" type="search" placeholder="Search names, occasions, or stories">
       <div class="saved-tools"><button class="soft-button" id="export-backup" type="button">Export backup</button><label class="soft-button import-backup" for="import-backup">Import backup<input id="import-backup" type="file" accept="application/json,.json" hidden></label></div>
@@ -509,55 +491,20 @@ body.classic-view #examples{display:none}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
-function chooseView(){
+function chooseView(event){
+ const wasClassic=document.body.classList.contains("classic-view")
  document.body.classList.toggle('classic-view',['#studio','#formats','#inspiration'].includes(location.hash))
+ if(event&&wasClassic!==document.body.classList.contains('classic-view')){
+  const anchor=document.getElementById(location.hash.slice(1))
+  if(!anchor||location.hash==='#studio'||location.hash==='#top')scrollTo({top:0,behavior:'instant'})
+  else anchor.scrollIntoView({behavior:'instant'})
+ }
 }
 chooseView();window.addEventListener('hashchange',chooseView)
 </script>
 <script type="module" src="./app.js"></script>
-  
-<script type="module">
-const find=id=>document.getElementById(id);
-let seed=174;
-const rand=()=> (seed=seed*16807%2147483647)/2147483647;
-const dust=document.querySelector('.sky-dust');
-for(let i=0;i<85;i++){
- const dot=document.createElement('i'), size=1+rand()*2;
- dot.style.cssText='width:'+size+'px;height:'+size+'px;left:'+rand()*100+'%;top:'+rand()*100+'%;animation-delay:-'+rand()*5+'s';
- dust.append(dot);
-}
-function draw(id,tag,attrs){
- const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
- for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
- find(id).append(node);
-}
-for(let i=0;i<115;i++){
- draw('stars','circle',{cx:rand()*480,cy:rand()*172,r:rand()*1.35,fill:'#fff5cf',opacity:.35+rand()*.65});
- const y=rand()*110;
- draw('waves','rect',{x:263+(rand()-.5)*(48+y)-rand()*26,y:265+y,width:rand()*38,height:rand()*2,fill:'#ffdea4',opacity:rand()*.75});
-}
-for(let i=0;i<76;i++){
- const x=rand()*130, h=(1-x/140)*(.4+rand()*1.8);
- draw('woods','use',{href:'#fir',transform:'translate('+(i%2?x:480-x)+' '+(327+x*.34-54*h)+') scale('+h+')'});
-}
-const card=find('hero-art'),sample=find('sample');
-function flip(){
- const open=card.getAttribute('aria-pressed')!=='true';
- card.setAttribute('aria-pressed',String(open));
- card.setAttribute('aria-label',open?'Show the postcard illustration':'Read a sample letter');
- sample.textContent=open?'See postcard':'Open a letter';
-}
-card.onclick=sample.onclick=flip;
-const promptBox=find('prompt');
-document.querySelectorAll('.memory-help button').forEach(btn=>btn.onclick=()=>{
- const extra=(promptBox.value.trim()?'\n':'')+btn.textContent+' ';
- if(promptBox.value.length+extra.length<=promptBox.maxLength){
- promptBox.value+=extra;
- promptBox.dispatchEvent(new Event('input',{bubbles:true}));
- }
- promptBox.focus();promptBox.setSelectionRange(promptBox.value.length,promptBox.value.length);
-});
-</script>
+
+  <script type="module" src="./daylight.js"></script>
 <script>
 ;(() => {
   if (window !== window.top || location.origin !== 'https://arjeet18.github.io' ||

@@ -1,4 +1,4 @@
-const CACHE_NAME = "dearly-runtime-v7";
+const CACHE_NAME = "dearly-runtime-v8";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
